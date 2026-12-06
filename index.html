@@ -3,23 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tora MOD Wiki</title>
+<title>Tora MOD Wiki 🐾</title>
 
 <style>
 * { box-sizing: border-box; }
 :root {
-  --bg: #0d0e13; --header: #151720; --card: #1b202d; --card-inner: #151824;
-  --sidebar-bg: #151822; --border: #303547; --text: #f2f3f7; --sub: #9ba2b2; --hover: #252c3c;
-  --c-tora: #DDBB99; --c-impostor: #ff4d4d; --c-madmate: #ff4d4d; --c-crewmate: #38bdf8;
+  --bg: #0e0f14; --header: #161822; --card: #1c2130; --card-inner: #151926;
+  --sidebar-bg: #151824; --border: #32384e; --text: #f3f4f8; --sub: #9ca3b5; --hover: #262e42;
+  /* 茶白猫（茶トラ白）テーマカラー */
+  --c-tora: #e09553; /* 茶トラのオレンジキャメル */
+  --c-tora-light: #fbeee0; /* お腹の白毛ミルクカラー */
+  --c-paw: #fb7185; /* 肉球ピンク */
+  --c-impostor: #ff4d4d; --c-madmate: #ff4d4d; --c-crewmate: #38bdf8;
   --c-neutral: #9ca3af; --c-ghost: #ffffff; --c-combination: #ffffff; --c-modifier: #22c55e;
 }
 body.light {
-  --bg: #f3f4f7; --header: #ffffff; --card: #ffffff; --card-inner: #f8f9fc;
-  --sidebar-bg: #ffffff; --border: #d9dce5; --text: #222532; --sub: #697080;
-  --hover: #edf0f6; --c-ghost: #4b5563; --c-tora: #b88652;
+  --bg: #f8f6f2; --header: #ffffff; --card: #ffffff; --card-inner: #faf7f2;
+  --sidebar-bg: #ffffff; --border: #e2dcd2; --text: #262320; --sub: #78716c;
+  --hover: #f3ece2; --c-ghost: #4b5563; --c-tora: #c97a32;
 }
 
-/* 文字サイズ設定（元のデザイン比率を崩さず全体調整） */
+/* 文字サイズ設定 */
 body.font-small { font-size: 13px; }
 body.font-normal { font-size: 15px; }
 body.font-large { font-size: 17px; }
@@ -29,42 +33,44 @@ body {
   font-family: Arial, "Noto Sans JP", sans-serif;
   transition: background .2s, color .2s;
 }
-.tora-text { color: #DDBB99 !important; }
+.tora-text { color: var(--c-tora) !important; font-weight: bold; }
+.paw-text { color: var(--c-paw); margin-right: 4px; }
 
 /* ヘッダー */
 header {
   min-height: 65px; display: flex; align-items: center; justify-content: space-between;
-  padding: 0 16px; background: var(--header); border-bottom: 1px solid var(--border);
+  padding: 0 16px; background: var(--header); border-bottom: 2px solid var(--border);
   position: sticky; top: 0; z-index: 50;
 }
 .header-left, .header-right { display: flex; align-items: center; gap: 10px; }
 .menu-button, .header-icon-btn {
   background: transparent; border: none; cursor: pointer; display: flex;
   flex-direction: column; justify-content: center; align-items: center;
-  gap: 5px; width: 40px; height: 40px; padding: 0; border-radius: 8px;
+  gap: 5px; width: 40px; height: 40px; padding: 0; border-radius: 12px;
 }
 .header-icon-btn { font-size: 18px; color: var(--text); background: var(--card); border: 1px solid var(--border); }
 .menu-button:active, .header-icon-btn:hover { background: var(--hover); }
 .menu-bar { display: block; width: 22px; height: 2.5px; background-color: var(--text); border-radius: 2px; }
-.header-title { font-size: 20px; font-weight: bold; }
+.header-title { font-size: 20px; font-weight: bold; display: flex; align-items: center; gap: 6px; }
+.header-paw-icon { font-size: 18px; }
 .settings-button {
   background: var(--card); border: 1px solid var(--border); color: var(--text);
-  border-radius: 10px; padding: 8px 14px; font-size: 14px; cursor: pointer;
+  border-radius: 12px; padding: 8px 14px; font-size: 14px; cursor: pointer;
 }
 .settings-button:hover { background: var(--hover); }
 
 /* お知らせ＆受付停止バナー */
 .announcement-banner {
-  background: rgba(251, 191, 36, 0.15); border-bottom: 1px solid rgba(251, 191, 36, 0.4);
-  color: #fbbf24; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+  background: rgba(224, 149, 83, 0.18); border-bottom: 1px solid rgba(224, 149, 83, 0.4);
+  color: #f6ad55; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
   gap: 12px; font-weight: bold; font-size: 14px;
 }
 .announcement-content { display: flex; align-items: center; gap: 8px; flex: 1; }
-.announcement-close { background: none; border: none; color: #fbbf24; font-size: 20px; cursor: pointer; }
+.announcement-close { background: none; border: none; color: #f6ad55; font-size: 20px; cursor: pointer; }
 
 .maintenance-alert {
   background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4);
-  color: #ef4444; padding: 14px; border-radius: 12px; font-weight: bold; margin-bottom: 20px;
+  color: #ef4444; padding: 14px; border-radius: 14px; font-weight: bold; margin-bottom: 20px;
   text-align: center; font-size: 14px;
 }
 
@@ -88,14 +94,14 @@ header {
 .sidebar-header h3 { margin: 0; font-size: 18px; cursor: pointer; user-select: none; }
 .admin-badge {
   font-size: 11px; background: #ff4d4d; color: #fff; padding: 2px 6px;
-  border-radius: 4px; margin-left: 6px; vertical-align: middle;
+  border-radius: 6px; margin-left: 6px; vertical-align: middle;
 }
 .sidebar-close { background: none; border: none; color: var(--sub); font-size: 26px; cursor: pointer; }
 .menu-section { margin-bottom: 22px; }
 .menu-section-title { font-size: 12px; color: var(--sub); font-weight: bold; margin-bottom: 8px; padding-left: 8px; }
 .menu-link {
-  display: block; padding: 10px 12px; color: var(--text); text-decoration: none;
-  border-radius: 8px; font-size: 15px; transition: background .2s; cursor: pointer;
+  display: flex; align-items: center; gap: 8px; padding: 10px 12px; color: var(--text); text-decoration: none;
+  border-radius: 10px; font-size: 15px; transition: background .2s; cursor: pointer;
 }
 .menu-link:hover { background: var(--hover); }
 .menu-link.all { color: var(--text) !important; font-weight: bold; }
@@ -113,25 +119,26 @@ header {
 .page-view { display: none; }
 .page-view.active { display: block; }
 main { max-width: 900px; margin: auto; padding: 24px 20px 40px; }
-h1 { font-size: 34px; margin: 0 0 6px 0; }
+h1 { font-size: 32px; margin: 0 0 6px 0; }
 .subtitle { color: var(--sub); font-size: 15px; margin-bottom: 24px; }
 
 .info-card {
   margin-bottom: 24px; padding: 24px; background: var(--card);
-  border: 1px solid var(--border); border-radius: 16px;
+  border: 1px solid var(--border); border-radius: 18px; position: relative;
 }
-.info-card h2 { margin: 0 0 14px 0; font-size: 20px; }
+.info-card h2 { margin: 0 0 14px 0; font-size: 20px; display: flex; align-items: center; gap: 6px; }
+.info-card h2::before { content: "🐾"; font-size: 16px; opacity: 0.8; }
 .info-card p { margin: 0; color: var(--sub); line-height: 1.8; font-size: 15px; }
 
 .plan-list, .faq-list, .command-list, .role-list-container, .bug-list-container { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
 .plan-item {
   display: flex; flex-direction: column; gap: 6px; padding: 14px 16px;
-  background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px;
+  background: var(--card-inner); border: 1px solid var(--border); border-radius: 14px;
 }
 .plan-item-header { display: flex; align-items: center; gap: 10px; }
 .plan-badge {
   padding: 2px 8px; font-size: 11px; font-weight: bold; border-radius: 6px;
-  background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);
+  background: rgba(224, 149, 83, 0.18); color: var(--c-tora); border: 1px solid rgba(224, 149, 83, 0.35);
 }
 .plan-title { font-size: 15px; font-weight: bold; color: var(--text); }
 .plan-desc { font-size: 13px; color: var(--sub); line-height: 1.5; margin: 0; }
@@ -139,7 +146,7 @@ h1 { font-size: 34px; margin: 0 0 6px 0; }
 /* 検索UI */
 .search-container {
   background: var(--card); border: 1px solid var(--border);
-  border-radius: 16px; padding: 18px; margin-bottom: 20px;
+  border-radius: 18px; padding: 18px; margin-bottom: 20px;
 }
 .search-box-wrapper { position: relative; margin-bottom: 14px; }
 .search-icon-svg {
@@ -148,15 +155,17 @@ h1 { font-size: 34px; margin: 0 0 6px 0; }
 }
 .search-input {
   width: 100%; background: var(--card-inner); border: 1px solid var(--border);
-  color: var(--text); padding: 12px 14px 12px 42px; border-radius: 10px;
+  color: var(--text); padding: 12px 14px 12px 42px; border-radius: 12px;
   font-size: 15px; outline: none;
 }
-.search-input:focus { border-color: #555f80; }
+.search-input:focus { border-color: var(--c-tora); }
 .filter-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .filter-btn {
   background: var(--card-inner); border: 1px solid var(--border); color: var(--text);
   padding: 7px 14px; border-radius: 20px; font-size: 13px; cursor: pointer; user-select: none;
+  transition: all .15s;
 }
+.filter-btn:hover { background: var(--hover); }
 .filter-btn.all.active { background: #2d3345; color: #fff; border-color: #4c5673; }
 .filter-btn.impostor { color: var(--c-impostor); border-color: rgba(255, 77, 77, 0.35); }
 .filter-btn.madmate { color: var(--c-madmate); border-color: rgba(255, 77, 77, 0.35); }
@@ -170,17 +179,17 @@ h1 { font-size: 34px; margin: 0 0 6px 0; }
 /* モード切り替えタブ */
 .mode-tabs {
   display: flex; gap: 6px; background: var(--card-inner); padding: 4px;
-  border-radius: 10px; border: 1px solid var(--border); margin-bottom: 12px;
+  border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px;
 }
 .mode-tab-btn {
   flex: 1; background: transparent; border: none; color: var(--sub);
-  padding: 6px 10px; border-radius: 6px; font-size: 13px; font-weight: bold;
+  padding: 6px 10px; border-radius: 8px; font-size: 13px; font-weight: bold;
   cursor: pointer; transition: all .2s;
 }
 .mode-tab-btn.active { background: var(--card); color: var(--text); }
 .search-count { font-size: 13px; color: var(--sub); padding-left: 2px; }
 
-/* 役職一覧リスト（画像1枚目通り） */
+/* 役職一覧リスト */
 .role-item-btn {
   background: var(--card); border: 1px solid var(--border); border-radius: 14px;
   padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;
@@ -195,14 +204,14 @@ h1 { font-size: 34px; margin: 0 0 6px 0; }
 .back-btn {
   display: inline-flex; align-items: center; gap: 6px; background: var(--card);
   border: 1px solid var(--border); color: var(--text); padding: 8px 16px;
-  border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer;
+  border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer;
   margin-bottom: 20px;
 }
 .back-btn:hover { background: var(--hover); }
 
 .detail-section-title {
-  display: flex; align-items: center; font-size: 21px;
-  font-weight: bold; margin: 24px 0 12px 0; border-left: 4px solid #38bdf8;
+  display: flex; align-items: center; font-size: 20px;
+  font-weight: bold; margin: 24px 0 12px 0; border-left: 4px solid var(--c-tora);
   padding-left: 12px; color: var(--text); transition: border-color .2s;
 }
 
@@ -214,15 +223,15 @@ h1 { font-size: 34px; margin: 0 0 6px 0; }
   list-style: none; padding-left: 8px; margin: 0; display: flex; flex-direction: column; gap: 10px;
 }
 .detail-list li {
-  position: relative; padding-left: 20px; color: var(--text); line-height: 1.7; font-size: 15px;
+  position: relative; padding-left: 22px; color: var(--text); line-height: 1.7; font-size: 15px;
 }
 .detail-list li::before {
-  content: "•"; position: absolute; left: 4px; color: var(--sub); font-size: 18px;
+  content: "🐾"; position: absolute; left: 0; font-size: 12px; top: 2px; opacity: 0.8;
 }
 
 /* 設定テーブル */
 .settings-table-wrapper {
-  overflow-x: auto; border: 1px solid var(--border); border-radius: 12px;
+  overflow-x: auto; border: 1px solid var(--border); border-radius: 14px;
   background: var(--card-inner); margin-top: 14px;
 }
 .settings-table {
@@ -255,34 +264,34 @@ h1 { font-size: 34px; margin: 0 0 6px 0; }
 .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 12px; }
 @media (max-width: 600px) {
   .form-row, .form-row-3 { grid-template-columns: 1fr; }
-  h1 { font-size: 28px; }
+  h1 { font-size: 26px; }
 }
 .form-input, .form-textarea, .form-select {
   width: 100%; background: var(--card-inner); border: 1px solid var(--border);
-  color: var(--text); padding: 12px 14px; border-radius: 10px; font-size: 15px;
+  color: var(--text); padding: 12px 14px; border-radius: 12px; font-size: 15px;
   outline: none; font-family: inherit;
 }
-.form-input:focus, .form-textarea:focus, .form-select:focus { border-color: #38bdf8; }
+.form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--c-tora); }
 .form-textarea { resize: vertical; min-height: 120px; }
 
 /* ファイル選択枠 */
 .file-upload-box {
-  background: var(--card-inner); border: 2px dashed var(--border); border-radius: 12px;
+  background: var(--card-inner); border: 2px dashed var(--border); border-radius: 14px;
   padding: 20px; text-align: center; cursor: pointer; transition: border-color .2s, background .2s; position: relative;
 }
-.file-upload-box:hover { border-color: #38bdf8; background: var(--hover); }
+.file-upload-box:hover { border-color: var(--c-tora); background: var(--hover); }
 .file-upload-box input[type="file"] {
   position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
 }
 .file-upload-icon { font-size: 28px; margin-bottom: 6px; color: var(--sub); }
 .file-upload-text { font-size: 14px; font-weight: bold; color: var(--text); }
 .file-upload-sub { font-size: 12px; color: var(--sub); margin-top: 4px; }
-.file-selected-name { margin-top: 10px; font-size: 13px; color: #38bdf8; font-weight: bold; word-break: break-all; }
+.file-selected-name { margin-top: 10px; font-size: 13px; color: var(--c-tora); font-weight: bold; word-break: break-all; }
 
 /* 設定項目エリア */
 .setting-items-container { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
 .setting-item-card {
-  background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px;
+  background: var(--card-inner); border: 1px solid var(--border); border-radius: 14px;
   padding: 14px; display: flex; flex-direction: column; gap: 10px;
 }
 .setting-item-header { display: flex; justify-content: space-between; align-items: center; }
@@ -297,39 +306,51 @@ h1 { font-size: 34px; margin: 0 0 6px 0; }
   .setting-detail-grid-2 { grid-template-columns: 1fr 1fr; }
 }
 .add-setting-btn {
-  background: transparent; border: 1px dashed #38bdf8; color: #38bdf8; padding: 10px;
-  border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 8px;
+  background: transparent; border: 1px dashed var(--c-tora); color: var(--c-tora); padding: 10px;
+  border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 8px;
 }
-.add-setting-btn:hover { background: rgba(56, 189, 248, 0.1); }
+.add-setting-btn:hover { background: rgba(224, 149, 83, 0.1); }
 
 .submit-btn {
-  width: 100%; background: #38bdf8; color: #0b1120; border: none; padding: 14px;
-  border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 14px;
+  width: 100%; background: var(--c-tora); color: #201305; border: none; padding: 14px;
+  border-radius: 14px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 14px;
+  transition: opacity .2s, transform .1s;
 }
+.submit-btn:hover { opacity: 0.92; }
+.submit-btn:active { transform: scale(0.99); }
 .submit-btn.danger { background: #ef4444; color: #fff; }
 .submit-btn.admin { background: #fbbf24; color: #1f2937; }
 .submit-btn.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-.submit-btn:hover { opacity: 0.9; }
 
 .form-status {
-  margin-top: 14px; padding: 12px; border-radius: 8px; font-size: 14px; text-align: center; display: none;
+  margin-top: 14px; padding: 12px; border-radius: 10px; font-size: 14px; text-align: center; display: none;
 }
 .form-status.success { display: block; background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
 
-/* カード一覧表示 */
+/* バグカード・一覧カード */
 .custom-list-container { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
 .custom-card {
   background: var(--card-inner); border: 1px solid var(--border);
-  border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px;
+  border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; position: relative;
 }
-.custom-card.border-gold { border-left: 4px solid #fbbf24; }
+.custom-card.border-gold { border-left: 4px solid var(--c-tora); }
 .card-header-row { display: flex; justify-content: space-between; align-items: center; }
-.card-tag { padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: bold; }
-.card-tag.gold { background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); }
 
-/* F&Q */
+/* 🐾 【項目1の修正】未定義だったボタンスタイル＆翻訳ヒントを追加 */
+.bug-card-del-btn {
+  background: transparent; border: none; font-size: 16px; cursor: pointer;
+  padding: 4px 8px; border-radius: 6px; line-height: 1; color: var(--sub);
+  transition: background .2s, color .2s;
+}
+.bug-card-del-btn:hover { background: var(--hover); color: #ff4d4d; }
+
+.translating-hint {
+  font-size: 11px; color: var(--sub); font-style: italic; margin-left: 6px;
+}
+
+/* FAQ */
 .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
-.faq-item { background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.faq-item { background: var(--card-inner); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
 .faq-question {
   padding: 16px; font-weight: bold; cursor: pointer; display: flex;
   justify-content: space-between; align-items: center; user-select: none; font-size: 15px;
@@ -343,11 +364,11 @@ h1 { font-size: 34px; margin: 0 0 6px 0; }
 /* コマンド一覧 */
 .command-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
 .command-card {
-  background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px;
+  background: var(--card-inner); border: 1px solid var(--border); border-radius: 14px;
   padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
 }
 .command-info { display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
-.command-code { font-family: Consolas, monospace; font-size: 16px; font-weight: bold; color: #38bdf8; }
+.command-code { font-family: Consolas, monospace; font-size: 16px; font-weight: bold; color: var(--c-tora); }
 .command-desc { font-size: 13px; color: var(--sub); margin: 0; }
 .copy-btn {
   background: var(--card); border: 1px solid var(--border); color: var(--text);
@@ -359,11 +380,11 @@ h1 { font-size: 34px; margin: 0 0 6px 0; }
 /* 導入ガイド */
 .guide-step {
   display: flex; gap: 14px; padding: 16px; background: var(--card-inner);
-  border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px;
+  border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px;
 }
 .step-number {
-  width: 32px; height: 32px; border-radius: 50%; background: #38bdf8;
-  color: #0b1120; font-weight: bold; display: flex; align-items: center;
+  width: 32px; height: 32px; border-radius: 50%; background: var(--c-tora);
+  color: #201305; font-weight: bold; display: flex; align-items: center;
   justify-content: center; flex-shrink: 0; font-size: 14px;
 }
 .step-content h3 { margin: 0 0 6px 0; font-size: 16px; }
@@ -371,24 +392,24 @@ h1 { font-size: 34px; margin: 0 0 6px 0; }
 
 /* 管理者ボックス */
 .admin-custom-box {
-  background: var(--card-inner); border: 1px dashed #fbbf24; border-radius: 12px;
+  background: var(--card-inner); border: 1px dashed #fbbf24; border-radius: 14px;
   padding: 16px; margin-bottom: 24px;
 }
 
 /* 検索モーダル */
 .search-modal-box {
   width: 100%; max-width: 500px; background: var(--card); border: 1px solid var(--border);
-  border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px;
+  border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px;
 }
 .search-modal-input-wrap { position: relative; }
 .search-results-list { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
 .search-result-item {
-  padding: 10px 12px; border-radius: 8px; background: var(--card-inner);
+  padding: 10px 12px; border-radius: 10px; background: var(--card-inner);
   border: 1px solid var(--border); cursor: pointer; text-decoration: none; color: var(--text);
   display: flex; justify-content: space-between; align-items: center;
 }
 .search-result-item:hover { background: var(--hover); }
-.search-result-type { font-size: 11px; padding: 2px 6px; border-radius: 4px; background: var(--card); color: var(--sub); }
+.search-result-type { font-size: 11px; padding: 2px 6px; border-radius: 6px; background: var(--card); color: var(--sub); }
 
 footer {
   margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
@@ -401,7 +422,7 @@ footer {
 .modal.show { display: flex; }
 .modal-content {
   width: 100%; max-width: 400px; background: var(--card); color: var(--text);
-  border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+  border: 1px solid var(--border); border-radius: 18px; padding: 24px;
 }
 .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
 .modal-header h2 { margin: 0; font-size: 20px; }
@@ -410,7 +431,7 @@ footer {
 .setting-row:last-child { margin-bottom: 0; }
 select {
   background: var(--bg); color: var(--text); border: 1px solid var(--border);
-  padding: 8px 12px; border-radius: 8px; font-size: 14px; outline: none;
+  padding: 8px 12px; border-radius: 10px; font-size: 14px; outline: none;
 }
 </style>
 </head>
@@ -425,7 +446,10 @@ select {
       <span class="menu-bar"></span>
       <span class="menu-bar"></span>
     </button>
-    <span class="header-title"><span style="color: #DDBB99 !important;">Tora</span> MOD</span>
+    <span class="header-title">
+      <span class="header-paw-icon">🐾</span>
+      <span class="tora-text">Tora</span> MOD
+    </span>
   </div>
   <div class="header-right">
     <button class="header-icon-btn" onclick="openGlobalSearch()" title="検索">🔍</button>
@@ -446,26 +470,26 @@ select {
 
 <nav class="sidebar" id="sidebar">
   <div class="sidebar-header">
-    <h3 onclick="handleMenuSecretTap()"><span id="sidebarMenuTitle" data-ja="メニュー" data-en="Menu">メニュー</span> <span id="adminBadge" class="admin-badge" style="display: none;">ADMIN</span></h3>
+    <h3 onclick="handleMenuSecretTap()"><span id="sidebarMenuTitle" data-ja="🐾 メニュー" data-en="🐾 Menu">🐾 メニュー</span> <span id="adminBadge" class="admin-badge" style="display: none;">ADMIN</span></h3>
     <button class="sidebar-close" onclick="toggleSidebar()">×</button>
   </div>
 
   <div class="menu-section">
     <div class="menu-section-title" data-ja="メイン" data-en="MAIN">メイン</div>
-    <a class="menu-link" onclick="showPage('home')" data-ja="トップページ" data-en="Home">トップページ</a>
-    <a class="menu-link suggest" onclick="showPage('suggest')" data-ja="役職を提案する" data-en="Suggest Role">役職を提案する</a>
-    <a class="menu-link bug" onclick="showPage('bug')" data-ja="バグ報告" data-en="Report Bug">バグ報告</a>
-    <a class="menu-link bug-list" onclick="showPage('bug-list')" data-ja="バグ一覧（対応中）" data-en="Known Bugs">バグ一覧（対応中）</a>
+    <a class="menu-link" onclick="showPage('home')" data-ja="🏠 トップページ" data-en="🏠 Home">🏠 トップページ</a>
+    <a class="menu-link suggest" onclick="showPage('suggest')" data-ja="💡 役職を提案する" data-en="💡 Suggest Role">💡 役職を提案する</a>
+    <a class="menu-link bug" onclick="showPage('bug')" data-ja="🐛 バグ報告" data-en="🐛 Report Bug">🐛 バグ報告</a>
+    <a class="menu-link bug-list" onclick="showPage('bug-list')" data-ja="📋 バグ一覧（対応中）" data-en="📋 Known Bugs">📋 バグ一覧（対応中）</a>
   </div>
 
   <div class="menu-section">
     <div class="menu-section-title" data-ja="ガイド・サポート" data-en="GUIDE & SUPPORT">ガイド・サポート</div>
-    <a class="menu-link" onclick="showPage('install')" data-ja="MOD導入ガイド" data-en="Installation Guide">MOD導入ガイド</a>
-    <a class="menu-link" onclick="showPage('faq')" data-ja="よくある質問 (FAQ)" data-en="FAQ">よくある質問 (FAQ)</a>
-    <a class="menu-link" onclick="showPage('commands')" data-ja="コマンド一覧" data-en="Commands">コマンド一覧</a>
+    <a class="menu-link" onclick="showPage('install')" data-ja="📖 MOD導入ガイド" data-en="📖 Installation Guide">📖 MOD導入ガイド</a>
+    <!-- 🐾 【項目3の修正】FAQに統一 -->
+    <a class="menu-link" onclick="showPage('faq')" data-ja="❓ よくある質問 (FAQ)" data-en="❓ FAQ">❓ よくある質問 (FAQ)</a>
+    <a class="menu-link" onclick="showPage('commands')" data-ja="⌨️ コマンド一覧" data-en="⌨️ Commands">⌨️ コマンド一覧</a>
   </div>
 
-  <!-- 役職一覧セクション（すべての役職を復活＆重複リンクなし） -->
   <div class="menu-section">
     <div class="menu-section-title" data-ja="役職一覧" data-en="ROLES">役職一覧</div>
     <a class="menu-link all"         onclick="showPage('roles'); selectFilter(document.querySelector('.filter-btn.all'), 'all');" data-ja="すべての役職" data-en="All Roles">すべての役職</a>
@@ -480,7 +504,7 @@ select {
 
   <div class="menu-section">
     <div class="menu-section-title" data-ja="その他" data-en="OTHER">その他</div>
-    <a class="menu-link" onclick="toggleSidebar(); openSettings();" data-ja="システム設定" data-en="System Settings">システム設定</a>
+    <a class="menu-link" onclick="toggleSidebar(); openSettings();" data-ja="⚙️ システム設定" data-en="⚙️ System Settings">⚙️ システム設定</a>
   </div>
 </nav>
 
@@ -505,22 +529,24 @@ select {
       </div>
     </div>
 
-    <h1><span style="color: #DDBB99 !important;">Tora</span> MOD</h1>
-    <div class="subtitle"><span style="color: #DDBB99 !important;">Tora</span> MOD Official Wiki</div>
+    <h1>🐾 <span class="tora-text">Tora</span> MOD</h1>
+    <div class="subtitle"><span class="tora-text">Tora</span> MOD Official Wiki</div>
 
     <section class="info-card">
-      <h2>Welcome to <span style="color: #DDBB99 !important;">Tora</span> MOD Wiki</h2>
-      <p id="homeWelcomeDesc" data-html data-ja="&lt;span style=&quot;color: #DDBB99 !important;&quot;&gt;Tora&lt;/span&gt; MODに関する情報をまとめたWikiです。&lt;br&gt;役職・システム・設定などの最新情報を随時掲載していきます。" data-en="An official wiki compiling information about Tora MOD. Role details, game systems, and configuration options will be posted here regularly.">
-        <span style="color: #DDBB99 !important;">Tora</span> MODに関する情報をまとめたWikiです。<br>
-        役職・システム・設定などの最新情報を随時掲載していきます。
+      <h2>Welcome to <span class="tora-text">Tora</span> MOD Wiki</h2>
+      <p id="homeWelcomeDesc" data-html data-ja="&lt;span class=&quot;tora-text&quot;&gt;Tora&lt;/span&gt; MODに関する情報をまとめたWikiです。&lt;br&gt;役職・システム・設定などの最新情報を随時掲載していきます🐾" data-en="An official wiki compiling information about Tora MOD. Role details, game systems, and configuration options will be posted here regularly. 🐾">
+        <span class="tora-text">Tora</span> MODに関する情報をまとめたWikiです。<br>
+        役職・システム・設定などの最新情報を随時掲載していきます🐾
       </p>
     </section>
 
+    <!-- 🐾 茶白猫モチーフの案内を追加 -->
     <section class="info-card">
-      <h2><span style="color: #DDBB99 !important;">Tora</span> <span id="homeWhatIsTitle" data-ja="MODとは？" data-en="MOD Overview">MODとは？</span></h2>
-      <p id="homeWhatIsDesc" data-html data-ja="Among Usをさらに深く、スリリングに遊ぶために現在開発を進めている拡張MODです。&lt;br&gt;現在はまだ未完成（開発途中）ですが、通常プレイにはない独自の役職や特殊ルールを多数追加し、従来の推理戦に加えてより奥深い駆け引きや戦略性を楽しめるMODを目指して鋭意制作を進めています。" data-en="An expansion mod currently in development to bring deeper and more thrilling gameplay to Among Us. Although still a work in progress, it aims to introduce a wide variety of unique custom roles and special rules for enhanced deduction and strategic depth.">
-        Among Usをさらに深く、スリリングに遊ぶために現在開発を進めている拡張MODです。<br>
-        現在はまだ未完成（開発途中）ですが、通常プレイにはない独自の役職や特殊ルールを多数追加し、従来の推理戦に加えてより奥深い駆け引きや戦略性を楽しめるMODを目指して鋭意制作を進めています。
+      <h2><span class="tora-text">Tora</span> <span id="homeWhatIsTitle" data-ja="MODとは？" data-en="MOD Overview">MODとは？</span></h2>
+      <p id="homeWhatIsDesc" data-html data-ja="Among Usをさらに深く、スリリングに遊ぶために開発を進めている拡張MODです。&lt;br&gt;（名前の「Tora」は、愛らしい茶白の猫がモチーフになっています🐾）&lt;br&gt;&lt;br&gt;通常プレイにはない独自の役職や特殊ルールを多数追加し、従来の推理戦に加えてより奥深い駆け引きや戦略性を楽しめるMODを目指して鋭意制作を進めています。" data-en="An expansion mod currently in development to bring deeper and more thrilling gameplay to Among Us. (Named after a beloved red tabby &amp; white cat! 🐾)&lt;br&gt;&lt;br&gt;It aims to introduce a wide variety of unique custom roles and special rules for enhanced deduction and strategic depth.">
+        Among Usをさらに深く、スリリングに遊ぶために開発を進めている拡張MODです。<br>
+        （名前の「Tora」は、愛らしい茶白の猫がモチーフになっています🐾）<br><br>
+        通常プレイにはない独自の役職や特殊ルールを多数追加し、従来の推理戦に加えてより奥深い駆け引きや戦略性を楽しめるMODを目指して鋭意制作を進めています。
       </p>
     </section>
 
@@ -556,7 +582,7 @@ select {
   <!-- ② 役職一覧ページ -->
   <div id="page-roles" class="page-view">
     <h1 data-ja="役職一覧" data-en="Role List">役職一覧</h1>
-    <div class="subtitle"><span style="color: #DDBB99 !important;">Tora</span> MOD Roles</div>
+    <div class="subtitle"><span class="tora-text">Tora</span> MOD Roles</div>
 
     <!-- 管理者用：役職直接追加＆✏️ 編集フォーム -->
     <div id="adminRoleAddBox" class="admin-custom-box" style="display: none;">
@@ -604,7 +630,7 @@ select {
     <section class="search-container">
       <div class="search-box-wrapper">
         <svg class="search-icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="text" id="roleSearchInput" class="search-input" placeholder="役職名で検索" data-placeholder-ja="役職名で検索" data-placeholder-en="Search by role name..." oninput="renderRolesDisplay()">
+        <input type="text" id="roleSearchInput" class="search-input" placeholder="役職名で検索..." data-placeholder-ja="役職名で検索..." data-placeholder-en="Search by role name..." oninput="renderRolesDisplay()">
       </div>
 
       <div class="mode-tabs">
@@ -784,7 +810,7 @@ select {
           <button type="button" class="add-setting-btn" onclick="createSettingCard('settingItemsContainer')" data-ja="＋ 設定項目を追加" data-en="+ Add Setting Option">＋ 設定項目を追加</button>
         </div>
 
-        <button type="submit" class="submit-btn" id="submitBtn" data-ja="提案" data-en="Submit Proposal">提案</button>
+        <button type="submit" class="submit-btn" id="submitBtn" data-ja="提案する 🐾" data-en="Submit Proposal 🐾">提案する 🐾</button>
         <div id="formStatus" class="form-status" data-ja="送信が完了しました！提案ありがとうございます。" data-en="Proposal submitted successfully! Thank you.">送信が完了しました！提案ありがとうございます。</div>
       </form>
     </section>
@@ -828,7 +854,7 @@ select {
           </div>
         </div>
 
-        <button type="submit" class="submit-btn danger" id="bugSubmitBtn" data-ja="バグを報告する" data-en="Submit Bug Report">バグを報告する</button>
+        <button type="submit" class="submit-btn danger" id="bugSubmitBtn" data-ja="バグを報告する 🐾" data-en="Submit Bug Report 🐾">バグを報告する 🐾</button>
         <div id="bugFormStatus" class="form-status" data-ja="バグ報告を送信しました。ご協力ありがとうございます！" data-en="Bug report submitted. Thank you for your feedback!">バグ報告を送信しました。ご協力ありがとうございます！</div>
       </form>
     </section>
@@ -891,9 +917,9 @@ select {
     </section>
   </div>
 
-  <!-- ⑦ よくある質問（F&Q）ページ -->
+  <!-- ⑦ よくある質問（FAQ）ページ 🐾 【項目3の修正】F&Q → FAQ -->
   <div id="page-faq" class="page-view">
-    <h1 data-ja="よくある質問 (F&Q)" data-en="Frequently Asked Questions (F&Q)">よくある質問 (F&Q)</h1>
+    <h1 data-ja="よくある質問 (FAQ)" data-en="Frequently Asked Questions (FAQ)">よくある質問 (FAQ)</h1>
     <div class="subtitle">FAQ & Troubleshooting</div>
 
     <section class="info-card">
@@ -902,7 +928,7 @@ select {
       <div class="faq-list">
         <div class="faq-item" onclick="toggleFaq(this)">
           <div class="faq-question">
-            <span data-ja="Q. MODを入れていないフレンドも参加できますか？" data-en="Q. Can friends without the mod join?">Q. MODを入れていないフレンドも参加できますか？</span>
+            <span data-ja="Q. MODを入れていないフレンドも参加できますか？" data-en="Q. Can friends without the mod join?">🐾 Q. MODを入れていないフレンドも参加できますか？</span>
             <span class="faq-arrow">▼</span>
           </div>
           <div class="faq-answer" data-ja="ホストMODモードで部屋が立てられている場合は、部屋主（ホスト）だけがPCでMODを入れていれば、他の参加者はMODなし（スマホやSwitchなど）でも参加可能です！クライアント専用機能を使う場合は全員の導入が必要です。" data-en="If hosted in Host-only Mode, only the room host needs the mod installed! Other players on mobile, console, or vanilla PC can join freely. Client-specific features require everyone to install.">
@@ -912,7 +938,7 @@ select {
 
         <div class="faq-item" onclick="toggleFaq(this)">
           <div class="faq-question">
-            <span data-ja="Q. 起動時に画面が真っ暗になる・クラッシュします" data-en="Q. Black screen on launch or game crashes?">Q. 起動時に画面が真っ暗になる・クラッシュします</span>
+            <span data-ja="Q. 起動時に画面が真っ暗になる・クラッシュします" data-en="Q. Black screen on launch or game crashes?">🐾 Q. 起動時に画面が真っ暗になる・クラッシュします</span>
             <span class="faq-arrow">▼</span>
           </div>
           <div class="faq-answer" data-ja="Among Us本体のバージョンとMODの対応バージョンが合っていない可能性があります。初回の起動時は1〜2分黒画面が続くことがあるため少しお待ちください。" data-en="Your Among Us version may not match the supported mod version. Note that the first launch may take 1-2 minutes on a black screen.">
@@ -922,7 +948,7 @@ select {
 
         <div class="faq-item" onclick="toggleFaq(this)">
           <div class="faq-question">
-            <span data-ja="Q. 公式サーバーでBANされる心配はありますか？" data-en="Q. Is there any risk of being banned on official servers?">Q. 公式サーバーでBANされる心配はありますか？</span>
+            <span data-ja="Q. 公式サーバーでBANされる心配はありますか？" data-en="Q. Is there any risk of being banned on official servers?">🐾 Q. 公式サーバーでBANされる心配はありますか？</span>
             <span class="faq-arrow">▼</span>
           </div>
           <div class="faq-answer" data-ja="プライベートマッチ（非公開部屋）で遊ぶ分には問題ありません。必ず身内やカスタムマッチで遊んでください。" data-en="Playing custom mods in private lobbies with friends is safe. Avoid using in public lobbies to prevent reports.">
@@ -972,10 +998,10 @@ select {
 </main>
 
 <footer>
-  <span style="color: #DDBB99 !important;">Tora</span> MOD Wiki
+  🐾 <span class="tora-text">Tora</span> MOD Wiki - Inspired by a sweet orange &amp; white cat 🐱
 </footer>
 
-<!-- 設定モーダル（テーマ・言語・文字サイズ） -->
+<!-- 設定モーダル -->
 <div class="modal" id="settingsModal">
   <div class="modal-content">
     <div class="modal-header">
@@ -1010,11 +1036,11 @@ select {
   </div>
 </div>
 
-<!-- サイト内キーワード一発検索モーダル -->
+<!-- サイト内キーワード検索モーダル -->
 <div class="modal" id="globalSearchModal">
   <div class="search-modal-box">
     <div class="modal-header" style="margin-bottom: 10px;">
-      <h2 style="font-size: 18px;" data-ja="Wiki内キーワード検索" data-en="Global Wiki Search">Wiki内キーワード検索</h2>
+      <h2 style="font-size: 18px;" data-ja="🐾 Wiki内キーワード検索" data-en="🐾 Global Wiki Search">🐾 Wiki内キーワード検索</h2>
       <button class="close" onclick="closeGlobalSearch()">×</button>
     </div>
     <div class="search-modal-input-wrap">
@@ -1057,14 +1083,12 @@ async function api(method, p, body) {
   let data = null;
   try { data = await res.json(); } catch (e) {}
   if (res.status === 401 && adminKey) {
-    // キーが変わった・無効になった
     adminKey = ""; isAdmin = false; store.remove("tora-admin-key");
     updateAdminUI();
   }
   return { ok: res.ok, status: res.status, data };
 }
 
-/* 送信失敗の理由を利用者向けの文にする */
 function submitErrorMessage(r) {
   const en = currentLang === 'en';
   if (!r) return en ? BOT_OFFLINE_MSG_EN : BOT_OFFLINE_MSG;
@@ -1078,7 +1102,6 @@ function submitErrorMessage(r) {
   return en ? BOT_OFFLINE_MSG_EN : BOT_OFFLINE_MSG;
 }
 
-/* 起動時に必須だった欄を控えておく (管理者モードの切り替えで戻すため) */
 const baseRequiredInputs = Array.from(document.querySelectorAll("#roleSuggestForm [required], #bugReportForm [required]"));
 
 function updateAdminUI() {
@@ -1123,7 +1146,6 @@ function updateAdminUI() {
   if (bugSubmit) bugSubmit.disabled = (isPaused && !isAdmin);
 
   baseRequiredInputs.forEach(el => { el.required = !isAdmin; });
-  // 陣営や種別で隠れている欄の必須を付け直す (隠れた欄が必須のままだと送信が止まる)
   const campSel = document.getElementById("roleCamp");
   if (campSel) handleCampChange(campSel.value);
   switchProposalType(currentProposalType);
@@ -1182,7 +1204,6 @@ async function toggleSubmissionPause() {
   alert(isPaused ? (currentLang === 'en' ? "Submissions paused." : "提案・バグ報告の受付を一時停止しました。") : (currentLang === 'en' ? "Submissions resumed!" : "提案・バグ報告の受付を再開しました！"));
 }
 
-/* お知らせ・受付停止 (bot に保存して全員に出す) */
 function applyServerSettings(data) {
   if (!data || typeof data !== "object") return;
   announcementText = String(data.announcement || "");
@@ -1248,7 +1269,7 @@ async function removeAnnouncement() {
   document.getElementById("adminNoticeInput").value = "";
 }
 
-/* 初期役職データ（画像サンプルのイビルギャンブラー収録） */
+/* 初期役職データ */
 const defaultRoles = [
   {
     id: "default-1",
@@ -1267,7 +1288,6 @@ const defaultRoles = [
   }
 ];
 
-/* 役職一覧は bot に保存し、最後に取れた物をこのブラウザにも控える (bot が落ちていても見られるように) */
 let customRolesList = defaultRoles;
 let rolesFromServer = false;
 try {
@@ -1297,13 +1317,12 @@ async function saveRolesToServer(nextList) {
   return true;
 }
 
-/* 以前はこのブラウザにだけ保存していた役職を、bot に移す */
 async function offerLocalRoleUpload() {
   let local = null;
   try { local = JSON.parse(store.get("tora-custom-roles") || "null"); } catch (e) {}
   if (!Array.isArray(local) || local.length === 0) return;
   await fetchServerRoles();
-  if (!rolesFromServer) return; // bot に届かない時は次に管理者モードへ入った時に聞く
+  if (!rolesFromServer) return;
   const serverEmpty = customRolesList === defaultRoles;
   const msg = currentLang === 'en'
     ? `This browser has ${local.length} role(s) saved only locally. Upload them to the bot so everyone can see them?` + (serverEmpty ? "" : "\n(They will be added to the roles already on the bot.)")
@@ -1324,7 +1343,6 @@ async function offerLocalRoleUpload() {
   }
 }
 
-/* 設定項目カードの中身を読む */
 function collectSettings(containerId) {
   const list = [];
   document.querySelectorAll(`#${containerId} .setting-item-card`).forEach(card => {
@@ -1341,7 +1359,6 @@ function collectSettings(containerId) {
   return list;
 }
 
-/* 設定項目を表に出す文にする */
 function settingDetailText(s) {
   if (!s) return "";
   if (!s.type) return s.detail || "";
@@ -1356,7 +1373,6 @@ function settingDetailText(s) {
   return d.join(" / ") || unit;
 }
 
-/* 管理者用：役職直接追加＆✏️ 編集機能 */
 async function saveRoleDirectlyByAdmin() {
   if (!isAdmin) return;
   const editId = document.getElementById("editingRoleId").value;
@@ -1372,7 +1388,6 @@ async function saveRoleDirectlyByAdmin() {
 
   const settingsList = collectSettings("adminSettingItemsContainer");
   const descLines = desc.split("\n").filter(l => l.trim() !== "");
-  // 古い一覧を書き戻して他の管理者の変更を消さないよう、保存の前に最新を取る
   await fetchServerRoles();
   if (!rolesFromServer) { alert(submitErrorMessage(null)); return; }
   const base = customRolesList;
@@ -1403,7 +1418,6 @@ function editRoleByAdmin(roleId, event) {
   document.getElementById("adminRoleMode").value = target.mode || "両方";
   document.getElementById("adminRoleDesc").value = (target.descLines || []).join("\n");
 
-  // 設定項目も読み込む (読み込まないと保存した時に消える)
   document.getElementById("adminSettingItemsContainer").innerHTML = "";
   (target.settingsList || []).forEach(s => {
     const preset = s.type ? s : { name: s.name, type: "text", text: s.detail || "" };
@@ -1486,12 +1500,10 @@ const MODE_LABEL = {
 
 function campLabel(camp) {
   if (currentLang === 'en') return CAMP_EN[camp] || camp;
-  // 「〇〇陣営」と言えるのはこの 3 つだけ
   if (["インポスター", "マッドメイト", "クルーメイト"].includes(camp)) return camp + "陣営";
   return camp;
 }
 
-/* 役職リスト描画 */
 function renderRolesDisplay() {
   const container = document.getElementById("rolesListDisplay");
   if (!container) return;
@@ -1553,7 +1565,6 @@ function renderRolesDisplay() {
   });
 }
 
-/* 役職詳細表示 */
 function showRoleDetail(role) {
   const campColor = getCampColor(role.camp);
 
@@ -1719,7 +1730,6 @@ function handleCombiCampChange() {
   win2Input.required = (camp2 === "第三陣営" && !isAdmin);
 }
 
-/* 設定項目カード生成 */
 let settingItemCount = 0;
 function createSettingCard(containerId, preset) {
   settingItemCount++;
@@ -1792,7 +1802,7 @@ function toggleSettingType(selectEl) {
   card.querySelector(".setting-detail-text").style.display = selectEl.value === "text" ? "block" : "none";
 }
 
-const MAX_LOG_FILE_BYTES = 8 * 1024 * 1024;
+const MAX_LOG_FILE_BYTES = 2 * 1024 * 1024; // 2MBに調整
 
 function handleFileSelected(input) {
   const nameDisplay = document.getElementById("selectedFileName");
@@ -1812,7 +1822,6 @@ function showFormStatus(el, text, ok) {
   el.style.display = "block";
 }
 
-/* ① 役職提案 送信処理 (bot が Discord へ投稿する) */
 async function handleSuggestSubmit(event) {
   event.preventDefault();
   if (isPaused && !isAdmin) {
@@ -1847,7 +1856,7 @@ async function handleSuggestSubmit(event) {
   let r = null;
   try { r = await api("POST", "api/suggest", payload); } catch (e) {}
   if (r && r.ok) {
-    showFormStatus(formStatus, currentLang === 'en' ? "Proposal submitted! Thank you." : "提案を送信しました！ありがとうございます。", true);
+    showFormStatus(formStatus, currentLang === 'en' ? "Proposal submitted! Thank you. 🐾" : "提案を送信しました！ありがとうございます🐾", true);
     document.getElementById("roleSuggestForm").reset();
     document.getElementById("settingItemsContainer").innerHTML = "";
     switchProposalType('role'); handleCampChange("インポスター");
@@ -1855,10 +1864,9 @@ async function handleSuggestSubmit(event) {
     alert(submitErrorMessage(r));
   }
   submitBtn.disabled = (isPaused && !isAdmin);
-  submitBtn.textContent = currentLang === 'en' ? "Submit Proposal" : "提案";
+  submitBtn.textContent = currentLang === 'en' ? "Submit Proposal 🐾" : "提案する 🐾";
 }
 
-/* ② バグ報告 送信処理 (ログはファイルのまま Discord に添付される) */
 async function handleBugSubmit(event) {
   event.preventDefault();
   if (isPaused && !isAdmin) {
@@ -1871,7 +1879,7 @@ async function handleBugSubmit(event) {
   const logFile = (fileInput.files && fileInput.files[0]) ? fileInput.files[0] : null;
   const resetBtn = () => {
     submitBtn.disabled = (isPaused && !isAdmin);
-    submitBtn.textContent = currentLang === 'en' ? "Submit Bug Report" : "バグを報告する";
+    submitBtn.textContent = currentLang === 'en' ? "Submit Bug Report 🐾" : "バグを報告する 🐾";
   };
 
   if (!isAdmin && !logFile) {
@@ -1884,7 +1892,6 @@ async function handleBugSubmit(event) {
   let log = "";
   if (logFile) {
     try {
-      // 大きすぎるログは末尾 (エラーが出る所) だけ送る
       const blob = logFile.size > MAX_LOG_FILE_BYTES ? logFile.slice(logFile.size - MAX_LOG_FILE_BYTES) : logFile;
       log = await blob.text();
     } catch (e) {
@@ -1905,7 +1912,7 @@ async function handleBugSubmit(event) {
   } catch (e) {}
 
   if (r && r.ok) {
-    showFormStatus(formStatus, currentLang === 'en' ? "Bug report submitted! Thank you." : "バグ報告を送信しました。ご協力ありがとうございます！", true);
+    showFormStatus(formStatus, currentLang === 'en' ? "Bug report submitted! Thank you. 🐾" : "バグ報告を送信しました。ご協力ありがとうございます！🐾", true);
     document.getElementById("bugReportForm").reset();
     document.getElementById("selectedFileName").style.display = "none";
   } else {
@@ -1914,16 +1921,14 @@ async function handleBugSubmit(event) {
   resetBtn();
 }
 
-/* 自動翻訳＆キャッシュ (英語表示の時だけ使う) */
 let bugTranslationCache = {};
 try { bugTranslationCache = JSON.parse(store.get("tora-bug-translations") || "{}") || {}; } catch (e) {}
-// 以前のキャッシュに混ざった翻訳サービスの警告文を捨てる
 Object.keys(bugTranslationCache).forEach(k => {
   if (/MYMEMORY|QUERY LENGTH LIMIT|INVALID LANGUAGE PAIR/i.test(bugTranslationCache[k] || "")) delete bugTranslationCache[k];
 });
 
 const translationInFlight = new Map();
-const MAX_TRANSLATE_CHARS = 450; // MyMemory は 500 字まで
+const MAX_TRANSLATE_CHARS = 450;
 
 async function translateTextToEn(text) {
   if (!text) return "";
@@ -1951,7 +1956,6 @@ async function translateTextToEn(text) {
   try { return await job; } finally { translationInFlight.delete(text); }
 }
 
-/* ③ バグ一覧 */
 let loadedBugs = [];
 
 function setBugListMessage(text, color) {
@@ -1966,7 +1970,7 @@ function setBugListMessage(text, color) {
 async function fetchBugList() {
   const container = document.getElementById("bugListDisplay");
   if (!container) return;
-  setBugListMessage(currentLang === 'en' ? 'Fetching bug list...' : 'Botから最新のバグ一覧を取得中...');
+  setBugListMessage(currentLang === 'en' ? 'Fetching bug list... 🐾' : 'Botから最新のバグ一覧を取得中... 🐾');
 
   try {
     const response = await fetch(apiUrl("api/bugs"));
@@ -1981,7 +1985,7 @@ async function fetchBugList() {
   }
 
   if (loadedBugs.length === 0) {
-    setBugListMessage(currentLang === 'en' ? 'No tracked bugs currently! ✨' : '現在、対応中のバグはありません！✨');
+    setBugListMessage(currentLang === 'en' ? 'No tracked bugs currently! ✨🐾' : '現在、対応中のバグはありません！✨🐾');
     return;
   }
   renderBugList();
@@ -2052,7 +2056,6 @@ async function deleteBugDirectly(bugId) {
   else alert(submitErrorMessage(r));
 }
 
-/* ⑤ サイト内まるごとキーワード検索 */
 const searchDatabase = [
   { type: "ページ", typeEn: "Page", title: "トップページ", titleEn: "Home", page: "home", desc: "Tora MOD 公式Wikiのメイン画面" },
   { type: "ページ", typeEn: "Page", title: "役職一覧", titleEn: "Role List", page: "roles", desc: "インポスター・クルーなどの全役職" },
@@ -2136,7 +2139,6 @@ function handleGlobalSearch(keyword) {
   });
 }
 
-/* テーマ・言語・文字サイズ管理 */
 const savedTheme = store.get("tora-theme") || "dark";
 let currentLang = store.get("tora-lang") === "en" ? "en" : "ja";
 const savedFontSize = store.get("tora-font-size") || "normal";
@@ -2185,11 +2187,9 @@ function applyLanguage(lang) {
   loadAnnouncement();
 }
 
-/* 管理者の役職フォームの見出しを今の言語で付け直す */
 function cancelRoleEditTitleRefresh() {
   const editing = document.getElementById("editingRoleId").value;
   if (!editing) {
-    // 入力途中の欄は消さず、見出しとボタンの文字だけ付け直す
     document.getElementById("adminRoleBoxTitle").textContent = currentLang === 'en' ? "[ADMIN] Add / Edit Custom Role" : "[ADMIN] 役職の直接追加 / 編集";
     document.getElementById("adminRoleSaveBtn").textContent = currentLang === 'en' ? "Add Role to List" : "役職を一覧に追加";
     document.getElementById("adminRoleCancelBtn").style.display = "none";
@@ -2208,11 +2208,20 @@ function changeLanguage(lang) {
 function openSettings() { document.getElementById("settingsModal").classList.add("show"); }
 function closeSettings() { document.getElementById("settingsModal").classList.remove("show"); }
 
+// キーボードのESCキーでモーダルを閉じる処理
+window.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") {
+    closeSettings();
+    closeGlobalSearch();
+    const sidebar = document.getElementById("sidebar");
+    if (sidebar && sidebar.classList.contains("show")) toggleSidebar();
+  }
+});
+
 // 初期化
 applyTheme(savedTheme);
 applyFontSize(savedFontSize);
 applyLanguage(currentLang);
-// bot から最新の役職・お知らせ・受付状態を取る (取れるまでは前回の控えを出す)
 fetchServerSettings();
 fetchServerRoles();
 
