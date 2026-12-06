@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tora MOD Wiki 🐾</title>
 
+<!-- Firebase SDK (Vanilla JS対応 compat版) -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
 <style>
 * { box-sizing: border-box; }
 :root {
@@ -66,6 +70,26 @@ header {
 }
 .settings-button:hover { background: var(--hover); }
 
+/* 👤 認証ヘッダー・アバターボタン */
+.auth-header-btn {
+  background: #38bdf8; color: #0b1120; border: none;
+  border-radius: 12px; padding: 8px 14px; font-size: 14px; font-weight: bold;
+  cursor: pointer; display: flex; align-items: center; gap: 6px; transition: opacity .15s;
+}
+.auth-header-btn:hover { opacity: 0.9; }
+
+.user-profile-btn {
+  background: var(--card); border: 1px solid var(--border); color: var(--text);
+  border-radius: 20px; padding: 4px 10px 4px 4px; font-size: 13px; font-weight: bold;
+  cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background .15s;
+}
+.user-profile-btn:hover { background: var(--hover); }
+.user-avatar-circle {
+  width: 28px; height: 28px; border-radius: 50%; object-fit: cover;
+  background: #38bdf8; color: #0b1120; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: bold; flex-shrink: 0;
+}
+
 /* お知らせ＆受付停止バナー */
 .announcement-banner {
   background: rgba(221, 187, 153, 0.15); border-bottom: 1px solid rgba(221, 187, 153, 0.35);
@@ -105,6 +129,16 @@ body.light .announcement-banner { background: #faede0; color: #a46a36; border-co
   border-radius: 10px; margin-left: 6px; vertical-align: middle;
 }
 .sidebar-close { background: none; border: none; color: var(--sub); font-size: 26px; cursor: pointer; }
+
+/* サイドバー内のユーザーカード */
+.sidebar-user-card {
+  background: var(--card-inner); border: 1px solid var(--border);
+  border-radius: 16px; padding: 12px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px;
+}
+.sidebar-user-info { display: flex; align-items: center; gap: 10px; overflow: hidden; }
+.sidebar-user-name { font-size: 14px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sidebar-user-email { font-size: 11px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
 .menu-section { margin-bottom: 22px; }
 .menu-section-title { font-size: 12px; color: var(--sub); font-weight: bold; margin-bottom: 8px; padding-left: 8px; letter-spacing: 0.5px; }
 .menu-link {
@@ -213,7 +247,7 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 .role-item-btn:hover { background: var(--hover); transform: translateY(-2px); }
 .role-item-left { display: flex; align-items: center; gap: 12px; font-weight: bold; font-size: 16px; }
 .role-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex-shrink: 0; box-shadow: 0 0 8px rgba(0,0,0,0.4); }
-.role-name-text { color: var(--text) !important; } /* 役職名は通常の文字色 */
+.role-name-text { color: var(--text) !important; }
 .role-arrow { color: var(--sub); font-size: 18px; }
 
 /* 役職詳細画面 */
@@ -230,11 +264,9 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
   font-weight: bold; margin: 24px 0 12px 0; border-left: 4px solid #38bdf8;
   padding-left: 12px; color: var(--text); transition: border-color .2s;
 }
-
 .detail-plain-text {
   padding-left: 14px; color: var(--text); font-size: 15px; line-height: 1.7;
 }
-
 .detail-list {
   list-style: none; padding-left: 8px; margin: 0; display: flex; flex-direction: column; gap: 10px;
 }
@@ -342,7 +374,7 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 }
 .add-setting-btn:hover { background: rgba(56, 189, 248, 0.1); }
 
-/* 肉球ボタンアニメーション */
+/* ボタン */
 .submit-btn {
   width: 100%; background: #38bdf8; color: #0b1120; border: none; padding: 14px;
   border-radius: 16px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 14px;
@@ -354,10 +386,33 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 .submit-btn.admin { background: #fbbf24; color: #1f2937; }
 .submit-btn.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
 
+/* ソーシャルログインボタン */
+.social-login-btn {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 12px; border-radius: 14px; font-size: 15px; font-weight: bold;
+  cursor: pointer; border: 1px solid var(--border); transition: background .15s, transform .1s;
+}
+.social-login-btn:hover { transform: translateY(-1px); }
+.social-login-btn.google { background: #ffffff; color: #3c4043; border-color: #dadce0; }
+.social-login-btn.google:hover { background: #f8f9fa; }
+.social-login-btn.apple { background: #000000; color: #ffffff; border-color: #000; }
+.social-login-btn.apple:hover { background: #1a1a1a; }
+.social-icon { width: 18px; height: 18px; display: inline-block; flex-shrink: 0; }
+
+.auth-divider {
+  display: flex; align-items: center; text-align: center; margin: 16px 0; color: var(--sub); font-size: 13px;
+}
+.auth-divider::before, .auth-divider::after {
+  content: ''; flex: 1; border-bottom: 1px solid var(--border);
+}
+.auth-divider::before { margin-right: 12px; }
+.auth-divider::after { margin-left: 12px; }
+
 .form-status {
   margin-top: 14px; padding: 12px; border-radius: 12px; font-size: 14px; text-align: center; display: none;
 }
 .form-status.success { display: block; background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
+.form-status.error { display: block; background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }
 
 /* カード一覧表示 */
 .custom-list-container { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
@@ -367,19 +422,14 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 }
 .custom-card.border-gold { border-left: 4px solid #DDBB99; }
 body.light .custom-card.border-gold { border-left-color: #b88652; }
-.card-header-row { display: flex; justify-content: space-between; align-items: center; }
 
-/* 🐾 削除ボタン＆翻訳ヒントスタイル */
 .bug-card-del-btn {
   background: transparent; border: none; font-size: 16px; cursor: pointer;
   padding: 4px 8px; border-radius: 8px; line-height: 1; color: var(--sub);
   transition: background .15s, color .15s;
 }
 .bug-card-del-btn:hover { background: var(--hover); color: #ff4d4d; }
-
-.translating-hint {
-  font-size: 11px; color: var(--sub); font-style: italic; margin-left: 6px;
-}
+.translating-hint { font-size: 11px; color: var(--sub); font-style: italic; margin-left: 6px; }
 
 /* FAQ */
 .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
@@ -454,8 +504,8 @@ footer {
 }
 .modal.show { display: flex; }
 .modal-content {
-  width: 100%; max-width: 400px; background: var(--card); color: var(--text);
-  border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+  width: 100%; max-width: 420px; background: var(--card); color: var(--text);
+  border: 1px solid var(--border); border-radius: 20px; padding: 24px; max-height: 90vh; overflow-y: auto;
 }
 .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
 .modal-header h2 { margin: 0; font-size: 20px; }
@@ -486,6 +536,16 @@ select {
   </div>
   <div class="header-right">
     <button class="header-icon-btn" onclick="openGlobalSearch()" title="検索">🔍</button>
+    
+    <!-- 👤 ログイン状態表示エリア -->
+    <div id="headerAuthContainer">
+      <button class="auth-header-btn" id="headerLoginBtn" onclick="openAuthModal()" data-ja="ログイン 🐾" data-en="Log In 🐾">ログイン 🐾</button>
+      <button class="user-profile-btn" id="headerProfileBtn" style="display: none;" onclick="openUserProfileModal()">
+        <span class="user-avatar-circle" id="headerUserAvatar">🐱</span>
+        <span id="headerUserName" style="max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">User</span>
+      </button>
+    </div>
+
     <button class="settings-button" id="headerSettingsBtn" onclick="openSettings()" data-ja="設定" data-en="Settings">設定</button>
   </div>
 </header>
@@ -505,6 +565,22 @@ select {
   <div class="sidebar-header">
     <h3 onclick="handleMenuSecretTap()"><span id="sidebarMenuTitle" data-ja="🐾 メニュー" data-en="🐾 Menu">🐾 メニュー</span> <span id="adminBadge" class="admin-badge" style="display: none;">ADMIN</span></h3>
     <button class="sidebar-close" onclick="toggleSidebar()">×</button>
+  </div>
+
+  <!-- サイドバー側のアカウント表示エリア -->
+  <div id="sidebarUserBox" class="sidebar-user-card" style="display: none;">
+    <div class="sidebar-user-info">
+      <span class="user-avatar-circle" id="sidebarUserAvatar">🐱</span>
+      <div style="overflow: hidden;">
+        <div class="sidebar-user-name" id="sidebarUserName">User</div>
+        <div class="sidebar-user-email" id="sidebarUserEmail">user@example.com</div>
+      </div>
+    </div>
+    <button type="button" class="submit-btn secondary" style="margin: 0; padding: 8px; font-size: 13px;" onclick="handleUserSignOut()" data-ja="ログアウト" data-en="Log Out">ログアウト</button>
+  </div>
+
+  <div id="sidebarGuestBox" style="margin-bottom: 16px;">
+    <button type="button" class="submit-btn" style="margin: 0; padding: 10px; font-size: 14px;" onclick="toggleSidebar(); openAuthModal();" data-ja="🐾 ログイン / 新規登録" data-en="🐾 Log In / Sign Up">🐾 ログイン / 新規登録</button>
   </div>
 
   <div class="menu-section">
@@ -615,7 +691,7 @@ select {
     <h1 data-ja="役職一覧" data-en="Role List">役職一覧</h1>
     <div class="subtitle"><span style="color: #DDBB99 !important;">Tora</span> MOD Roles</div>
 
-    <!-- 管理者用：役職直接追加＆✏️ 編集フォーム -->
+    <!-- 管理者用：役職直接追加＆編集フォーム -->
     <div id="adminRoleAddBox" class="admin-custom-box" style="display: none;">
       <label class="form-label" id="adminRoleBoxTitle" style="color: #fbbf24;" data-ja="[ADMIN] 役職の直接追加 / 編集" data-en="[ADMIN] Add / Edit Custom Role">[ADMIN] 役職の直接追加 / 編集</label>
       <input type="hidden" id="editingRoleId" value="">
@@ -633,7 +709,6 @@ select {
         </select>
       </div>
 
-      <!-- 🎨 役職個別カラー選択＆プレビュー -->
       <div class="form-row" style="margin-top: 10px;">
         <div class="role-color-picker-wrap">
           <input type="color" id="adminRoleColor" class="color-picker-input" value="#ff4d4d" oninput="updateAdminColorPreview(this.value)">
@@ -654,7 +729,6 @@ select {
 
       <textarea id="adminRoleDesc" class="form-textarea" style="min-height: 70px; margin-top: 10px;" placeholder="役職の説明文（改行ごとに箇条書きになります）" data-placeholder-ja="役職の説明文（改行ごとに箇条書きになります）" data-placeholder-en="Role description lines"></textarea>
 
-      <!-- 設定項目追加エリア -->
       <div style="margin-top: 10px;">
         <label class="form-label" style="font-size: 13px;"><span data-ja="役職の設定項目（表形式で追加）" data-en="Role Settings (Table)">役職の設定項目（表形式で追加）</span></label>
         <div id="adminSettingItemsContainer" class="setting-items-container"></div>
@@ -769,7 +843,6 @@ select {
             </select>
           </div>
 
-          <!-- 🎨 提案時のイメージカラー -->
           <div class="form-group">
             <label class="form-label"><span data-ja="役職イメージカラー" data-en="Role Color">役職イメージカラー</span> <span class="opt" data-ja="任意" data-en="Optional">任意</span></label>
             <div class="role-color-picker-wrap">
@@ -1053,6 +1126,84 @@ select {
   🐾 <span style="color: #DDBB99 !important;">Tora</span> MOD Wiki - Inspired by a sweet red tabby &amp; white cat 🐱
 </footer>
 
+<!-- 🔐 ログイン / 新規登録モーダル -->
+<div class="modal" id="authModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 id="authModalTitle" data-ja="🐾 ログイン" data-en="🐾 Log In">🐾 ログイン</h2>
+      <button class="close" onclick="closeAuthModal()">×</button>
+    </div>
+
+    <!-- Google ログインボタン -->
+    <button type="button" class="social-login-btn google" onclick="handleGoogleSignIn()">
+      <svg class="social-icon" viewBox="0 0 24 24">
+        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+      </svg>
+      <span data-ja="Googleでログイン" data-en="Continue with Google">Googleでログイン</span>
+    </button>
+
+    <!-- Apple ログインボタン -->
+    <button type="button" class="social-login-btn apple" style="margin-top: 10px;" onclick="handleAppleSignIn()">
+      <svg class="social-icon" viewBox="0 0 170 170" fill="currentColor">
+        <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.31-5.74-8.7-10.15-18.39-13.23-29.08-3.08-10.68-4.63-20.9-4.63-30.64 0-14.12 3.69-25.79 11.08-35.01 7.39-9.22 16.5-13.88 27.33-13.99 4.35 0 9.28 1.14 14.79 3.42 5.51 2.28 9.38 3.47 11.61 3.58 1.63 0 5.69-1.28 12.18-3.85 6.49-2.57 11.98-3.69 16.48-3.37 12.28.65 22.04 4.89 29.28 12.72-10.65 6.41-15.86 15.32-15.65 26.73.22 8.91 3.59 16.51 10.11 22.82 6.52 6.3 14.34 9.94 23.47 10.92-2.17 6.3-4.57 12.1-7.2 17.38zM119.22 31.84c0-7.17 2.61-13.9 7.82-20.2C132.25 5.33 138.88 1.41 146.91 0c.11 1.09.16 2.07.16 2.93 0 6.96-2.72 13.75-8.15 20.37-5.43 6.63-12.06 10.65-19.7 12.06-.22-1.08-.34-2.26-.34-3.52z"/>
+      </svg>
+      <span data-ja="Appleでサインイン" data-en="Sign in with Apple">Appleでサインイン</span>
+    </button>
+
+    <div class="auth-divider"><span data-ja="またはメールアドレス" data-en="or with email">またはメールアドレス</span></div>
+
+    <!-- ログイン / 新規登録タブ -->
+    <div class="suggest-type-switch" style="margin-bottom: 14px;">
+      <button type="button" class="type-switch-btn active" id="authTabLogin" onclick="switchAuthTab('login')" data-ja="ログイン" data-en="Log In">ログイン</button>
+      <button type="button" class="type-switch-btn" id="authTabSignup" onclick="switchAuthTab('signup')" data-ja="新規登録" data-en="Sign Up">新規登録</button>
+    </div>
+
+    <!-- メール・パスワードフォーム -->
+    <form id="emailAuthForm" onsubmit="handleEmailAuthSubmit(event)">
+      <div class="form-group" id="signupNameGroup" style="display: none;">
+        <label class="form-label"><span data-ja="ユーザー名 (ニックネーム)" data-en="Display Name">ユーザー名 (ニックネーム)</span></label>
+        <input type="text" id="authDisplayName" class="form-input" placeholder="例：トラ猫クルー" data-placeholder-ja="例：トラ猫クルー" data-placeholder-en="e.g. Tora Cat">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label"><span data-ja="メールアドレス" data-en="Email Address">メールアドレス</span></label>
+        <input type="email" id="authEmail" class="form-input" placeholder="name@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label"><span data-ja="パスワード" data-en="Password">パスワード</span></label>
+        <input type="password" id="authPassword" class="form-input" placeholder="6文字以上" data-placeholder-ja="6文字以上" data-placeholder-en="6+ characters" required minlength="6">
+      </div>
+
+      <button type="submit" class="submit-btn" id="emailAuthSubmitBtn" style="margin-top: 6px;" data-ja="ログインする 🐾" data-en="Log In 🐾">ログインする 🐾</button>
+      <div id="authStatusMsg" class="form-status"></div>
+    </form>
+  </div>
+</div>
+
+<!-- 👤 ユーザー詳細・ログアウト確認モーダル -->
+<div class="modal" id="userProfileModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 data-ja="🐾 アカウント情報" data-en="🐾 Account Info">🐾 アカウント情報</h2>
+      <button class="close" onclick="closeUserProfileModal()">×</button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 20px;">
+      <span class="user-avatar-circle" id="profileModalAvatar" style="width: 56px; height: 56px; font-size: 26px;">🐱</span>
+      <div style="text-align: center;">
+        <div style="font-size: 18px; font-weight: bold;" id="profileModalName">User</div>
+        <div style="font-size: 13px; color: var(--sub);" id="profileModalEmail">user@example.com</div>
+      </div>
+    </div>
+
+    <button type="button" class="submit-btn danger" onclick="handleUserSignOut()" data-ja="ログアウト" data-en="Log Out">ログアウト</button>
+  </div>
+</div>
+
 <!-- 設定モーダル -->
 <div class="modal" id="settingsModal">
   <div class="modal-content">
@@ -1111,6 +1262,239 @@ const store = {
   remove(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 
+/* =========================================================
+   🔐 認証システム設定 (Firebase Authentication)
+   Firebase Console (https://console.firebase.google.com/) で
+   プロジェクトを作成し、Authentication > Sign-in method で
+   Google / Apple / メール・パスワードを有効化して設定キーを貼り付けます。
+   ========================================================= */
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+let isFirebaseConfigured = false;
+let currentUser = null;
+
+// Firebase初期化
+try {
+  if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+    firebase.initializeApp(firebaseConfig);
+    isFirebaseConfigured = true;
+    firebase.auth().onAuthStateChanged(user => {
+      currentUser = user;
+      updateAuthUI(user);
+    });
+  } else {
+    // ローカルデモモード（キー未設定時）
+    const localUserJson = store.get("tora-demo-user");
+    if (localUserJson) {
+      try { currentUser = JSON.parse(localUserJson); } catch (e) {}
+    }
+  }
+} catch (e) {
+  console.warn("Firebase Auth Init Failed / Standby:", e);
+}
+
+let authCurrentTab = 'login';
+
+function openAuthModal() {
+  document.getElementById("authModal").classList.add("show");
+  clearAuthStatus();
+}
+function closeAuthModal() {
+  document.getElementById("authModal").classList.remove("show");
+}
+
+function openUserProfileModal() {
+  document.getElementById("userProfileModal").classList.add("show");
+}
+function closeUserProfileModal() {
+  document.getElementById("userProfileModal").classList.remove("show");
+}
+
+function switchAuthTab(tab) {
+  authCurrentTab = tab;
+  const btnLogin = document.getElementById("authTabLogin");
+  const btnSignup = document.getElementById("authTabSignup");
+  const nameGroup = document.getElementById("signupNameGroup");
+  const submitBtn = document.getElementById("emailAuthSubmitBtn");
+  const title = document.getElementById("authModalTitle");
+
+  if (tab === 'signup') {
+    btnLogin.classList.remove("active"); btnSignup.classList.add("active");
+    nameGroup.style.display = "block";
+    submitBtn.textContent = currentLang === 'en' ? "Create Account 🐾" : "アカウントを作成 🐾";
+    title.textContent = currentLang === 'en' ? "🐾 Sign Up" : "🐾 新規登録";
+  } else {
+    btnSignup.classList.remove("active"); btnLogin.classList.add("active");
+    nameGroup.style.display = "none";
+    submitBtn.textContent = currentLang === 'en' ? "Log In 🐾" : "ログインする 🐾";
+    title.textContent = currentLang === 'en' ? "🐾 Log In" : "🐾 ログイン";
+  }
+  clearAuthStatus();
+}
+
+function showAuthStatus(msg, isError = true) {
+  const statusEl = document.getElementById("authStatusMsg");
+  statusEl.textContent = msg;
+  statusEl.className = isError ? "form-status error" : "form-status success";
+}
+function clearAuthStatus() {
+  const statusEl = document.getElementById("authStatusMsg");
+  statusEl.textContent = "";
+  statusEl.style.display = "none";
+}
+
+// ユーザーUIの更新
+function updateAuthUI(user) {
+  const loginBtn = document.getElementById("headerLoginBtn");
+  const profileBtn = document.getElementById("headerProfileBtn");
+  const headerAvatar = document.getElementById("headerUserAvatar");
+  const headerName = document.getElementById("headerUserName");
+
+  const sidebarGuest = document.getElementById("sidebarGuestBox");
+  const sidebarUser = document.getElementById("sidebarUserBox");
+  const sidebarAvatar = document.getElementById("sidebarUserAvatar");
+  const sidebarName = document.getElementById("sidebarUserName");
+  const sidebarEmail = document.getElementById("sidebarUserEmail");
+
+  const modalAvatar = document.getElementById("profileModalAvatar");
+  const modalName = document.getElementById("profileModalName");
+  const modalEmail = document.getElementById("profileModalEmail");
+
+  if (user) {
+    const displayName = user.displayName || (user.email ? user.email.split("@")[0] : "Crewmate");
+    const email = user.email || "";
+    const avatarHtml = user.photoURL
+      ? `<img src="${user.photoURL}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`
+      : "🐱";
+
+    loginBtn.style.display = "none";
+    profileBtn.style.display = "flex";
+    headerAvatar.innerHTML = avatarHtml;
+    headerName.textContent = displayName;
+
+    sidebarGuest.style.display = "none";
+    sidebarUser.style.display = "flex";
+    sidebarAvatar.innerHTML = avatarHtml;
+    sidebarName.textContent = displayName;
+    sidebarEmail.textContent = email;
+
+    modalAvatar.innerHTML = avatarHtml;
+    modalName.textContent = displayName;
+    modalEmail.textContent = email;
+  } else {
+    loginBtn.style.display = "block";
+    profileBtn.style.display = "none";
+    sidebarGuest.style.display = "block";
+    sidebarUser.style.display = "none";
+  }
+}
+
+// 🌐 Googleログイン処理
+async function handleGoogleSignIn() {
+  clearAuthStatus();
+  if (!isFirebaseConfigured) {
+    // デモ用ローカルログイン（キー未設定時）
+    currentUser = { displayName: "Google Test User 🐾", email: "google-test@toramod.local", photoURL: "" };
+    store.set("tora-demo-user", JSON.stringify(currentUser));
+    updateAuthUI(currentUser);
+    closeAuthModal();
+    alert(currentLang === 'en' ? "Logged in via Google (Demo Mode)!" : "Googleでログインしました (テスト動作) 🐾\n※本番連携にはFirebase Configを設定してください。");
+    return;
+  }
+
+  try {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    await firebase.auth().signInWithPopup(provider);
+    closeAuthModal();
+  } catch (err) {
+    showAuthStatus((currentLang === 'en' ? "Google Sign-in failed: " : "Googleログインに失敗しました: ") + err.message, true);
+  }
+}
+
+// 🍎 Appleログイン処理
+async function handleAppleSignIn() {
+  clearAuthStatus();
+  if (!isFirebaseConfigured) {
+    // デモ用ローカルログイン
+    currentUser = { displayName: "Apple Test User 🐾", email: "apple-test@toramod.local", photoURL: "" };
+    store.set("tora-demo-user", JSON.stringify(currentUser));
+    updateAuthUI(currentUser);
+    closeAuthModal();
+    alert(currentLang === 'en' ? "Logged in via Apple (Demo Mode)!" : "Appleでログインしました (テスト動作) 🐾\n※本番連携にはFirebase Configを設定してください。");
+    return;
+  }
+
+  try {
+    const provider = new firebase.auth.OAuthProvider('apple.com');
+    provider.addScope('email');
+    provider.addScope('name');
+    await firebase.auth().signInWithPopup(provider);
+    closeAuthModal();
+  } catch (err) {
+    showAuthStatus((currentLang === 'en' ? "Apple Sign-in failed: " : "Appleサインインに失敗しました: ") + err.message, true);
+  }
+}
+
+// ✉️ メール・パスワード認証処理
+async function handleEmailAuthSubmit(event) {
+  event.preventDefault();
+  clearAuthStatus();
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const name = document.getElementById("authDisplayName").value.trim();
+
+  if (!isFirebaseConfigured) {
+    // デモ用ローカルログイン
+    currentUser = { displayName: name || email.split("@")[0], email: email, photoURL: "" };
+    store.set("tora-demo-user", JSON.stringify(currentUser));
+    updateAuthUI(currentUser);
+    closeAuthModal();
+    alert(currentLang === 'en' ? "Logged in (Demo Mode)!" : "ログインしました (テスト動作) 🐾\n※本番連携にはFirebase Configを設定してください。");
+    return;
+  }
+
+  try {
+    if (authCurrentTab === 'signup') {
+      const res = await firebase.auth().createUserWithEmailAndPassword(email, password);
+      if (name && res.user) {
+        await res.user.updateProfile({ displayName: name });
+      }
+      closeAuthModal();
+    } else {
+      await firebase.auth().signInWithEmailAndPassword(email, password);
+      closeAuthModal();
+    }
+  } catch (err) {
+    showAuthStatus(err.message, true);
+  }
+}
+
+// ログアウト処理
+async function handleUserSignOut() {
+  if (confirm(currentLang === 'en' ? "Are you sure you want to log out?" : "ログアウトしますか？")) {
+    if (isFirebaseConfigured) {
+      await firebase.auth().signOut();
+    } else {
+      currentUser = null;
+      store.remove("tora-demo-user");
+      updateAuthUI(null);
+    }
+    closeUserProfileModal();
+    const sidebar = document.getElementById("sidebar");
+    if (sidebar && sidebar.classList.contains("show")) toggleSidebar();
+  }
+}
+
+/* =========================================================
+   既存のBotサーバー・Admin API
+   ========================================================= */
 const BOT_SERVER_URL = (store.get("tora-bot-url-override") || "https://discord-bot-z6cl.onrender.com/").replace(/\/+$/, "") + "/";
 const BOT_OFFLINE_MSG = "現在はbotが落ちています。しばらくお待ちください。(長い場合は8時間程度かかります)";
 const BOT_OFFLINE_MSG_EN = "The bot is currently offline. Please wait a while (it may take up to about 8 hours).";
@@ -1319,7 +1703,6 @@ async function removeAnnouncement() {
   document.getElementById("adminNoticeInput").value = "";
 }
 
-/* 陣営ごとの標準色 */
 const defaultCampColors = {
   "インポスター": "#ff4d4d",
   "マッドメイト": "#ff4d4d",
@@ -1332,9 +1715,7 @@ const defaultCampColors = {
 
 function updateAdminColorPreview(val) {
   const preview = document.getElementById("adminColorPreviewDot");
-  if (preview) {
-    preview.style.background = val;
-  }
+  if (preview) preview.style.background = val;
 }
 
 function handleAdminCampChange(camp) {
@@ -1345,7 +1726,6 @@ function handleAdminCampChange(camp) {
   }
 }
 
-/* 初期役職データ（個別カラー付き） */
 const defaultRoles = [
   {
     id: "default-1",
@@ -1391,7 +1771,6 @@ async function fetchServerRoles() {
   } catch (e) {}
 }
 
-/* 🎨 サーバーが未対応でも、ローカルと画面に確実にカラーを保存する安全処理 */
 async function saveRolesToServer(nextList) {
   customRolesList = nextList;
   store.set("tora-roles-cache", JSON.stringify(customRolesList));
@@ -1470,7 +1849,6 @@ function settingDetailText(s) {
   return d.join(" / ") || unit;
 }
 
-/* 🎨 役職のカラー取得 */
 function getRoleColor(role) {
   if (role && role.color && typeof role.color === "string" && role.color.startsWith("#")) {
     return role.color;
@@ -1478,7 +1856,6 @@ function getRoleColor(role) {
   return getCampColor(role ? role.camp : "");
 }
 
-/* 管理者用：役職保存処理 */
 async function saveRoleDirectlyByAdmin() {
   if (!isAdmin) return;
   const editId = document.getElementById("editingRoleId").value;
@@ -1614,7 +1991,6 @@ function campLabel(camp) {
   return camp;
 }
 
-/* 🎨 役職一覧描画（役職名は通常文字色、丸印●にのみ色を反映） */
 function renderRolesDisplay() {
   const container = document.getElementById("rolesListDisplay");
   if (!container) return;
@@ -1648,12 +2024,10 @@ function renderRolesDisplay() {
     const left = document.createElement("div");
     left.className = "role-item-left";
     
-    // 🎨 丸印にのみ色を反映
     const dot = document.createElement("span");
     dot.className = "role-dot";
     dot.style.background = roleColor;
 
-    // 役職名は通常の文字色（変更しない）
     const nameEl = document.createElement("span");
     nameEl.className = "role-name-text";
     nameEl.textContent = r.name;
@@ -1682,16 +2056,13 @@ function renderRolesDisplay() {
   });
 }
 
-/* 🎨 役職詳細画面描画（役職名は通常文字色、アクセント枠線にのみ色を反映） */
 function showRoleDetail(role) {
   const roleColor = getRoleColor(role);
 
-  // 枠線にのみ色を反映
   document.querySelectorAll("#page-role-detail .detail-section-title").forEach(el => {
     el.style.borderLeftColor = roleColor;
   });
 
-  // 役職名タイトルは通常の文字色
   const titleEl = document.getElementById("detailRoleName");
   titleEl.textContent = role.name;
 
@@ -2314,6 +2685,7 @@ function applyLanguage(lang) {
   renderRolesDisplay();
   updateAdminUI();
   loadAnnouncement();
+  switchAuthTab(authCurrentTab);
 }
 
 function cancelRoleEditTitleRefresh() {
@@ -2341,6 +2713,8 @@ window.addEventListener("keydown", function(e) {
   if (e.key === "Escape") {
     closeSettings();
     closeGlobalSearch();
+    closeAuthModal();
+    closeUserProfileModal();
     const sidebar = document.getElementById("sidebar");
     if (sidebar && sidebar.classList.contains("show")) toggleSidebar();
   }
@@ -2352,11 +2726,19 @@ applyLanguage(currentLang);
 fetchServerSettings();
 fetchServerRoles();
 
+if (currentUser) updateAuthUI(currentUser);
+
 document.getElementById("settingsModal").addEventListener("click", function(e) {
   if (e.target === this) closeSettings();
 });
 document.getElementById("globalSearchModal").addEventListener("click", function(e) {
   if (e.target === this) closeGlobalSearch();
+});
+document.getElementById("authModal").addEventListener("click", function(e) {
+  if (e.target === this) closeAuthModal();
+});
+document.getElementById("userProfileModal").addEventListener("click", function(e) {
+  if (e.target === this) closeUserProfileModal();
 });
 </script>
 
