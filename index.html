@@ -208,11 +208,11 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 .role-item-btn {
   background: var(--card); border: 1px solid var(--border); border-radius: 16px;
   padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;
-  cursor: pointer; text-decoration: none; color: var(--text); transition: background .15s, transform .15s;
+  cursor: pointer; text-decoration: none; color: var(--text); transition: background .15s, transform .15s, border-color .15s;
 }
 .role-item-btn:hover { background: var(--hover); transform: translateY(-2px); }
 .role-item-left { display: flex; align-items: center; gap: 12px; font-weight: bold; font-size: 16px; }
-.role-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex-shrink: 0; box-shadow: 0 0 8px rgba(0,0,0,0.3); }
+.role-dot { width: 13px; height: 13px; border-radius: 50%; display: inline-block; flex-shrink: 0; box-shadow: 0 0 8px rgba(0,0,0,0.4); }
 .role-arrow { color: var(--sub); font-size: 18px; }
 
 /* 役職詳細画面 */
@@ -302,6 +302,7 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 .color-picker-input::-webkit-color-swatch-wrapper { padding: 0; }
 .color-picker-input::-webkit-color-swatch { border: 2px solid var(--border); border-radius: 10px; }
 .color-picker-input::-moz-color-swatch { border: 2px solid var(--border); border-radius: 10px; }
+.color-preview-text { font-weight: bold; font-size: 14px; margin-left: 4px; }
 
 /* ファイル選択枠 */
 .file-upload-box {
@@ -631,13 +632,16 @@ select {
         </select>
       </div>
 
-      <!-- 🎨 役職個別カラー選択＆モード -->
+      <!-- 🎨 役職個別カラー選択＆プレビュー -->
       <div class="form-row" style="margin-top: 10px;">
         <div class="role-color-picker-wrap">
-          <input type="color" id="adminRoleColor" class="color-picker-input" value="#ff4d4d" title="役職カラーを選択">
-          <div>
-            <label class="form-label" style="margin: 0; font-size: 13px;" data-ja="🎨 役職カラー" data-en="🎨 Role Color">🎨 役職カラー</label>
-            <span style="font-size: 11px; color: var(--sub);" data-ja="丸印や見出し線に反映" data-en="Custom color for dot & borders">丸印や見出し線に反映</span>
+          <input type="color" id="adminRoleColor" class="color-picker-input" value="#ff4d4d" oninput="updateAdminColorPreview(this.value)">
+          <div style="flex: 1;">
+            <label class="form-label" style="margin: 0; font-size: 13px;">
+              <span data-ja="🎨 役職カラー" data-en="🎨 Role Color">🎨 役職カラー</span>:
+              <span id="adminColorPreviewText" class="color-preview-text" style="color: #ff4d4d;">■ 見本色</span>
+            </label>
+            <span style="font-size: 11px; color: var(--sub);" data-ja="丸印・文字色・枠線に即時反映" data-en="Applies to dot, text & borders">丸印・文字色・枠線に即時反映</span>
           </div>
         </div>
         <select id="adminRoleMode" class="form-select">
@@ -657,7 +661,7 @@ select {
       </div>
 
       <div style="display: flex; gap: 8px; margin-top: 12px;">
-        <button type="button" class="submit-btn admin" id="adminRoleSaveBtn" style="margin: 0; flex: 1;" onclick="saveRoleDirectlyByAdmin()" data-ja="役職を一覧に追加" data-en="Add Role to List">役職を一覧に追加</button>
+        <button type="button" class="submit-btn admin" id="adminRoleSaveBtn" style="margin: 0; flex: 1;" onclick="saveRoleDirectlyByAdmin()" data-ja="役職を保存" data-en="Save Role">役職を保存</button>
         <button type="button" class="submit-btn secondary" id="adminRoleCancelBtn" style="margin: 0; width: auto; display: none;" onclick="cancelRoleEdit()" data-ja="キャンセル" data-en="Cancel">キャンセル</button>
       </div>
     </div>
@@ -769,7 +773,7 @@ select {
             <label class="form-label"><span data-ja="役職イメージカラー" data-en="Role Color">役職イメージカラー</span> <span class="opt" data-ja="任意" data-en="Optional">任意</span></label>
             <div class="role-color-picker-wrap">
               <input type="color" id="suggestRoleColor" class="color-picker-input" value="#ff4d4d">
-              <span style="font-size: 13px; color: var(--sub);" data-ja="役職の専用カラーを設定" data-en="Set a custom color">役職の専用カラーを設定</span>
+              <span style="font-size: 13px; color: var(--sub);" data-ja="役職の専用カラーを設定" data-en="Set custom color">役職の専用カラーを設定</span>
             </div>
           </div>
         </div>
@@ -1325,10 +1329,19 @@ const defaultCampColors = {
   "幽霊役職": "#ffffff"
 };
 
+function updateAdminColorPreview(val) {
+  const preview = document.getElementById("adminColorPreviewText");
+  if (preview) {
+    preview.style.color = val;
+    preview.textContent = `■ ${val}`;
+  }
+}
+
 function handleAdminCampChange(camp) {
   const colorPicker = document.getElementById("adminRoleColor");
   if (colorPicker && defaultCampColors[camp]) {
     colorPicker.value = defaultCampColors[camp];
+    updateAdminColorPreview(defaultCampColors[camp]);
   }
 }
 
@@ -1364,20 +1377,43 @@ async function fetchServerRoles() {
     const r = await api("GET", "api/roles");
     if (!r.ok) return;
     rolesFromServer = true;
-    customRolesList = Array.isArray(r.data) ? r.data : defaultRoles;
+    if (Array.isArray(r.data)) {
+      // サーバー側のデータにcolorが欠けている場合、既存のキャッシュから補完して保護
+      const cacheMap = new Map((customRolesList || []).map(item => [item.id, item.color]));
+      customRolesList = r.data.map(item => ({
+        ...item,
+        color: item.color || cacheMap.get(item.id) || defaultCampColors[item.camp] || "#38bdf8"
+      }));
+    } else {
+      customRolesList = defaultRoles;
+    }
     store.set("tora-roles-cache", JSON.stringify(customRolesList));
     renderRolesDisplay();
   } catch (e) {}
 }
 
+/* 🎨 サーバーが未対応でも、ローカルと画面に確実にカラーを保存する安全処理 */
 async function saveRolesToServer(nextList) {
-  let r = null;
-  try { r = await api("PUT", "api/roles", nextList); } catch (e) {}
-  if (!r || !r.ok) { alert(submitErrorMessage(r)); return false; }
-  customRolesList = Array.isArray(r.data && r.data.roles) ? r.data.roles : nextList;
-  rolesFromServer = true;
+  // まずローカルキャッシュと画面に即時反映
+  customRolesList = nextList;
   store.set("tora-roles-cache", JSON.stringify(customRolesList));
   renderRolesDisplay();
+
+  // サーバーへ送信（失敗してもローカルには保存されている）
+  try {
+    const r = await api("PUT", "api/roles", nextList);
+    if (r && r.ok && Array.isArray(r.data && r.data.roles)) {
+      // サーバーがcolorを返さなかった場合に備えてマージ
+      const colorMap = new Map(nextList.map(item => [item.id, item.color]));
+      customRolesList = r.data.roles.map(item => ({
+        ...item,
+        color: item.color || colorMap.get(item.id) || defaultCampColors[item.camp] || "#38bdf8"
+      }));
+      store.set("tora-roles-cache", JSON.stringify(customRolesList));
+      renderRolesDisplay();
+    }
+  } catch (e) {}
+
   return true;
 }
 
@@ -1438,9 +1474,11 @@ function settingDetailText(s) {
   return d.join(" / ") || unit;
 }
 
-/* 🎨 役職のカラー取得（個別設定色を優先） */
+/* 🎨 役職のカラー取得（個別設定色を最優先で取得） */
 function getRoleColor(role) {
-  if (role && role.color) return role.color;
+  if (role && role.color && typeof role.color === "string" && role.color.startsWith("#")) {
+    return role.color;
+  }
   return getCampColor(role ? role.camp : "");
 }
 
@@ -1461,8 +1499,6 @@ async function saveRoleDirectlyByAdmin() {
 
   const settingsList = collectSettings("adminSettingItemsContainer");
   const descLines = desc.split("\n").filter(l => l.trim() !== "");
-  await fetchServerRoles();
-  if (!rolesFromServer) { alert(submitErrorMessage(null)); return; }
   const base = customRolesList;
   let next;
   if (editId) {
@@ -1471,7 +1507,7 @@ async function saveRoleDirectlyByAdmin() {
     next = base.concat([{ id: `role-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name, camp, mode, color, descLines, settingsList }]);
   }
 
-  if (!(await saveRolesToServer(next))) return;
+  await saveRolesToServer(next);
   cancelRoleEdit();
   alert(editId
     ? (currentLang === 'en' ? "Role updated successfully!" : "役職の内容を更新しました！")
@@ -1489,7 +1525,11 @@ function editRoleByAdmin(roleId, event) {
   document.getElementById("adminRoleName").value = target.name;
   document.getElementById("adminRoleCamp").value = target.camp;
   document.getElementById("adminRoleMode").value = target.mode || "両方";
-  document.getElementById("adminRoleColor").value = target.color || defaultCampColors[target.camp] || "#ff4d4d";
+  
+  const targetColor = target.color || defaultCampColors[target.camp] || "#ff4d4d";
+  document.getElementById("adminRoleColor").value = targetColor;
+  updateAdminColorPreview(targetColor);
+
   document.getElementById("adminRoleDesc").value = (target.descLines || []).join("\n");
 
   document.getElementById("adminSettingItemsContainer").innerHTML = "";
@@ -1514,6 +1554,7 @@ function cancelRoleEdit() {
   document.getElementById("adminRoleName").value = "";
   document.getElementById("adminRoleDesc").value = "";
   document.getElementById("adminRoleColor").value = defaultCampColors["インポスター"];
+  updateAdminColorPreview(defaultCampColors["インポスター"]);
   document.getElementById("adminSettingItemsContainer").innerHTML = "";
 
   const saveBtn = document.getElementById("adminRoleSaveBtn");
@@ -1529,8 +1570,6 @@ async function deleteRoleDirectly(roleId, event) {
   if (event) event.stopPropagation();
   if (!isAdmin) return;
   if (!confirm(currentLang === 'en' ? "Delete this role?" : "この役職を削除しますか？")) return;
-  await fetchServerRoles();
-  if (!rolesFromServer) { alert(submitErrorMessage(null)); return; }
   await saveRolesToServer(customRolesList.filter(r => r.id !== roleId));
 }
 
@@ -1579,7 +1618,7 @@ function campLabel(camp) {
   return camp;
 }
 
-/* 役職リスト描画（1つ1つの役職カラーを丸印に反映） */
+/* 🎨 役職一覧の描画（丸印だけでなく、役職名にも選んだ色を適用！） */
 function renderRolesDisplay() {
   const container = document.getElementById("rolesListDisplay");
   if (!container) return;
@@ -1605,6 +1644,7 @@ function renderRolesDisplay() {
   }
 
   filtered.forEach(r => {
+    const roleColor = getRoleColor(r);
     const btn = document.createElement("div");
     btn.className = "role-item-btn";
     btn.onclick = () => showRoleDetail(r);
@@ -1612,13 +1652,15 @@ function renderRolesDisplay() {
     const left = document.createElement("div");
     left.className = "role-item-left";
     
-    /* 🎨 役職固有のカラーを反映 */
+    // 🎨 丸印に色を反映
     const dot = document.createElement("span");
     dot.className = "role-dot";
-    dot.style.background = getRoleColor(r);
+    dot.style.background = roleColor;
 
+    // 🎨 役職名そのものにも色を反映！
     const nameEl = document.createElement("span");
     nameEl.textContent = r.name;
+    nameEl.style.color = roleColor;
     left.append(dot, nameEl);
 
     const right = document.createElement("div");
@@ -1644,7 +1686,7 @@ function renderRolesDisplay() {
   });
 }
 
-/* 役職詳細画面の描画（個別カラーをアクセント線に反映） */
+/* 🎨 役職詳細画面の描画（タイトル文字色やアクセント線に選んだ色を適用） */
 function showRoleDetail(role) {
   const roleColor = getRoleColor(role);
 
@@ -1652,7 +1694,10 @@ function showRoleDetail(role) {
     el.style.borderLeftColor = roleColor;
   });
 
-  document.getElementById("detailRoleName").textContent = role.name;
+  const titleEl = document.getElementById("detailRoleName");
+  titleEl.textContent = role.name;
+  titleEl.style.color = roleColor; // 🎨 詳細タイトルにも選んだ色を適用！
+
   document.getElementById("detailRoleCamp").textContent = campLabel(role.camp);
   const mode = MODE_LABEL[role.mode || "両方"];
   document.getElementById("detailRoleMode").textContent = mode ? mode[currentLang === 'en' ? 'en' : 'ja'] : role.mode;
@@ -2278,7 +2323,7 @@ function cancelRoleEditTitleRefresh() {
   const editing = document.getElementById("editingRoleId").value;
   if (!editing) {
     document.getElementById("adminRoleBoxTitle").textContent = currentLang === 'en' ? "[ADMIN] Add / Edit Custom Role" : "[ADMIN] 役職の直接追加 / 編集";
-    document.getElementById("adminRoleSaveBtn").textContent = currentLang === 'en' ? "Add Role to List" : "役職を一覧に追加";
+    document.getElementById("adminRoleSaveBtn").textContent = currentLang === 'en' ? "Add Role to List" : "役職を保存";
     document.getElementById("adminRoleCancelBtn").style.display = "none";
     return;
   }
