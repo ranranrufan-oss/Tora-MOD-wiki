@@ -70,26 +70,6 @@ header {
 }
 .settings-button:hover { background: var(--hover); }
 
-/* 👤 認証ヘッダー・アバターボタン */
-.auth-header-btn {
-  background: #38bdf8; color: #0b1120; border: none;
-  border-radius: 12px; padding: 8px 14px; font-size: 14px; font-weight: bold;
-  cursor: pointer; display: flex; align-items: center; gap: 6px; transition: opacity .15s;
-}
-.auth-header-btn:hover { opacity: 0.9; }
-
-.user-profile-btn {
-  background: var(--card); border: 1px solid var(--border); color: var(--text);
-  border-radius: 20px; padding: 4px 10px 4px 4px; font-size: 13px; font-weight: bold;
-  cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background .15s;
-}
-.user-profile-btn:hover { background: var(--hover); }
-.user-avatar-circle {
-  width: 28px; height: 28px; border-radius: 50%; object-fit: cover;
-  background: #38bdf8; color: #0b1120; display: flex; align-items: center; justify-content: center;
-  font-size: 14px; font-weight: bold; flex-shrink: 0;
-}
-
 /* お知らせ＆受付停止バナー */
 .announcement-banner {
   background: rgba(221, 187, 153, 0.15); border-bottom: 1px solid rgba(221, 187, 153, 0.35);
@@ -113,7 +93,7 @@ body.light .announcement-banner { background: #faede0; color: #a46a36; border-co
 }
 .sidebar-overlay.show { display: block; }
 .sidebar {
-  position: fixed; top: 0; left: -280px; width: 280px; height: 100%;
+  position: fixed; top: 0; left: -290px; width: 290px; height: 100%;
   background: var(--sidebar-bg); border-right: 1px solid var(--border);
   z-index: 201; transition: left 0.25s ease-out; padding: 20px;
   display: flex; flex-direction: column; overflow-y: auto;
@@ -121,7 +101,7 @@ body.light .announcement-banner { background: #faede0; color: #a46a36; border-co
 .sidebar.show { left: 0; }
 .sidebar-header {
   display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
 }
 .sidebar-header h3 { margin: 0; font-size: 18px; cursor: pointer; user-select: none; }
 .admin-badge {
@@ -130,14 +110,36 @@ body.light .announcement-banner { background: #faede0; color: #a46a36; border-co
 }
 .sidebar-close { background: none; border: none; color: var(--sub); font-size: 26px; cursor: pointer; }
 
-/* サイドバー内のユーザーカード */
+/* 🐾 サイドバー専用アカウント表示スタイル */
+.sidebar-auth-section { margin-bottom: 20px; }
+.sidebar-login-trigger {
+  width: 100%; background: #38bdf8; color: #0b1120; border: none;
+  padding: 12px; border-radius: 14px; font-size: 14px; font-weight: bold;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: opacity .15s, transform .1s;
+}
+.sidebar-login-trigger:active { transform: scale(0.98); }
+.sidebar-login-trigger:hover { opacity: 0.92; }
+
 .sidebar-user-card {
   background: var(--card-inner); border: 1px solid var(--border);
-  border-radius: 16px; padding: 12px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px;
+  border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
 }
-.sidebar-user-info { display: flex; align-items: center; gap: 10px; overflow: hidden; }
+.sidebar-user-top { display: flex; align-items: center; gap: 10px; }
+.sidebar-user-avatar {
+  width: 38px; height: 38px; border-radius: 50%; object-fit: cover;
+  background: #38bdf8; color: #0b1120; display: flex; align-items: center;
+  justify-content: center; font-size: 18px; font-weight: bold; flex-shrink: 0;
+}
+.sidebar-user-details { overflow: hidden; display: flex; flex-direction: column; gap: 2px; }
 .sidebar-user-name { font-size: 14px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sidebar-user-email { font-size: 11px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sidebar-logout-btn {
+  background: var(--card); border: 1px solid var(--border); color: #ef4444;
+  padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: bold;
+  cursor: pointer; transition: background .15s; width: 100%;
+}
+.sidebar-logout-btn:hover { background: var(--hover); }
 
 .menu-section { margin-bottom: 22px; }
 .menu-section-title { font-size: 12px; color: var(--sub); font-weight: bold; margin-bottom: 8px; padding-left: 8px; letter-spacing: 0.5px; }
@@ -409,7 +411,7 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 .auth-divider::after { margin-left: 12px; }
 
 .form-status {
-  margin-top: 14px; padding: 12px; border-radius: 12px; font-size: 14px; text-align: center; display: none;
+  margin-top: 14px; padding: 12px; border-radius: 12px; font-size: 14px; text-align: center; display: none; line-height: 1.5;
 }
 .form-status.success { display: block; background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
 .form-status.error { display: block; background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }
@@ -521,7 +523,7 @@ select {
 
 <body class="font-normal">
 
-<!-- ヘッダー -->
+<!-- ヘッダー（上部はシンプルに検索と設定のみ） -->
 <header>
   <div class="header-left">
     <button class="menu-button" onclick="toggleSidebar()" aria-label="メニューを開く">
@@ -536,16 +538,6 @@ select {
   </div>
   <div class="header-right">
     <button class="header-icon-btn" onclick="openGlobalSearch()" title="検索">🔍</button>
-    
-    <!-- 👤 ログイン状態表示エリア -->
-    <div id="headerAuthContainer">
-      <button class="auth-header-btn" id="headerLoginBtn" onclick="openAuthModal()" data-ja="ログイン 🐾" data-en="Log In 🐾">ログイン 🐾</button>
-      <button class="user-profile-btn" id="headerProfileBtn" style="display: none;" onclick="openUserProfileModal()">
-        <span class="user-avatar-circle" id="headerUserAvatar">🐱</span>
-        <span id="headerUserName" style="max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">User</span>
-      </button>
-    </div>
-
     <button class="settings-button" id="headerSettingsBtn" onclick="openSettings()" data-ja="設定" data-en="Settings">設定</button>
   </div>
 </header>
@@ -561,26 +553,34 @@ select {
 
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
+<!-- サイドバー（アカウントエリアを上部に配置） -->
 <nav class="sidebar" id="sidebar">
   <div class="sidebar-header">
     <h3 onclick="handleMenuSecretTap()"><span id="sidebarMenuTitle" data-ja="🐾 メニュー" data-en="🐾 Menu">🐾 メニュー</span> <span id="adminBadge" class="admin-badge" style="display: none;">ADMIN</span></h3>
     <button class="sidebar-close" onclick="toggleSidebar()">×</button>
   </div>
 
-  <!-- サイドバー側のアカウント表示エリア -->
-  <div id="sidebarUserBox" class="sidebar-user-card" style="display: none;">
-    <div class="sidebar-user-info">
-      <span class="user-avatar-circle" id="sidebarUserAvatar">🐱</span>
-      <div style="overflow: hidden;">
-        <div class="sidebar-user-name" id="sidebarUserName">User</div>
-        <div class="sidebar-user-email" id="sidebarUserEmail">user@example.com</div>
-      </div>
+  <!-- 👤 サイドバー内ログイン / ユーザー情報エリア -->
+  <div class="sidebar-auth-section">
+    <!-- 未ログイン時 -->
+    <div id="sidebarGuestBox">
+      <button type="button" class="sidebar-login-trigger" onclick="openAuthModal()">
+        <span>🐾</span>
+        <span data-ja="ログイン / 新規登録" data-en="Log In / Sign Up">ログイン / 新規登録</span>
+      </button>
     </div>
-    <button type="button" class="submit-btn secondary" style="margin: 0; padding: 8px; font-size: 13px;" onclick="handleUserSignOut()" data-ja="ログアウト" data-en="Log Out">ログアウト</button>
-  </div>
 
-  <div id="sidebarGuestBox" style="margin-bottom: 16px;">
-    <button type="button" class="submit-btn" style="margin: 0; padding: 10px; font-size: 14px;" onclick="toggleSidebar(); openAuthModal();" data-ja="🐾 ログイン / 新規登録" data-en="🐾 Log In / Sign Up">🐾 ログイン / 新規登録</button>
+    <!-- ログイン中 -->
+    <div id="sidebarUserBox" class="sidebar-user-card" style="display: none;">
+      <div class="sidebar-user-top">
+        <div class="sidebar-user-avatar" id="sidebarUserAvatar">🐱</div>
+        <div class="sidebar-user-details">
+          <div class="sidebar-user-name" id="sidebarUserName">User</div>
+          <div class="sidebar-user-email" id="sidebarUserEmail">user@example.com</div>
+        </div>
+      </div>
+      <button type="button" class="sidebar-logout-btn" onclick="handleUserSignOut()" data-ja="ログアウト" data-en="Log Out">ログアウト</button>
+    </div>
   </div>
 
   <div class="menu-section">
@@ -1174,33 +1174,16 @@ select {
       </div>
 
       <div class="form-group">
-        <label class="form-label"><span data-ja="パスワード" data-en="Password">パスワード</span></label>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <label class="form-label" style="margin: 0;"><span data-ja="パスワード" data-en="Password">パスワード</span></label>
+          <a href="javascript:void(0)" id="authForgotPassLink" onclick="handlePasswordReset()" style="font-size: 12px; color: #38bdf8; text-decoration: none;" data-ja="パスワードを忘れた場合" data-en="Forgot password?">パスワードを忘れた場合</a>
+        </div>
         <input type="password" id="authPassword" class="form-input" placeholder="6文字以上" data-placeholder-ja="6文字以上" data-placeholder-en="6+ characters" required minlength="6">
       </div>
 
       <button type="submit" class="submit-btn" id="emailAuthSubmitBtn" style="margin-top: 6px;" data-ja="ログインする 🐾" data-en="Log In 🐾">ログインする 🐾</button>
       <div id="authStatusMsg" class="form-status"></div>
     </form>
-  </div>
-</div>
-
-<!-- 👤 ユーザー詳細・ログアウト確認モーダル -->
-<div class="modal" id="userProfileModal">
-  <div class="modal-content">
-    <div class="modal-header">
-      <h2 data-ja="🐾 アカウント情報" data-en="🐾 Account Info">🐾 アカウント情報</h2>
-      <button class="close" onclick="closeUserProfileModal()">×</button>
-    </div>
-
-    <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 20px;">
-      <span class="user-avatar-circle" id="profileModalAvatar" style="width: 56px; height: 56px; font-size: 26px;">🐱</span>
-      <div style="text-align: center;">
-        <div style="font-size: 18px; font-weight: bold;" id="profileModalName">User</div>
-        <div style="font-size: 13px; color: var(--sub);" id="profileModalEmail">user@example.com</div>
-      </div>
-    </div>
-
-    <button type="button" class="submit-btn danger" onclick="handleUserSignOut()" data-ja="ログアウト" data-en="Log Out">ログアウト</button>
   </div>
 </div>
 
@@ -1263,10 +1246,9 @@ const store = {
 };
 
 /* =========================================================
-   🔐 認証システム設定 (Firebase Authentication)
-   Firebase Console (https://console.firebase.google.com/) で
-   プロジェクトを作成し、Authentication > Sign-in method で
-   Google / Apple / メール・パスワードを有効化して設定キーを貼り付けます。
+   🔐 本番認証設定 (Firebase Authentication)
+   Firebase Console (https://console.firebase.google.com/) で発行した
+   本番用構成情報をここに記述します。
    ========================================================= */
 const firebaseConfig = {
   apiKey: "YOUR_API_KEY",
@@ -1277,27 +1259,24 @@ const firebaseConfig = {
   appId: "YOUR_APP_ID"
 };
 
-let isFirebaseConfigured = false;
+let authInstance = null;
 let currentUser = null;
 
-// Firebase初期化
+function isFirebaseReady() {
+  return authInstance !== null && firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY";
+}
+
 try {
   if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY") {
     firebase.initializeApp(firebaseConfig);
-    isFirebaseConfigured = true;
-    firebase.auth().onAuthStateChanged(user => {
+    authInstance = firebase.auth();
+    authInstance.onAuthStateChanged(user => {
       currentUser = user;
       updateAuthUI(user);
     });
-  } else {
-    // ローカルデモモード（キー未設定時）
-    const localUserJson = store.get("tora-demo-user");
-    if (localUserJson) {
-      try { currentUser = JSON.parse(localUserJson); } catch (e) {}
-    }
   }
 } catch (e) {
-  console.warn("Firebase Auth Init Failed / Standby:", e);
+  console.warn("Firebase Auth Init Failed:", e);
 }
 
 let authCurrentTab = 'login';
@@ -1310,29 +1289,25 @@ function closeAuthModal() {
   document.getElementById("authModal").classList.remove("show");
 }
 
-function openUserProfileModal() {
-  document.getElementById("userProfileModal").classList.add("show");
-}
-function closeUserProfileModal() {
-  document.getElementById("userProfileModal").classList.remove("show");
-}
-
 function switchAuthTab(tab) {
   authCurrentTab = tab;
   const btnLogin = document.getElementById("authTabLogin");
   const btnSignup = document.getElementById("authTabSignup");
   const nameGroup = document.getElementById("signupNameGroup");
+  const forgotLink = document.getElementById("authForgotPassLink");
   const submitBtn = document.getElementById("emailAuthSubmitBtn");
   const title = document.getElementById("authModalTitle");
 
   if (tab === 'signup') {
     btnLogin.classList.remove("active"); btnSignup.classList.add("active");
     nameGroup.style.display = "block";
+    forgotLink.style.display = "none";
     submitBtn.textContent = currentLang === 'en' ? "Create Account 🐾" : "アカウントを作成 🐾";
     title.textContent = currentLang === 'en' ? "🐾 Sign Up" : "🐾 新規登録";
   } else {
     btnSignup.classList.remove("active"); btnLogin.classList.add("active");
     nameGroup.style.display = "none";
+    forgotLink.style.display = "inline";
     submitBtn.textContent = currentLang === 'en' ? "Log In 🐾" : "ログインする 🐾";
     title.textContent = currentLang === 'en' ? "🐾 Log In" : "🐾 ログイン";
   }
@@ -1343,6 +1318,7 @@ function showAuthStatus(msg, isError = true) {
   const statusEl = document.getElementById("authStatusMsg");
   statusEl.textContent = msg;
   statusEl.className = isError ? "form-status error" : "form-status success";
+  statusEl.style.display = "block";
 }
 function clearAuthStatus() {
   const statusEl = document.getElementById("authStatusMsg");
@@ -1350,22 +1326,13 @@ function clearAuthStatus() {
   statusEl.style.display = "none";
 }
 
-// ユーザーUIの更新
+// ユーザーUIの更新（サイドバーに反映）
 function updateAuthUI(user) {
-  const loginBtn = document.getElementById("headerLoginBtn");
-  const profileBtn = document.getElementById("headerProfileBtn");
-  const headerAvatar = document.getElementById("headerUserAvatar");
-  const headerName = document.getElementById("headerUserName");
-
   const sidebarGuest = document.getElementById("sidebarGuestBox");
   const sidebarUser = document.getElementById("sidebarUserBox");
   const sidebarAvatar = document.getElementById("sidebarUserAvatar");
   const sidebarName = document.getElementById("sidebarUserName");
   const sidebarEmail = document.getElementById("sidebarUserEmail");
-
-  const modalAvatar = document.getElementById("profileModalAvatar");
-  const modalName = document.getElementById("profileModalName");
-  const modalEmail = document.getElementById("profileModalEmail");
 
   if (user) {
     const displayName = user.displayName || (user.email ? user.email.split("@")[0] : "Crewmate");
@@ -1374,60 +1341,69 @@ function updateAuthUI(user) {
       ? `<img src="${user.photoURL}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`
       : "🐱";
 
-    loginBtn.style.display = "none";
-    profileBtn.style.display = "flex";
-    headerAvatar.innerHTML = avatarHtml;
-    headerName.textContent = displayName;
-
     sidebarGuest.style.display = "none";
     sidebarUser.style.display = "flex";
     sidebarAvatar.innerHTML = avatarHtml;
     sidebarName.textContent = displayName;
     sidebarEmail.textContent = email;
-
-    modalAvatar.innerHTML = avatarHtml;
-    modalName.textContent = displayName;
-    modalEmail.textContent = email;
   } else {
-    loginBtn.style.display = "block";
-    profileBtn.style.display = "none";
     sidebarGuest.style.display = "block";
     sidebarUser.style.display = "none";
   }
 }
 
-// 🌐 Googleログイン処理
+// Firebaseのエラーメッセージを分かりやすく変換
+function formatFirebaseAuthError(error) {
+  const code = error.code || "";
+  const en = (currentLang === 'en');
+  switch (code) {
+    case 'auth/invalid-email':
+      return en ? "Invalid email address." : "有効なメールアドレスを入力してください。";
+    case 'auth/user-disabled':
+      return en ? "This account has been disabled." : "このアカウントは無効化されています。";
+    case 'auth/user-not-found':
+    case 'auth/wrong-password':
+    case 'auth/invalid-credential':
+      return en ? "Incorrect email or password." : "メールアドレスまたはパスワードが正しくありません。";
+    case 'auth/email-already-in-use':
+      return en ? "This email is already registered." : "このメールアドレスは既に登録されています。";
+    case 'auth/weak-password':
+      return en ? "Password should be at least 6 characters." : "パスワードは6文字以上で入力してください。";
+    case 'auth/popup-closed-by-user':
+      return en ? "Login popup was closed before completion." : "ログイン画面が閉じられました。";
+    case 'auth/network-request-failed':
+      return en ? "Network error. Please check your connection." : "通信エラーが発生しました。接続を確認してください。";
+    default:
+      return error.message || (en ? "An authentication error occurred." : "認証エラーが発生しました。");
+  }
+}
+
+// 🌐 実際のGoogleログイン
 async function handleGoogleSignIn() {
   clearAuthStatus();
-  if (!isFirebaseConfigured) {
-    // デモ用ローカルログイン（キー未設定時）
-    currentUser = { displayName: "Google Test User 🐾", email: "google-test@toramod.local", photoURL: "" };
-    store.set("tora-demo-user", JSON.stringify(currentUser));
-    updateAuthUI(currentUser);
-    closeAuthModal();
-    alert(currentLang === 'en' ? "Logged in via Google (Demo Mode)!" : "Googleでログインしました (テスト動作) 🐾\n※本番連携にはFirebase Configを設定してください。");
+  if (!isFirebaseReady()) {
+    showAuthStatus(currentLang === 'en'
+      ? "Firebase configuration is not set up yet. Please enter your firebaseConfig in the code."
+      : "Firebaseの設定が未完了です。コード内の firebaseConfig を本番キーに書き換えてください。", true);
     return;
   }
 
   try {
     const provider = new firebase.auth.GoogleAuthProvider();
-    await firebase.auth().signInWithPopup(provider);
+    await authInstance.signInWithPopup(provider);
     closeAuthModal();
   } catch (err) {
-    showAuthStatus((currentLang === 'en' ? "Google Sign-in failed: " : "Googleログインに失敗しました: ") + err.message, true);
+    showAuthStatus(formatFirebaseAuthError(err), true);
   }
 }
 
-// 🍎 Appleログイン処理
+// 🍎 実際のAppleログイン
 async function handleAppleSignIn() {
   clearAuthStatus();
-  if (!isFirebaseConfigured) {
-    // デモ用ローカルログイン
-    currentUser = { displayName: "Apple Test User 🐾", email: "apple-test@toramod.local", photoURL: "" };
-    store.set("tora-demo-user", JSON.stringify(currentUser));
-    updateAuthUI(currentUser);
-    closeAuthModal();
-    alert(currentLang === 'en' ? "Logged in via Apple (Demo Mode)!" : "Appleでログインしました (テスト動作) 🐾\n※本番連携にはFirebase Configを設定してください。");
+  if (!isFirebaseReady()) {
+    showAuthStatus(currentLang === 'en'
+      ? "Firebase configuration is not set up yet. Please enter your firebaseConfig in the code."
+      : "Firebaseの設定が未完了です。コード内の firebaseConfig を本番キーに書き換えてください。", true);
     return;
   }
 
@@ -1435,60 +1411,78 @@ async function handleAppleSignIn() {
     const provider = new firebase.auth.OAuthProvider('apple.com');
     provider.addScope('email');
     provider.addScope('name');
-    await firebase.auth().signInWithPopup(provider);
+    await authInstance.signInWithPopup(provider);
     closeAuthModal();
   } catch (err) {
-    showAuthStatus((currentLang === 'en' ? "Apple Sign-in failed: " : "Appleサインインに失敗しました: ") + err.message, true);
+    showAuthStatus(formatFirebaseAuthError(err), true);
   }
 }
 
-// ✉️ メール・パスワード認証処理
+// ✉️ 実際のメール・パスワード認証（ログイン／新規登録）
 async function handleEmailAuthSubmit(event) {
   event.preventDefault();
   clearAuthStatus();
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
-  const name = document.getElementById("authDisplayName").value.trim();
-
-  if (!isFirebaseConfigured) {
-    // デモ用ローカルログイン
-    currentUser = { displayName: name || email.split("@")[0], email: email, photoURL: "" };
-    store.set("tora-demo-user", JSON.stringify(currentUser));
-    updateAuthUI(currentUser);
-    closeAuthModal();
-    alert(currentLang === 'en' ? "Logged in (Demo Mode)!" : "ログインしました (テスト動作) 🐾\n※本番連携にはFirebase Configを設定してください。");
+  if (!isFirebaseReady()) {
+    showAuthStatus(currentLang === 'en'
+      ? "Firebase configuration is not set up yet. Please enter your firebaseConfig in the code."
+      : "Firebaseの設定が未完了です。コード内の firebaseConfig を本番キーに書き換えてください。", true);
     return;
   }
 
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const name = document.getElementById("authDisplayName").value.trim();
+  const submitBtn = document.getElementById("emailAuthSubmitBtn");
+  submitBtn.disabled = true;
+
   try {
     if (authCurrentTab === 'signup') {
-      const res = await firebase.auth().createUserWithEmailAndPassword(email, password);
+      const res = await authInstance.createUserWithEmailAndPassword(email, password);
       if (name && res.user) {
         await res.user.updateProfile({ displayName: name });
       }
       closeAuthModal();
     } else {
-      await firebase.auth().signInWithEmailAndPassword(email, password);
+      await authInstance.signInWithEmailAndPassword(email, password);
       closeAuthModal();
     }
   } catch (err) {
-    showAuthStatus(err.message, true);
+    showAuthStatus(formatFirebaseAuthError(err), true);
+  } finally {
+    submitBtn.disabled = false;
+  }
+}
+
+// 🔑 パスワード再設定メールの送信
+async function handlePasswordReset() {
+  clearAuthStatus();
+  if (!isFirebaseReady()) {
+    showAuthStatus(currentLang === 'en' ? "Firebase is not configured." : "Firebase設定が未完了です。", true);
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    showAuthStatus(currentLang === 'en' ? "Please enter your email address first." : "メールアドレスを入力した状態で押してください。", true);
+    return;
+  }
+  try {
+    await authInstance.sendPasswordResetEmail(email);
+    showAuthStatus(currentLang === 'en'
+      ? "Password reset email sent! Please check your inbox."
+      : "パスワード再設定用のメールを送信しました。受信箱をご確認ください。", false);
+  } catch (err) {
+    showAuthStatus(formatFirebaseAuthError(err), true);
   }
 }
 
 // ログアウト処理
 async function handleUserSignOut() {
   if (confirm(currentLang === 'en' ? "Are you sure you want to log out?" : "ログアウトしますか？")) {
-    if (isFirebaseConfigured) {
-      await firebase.auth().signOut();
-    } else {
-      currentUser = null;
-      store.remove("tora-demo-user");
-      updateAuthUI(null);
+    if (authInstance) {
+      await authInstance.signOut();
     }
-    closeUserProfileModal();
-    const sidebar = document.getElementById("sidebar");
-    if (sidebar && sidebar.classList.contains("show")) toggleSidebar();
+    currentUser = null;
+    updateAuthUI(null);
   }
 }
 
@@ -2714,7 +2708,6 @@ window.addEventListener("keydown", function(e) {
     closeSettings();
     closeGlobalSearch();
     closeAuthModal();
-    closeUserProfileModal();
     const sidebar = document.getElementById("sidebar");
     if (sidebar && sidebar.classList.contains("show")) toggleSidebar();
   }
@@ -2736,9 +2729,6 @@ document.getElementById("globalSearchModal").addEventListener("click", function(
 });
 document.getElementById("authModal").addEventListener("click", function(e) {
   if (e.target === this) closeAuthModal();
-});
-document.getElementById("userProfileModal").addEventListener("click", function(e) {
-  if (e.target === this) closeUserProfileModal();
 });
 </script>
 
