@@ -14,9 +14,7 @@
   
   /* Toraの文字色は元の#DDBB99を維持 */
   --c-tora: #DDBB99;
-  /* 猫の肉球・お耳アクセント */
   --c-paw: #f87171;
-  --c-paw-sub: #fca5a5;
 
   --c-impostor: #ff4d4d; --c-madmate: #ff4d4d; --c-crewmate: #38bdf8;
   --c-neutral: #9ca3af; --c-ghost: #ffffff; --c-combination: #ffffff; --c-modifier: #22c55e;
@@ -38,7 +36,7 @@ body {
   transition: background .2s, color .2s;
 }
 
-/* Toraの文字色（絶対に変えない） */
+/* Toraの文字色（#DDBB99 を維持） */
 .tora-text { color: #DDBB99 !important; font-weight: bold; }
 body.light .tora-text { color: #b88652 !important; }
 
@@ -58,7 +56,6 @@ header {
 .menu-button:active, .header-icon-btn:hover { background: var(--hover); }
 .menu-bar { display: block; width: 22px; height: 2.5px; background-color: var(--text); border-radius: 2px; }
 
-/* 猫耳つきヘッダーロゴ */
 .header-title { font-size: 20px; font-weight: bold; display: flex; align-items: center; gap: 6px; }
 .cat-badge { font-size: 18px; line-height: 1; }
 
@@ -133,7 +130,7 @@ main { max-width: 900px; margin: auto; padding: 24px 20px 40px; }
 h1 { font-size: 32px; margin: 0 0 6px 0; display: flex; align-items: center; gap: 8px; }
 .subtitle { color: var(--sub); font-size: 15px; margin-bottom: 24px; }
 
-/* 猫カフェ・茶白猫風のやわらかいカード */
+/* 猫カフェ風のやわらかいカード */
 .info-card {
   margin-bottom: 24px; padding: 24px; background: var(--card);
   border: 1px solid var(--border); border-radius: 20px; position: relative;
@@ -215,7 +212,7 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 }
 .role-item-btn:hover { background: var(--hover); transform: translateY(-2px); }
 .role-item-left { display: flex; align-items: center; gap: 12px; font-weight: bold; font-size: 16px; }
-.role-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.role-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex-shrink: 0; box-shadow: 0 0 8px rgba(0,0,0,0.3); }
 .role-arrow { color: var(--sub); font-size: 18px; }
 
 /* 役職詳細画面 */
@@ -237,7 +234,6 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
   padding-left: 14px; color: var(--text); font-size: 15px; line-height: 1.7;
 }
 
-/* 箇条書きビュレットを肉球（🐾）に */
 .detail-list {
   list-style: none; padding-left: 8px; margin: 0; display: flex; flex-direction: column; gap: 10px;
 }
@@ -293,6 +289,20 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: #DDBB99; }
 .form-textarea { resize: vertical; min-height: 120px; }
 
+/* 🎨 カラーピッカー入力デザイン */
+.role-color-picker-wrap {
+  display: flex; align-items: center; gap: 12px; background: var(--card-inner);
+  border: 1px solid var(--border); border-radius: 14px; padding: 8px 14px;
+}
+.color-picker-input {
+  -webkit-appearance: none; -moz-appearance: none; appearance: none;
+  width: 38px; height: 38px; border: none; border-radius: 10px;
+  background: transparent; cursor: pointer; padding: 0; outline: none;
+}
+.color-picker-input::-webkit-color-swatch-wrapper { padding: 0; }
+.color-picker-input::-webkit-color-swatch { border: 2px solid var(--border); border-radius: 10px; }
+.color-picker-input::-moz-color-swatch { border: 2px solid var(--border); border-radius: 10px; }
+
 /* ファイル選択枠 */
 .file-upload-box {
   background: var(--card-inner); border: 2px dashed var(--border); border-radius: 16px;
@@ -330,14 +340,14 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 }
 .add-setting-btn:hover { background: rgba(56, 189, 248, 0.1); }
 
-/* 肉球をぷにっと押したようなボタンアニメーション */
+/* 肉球ボタンアニメーション */
 .submit-btn {
   width: 100%; background: #38bdf8; color: #0b1120; border: none; padding: 14px;
   border-radius: 16px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 14px;
   transition: transform .12s cubic-bezier(0.34, 1.56, 0.64, 1), opacity .15s;
 }
 .submit-btn:hover { opacity: 0.93; }
-.submit-btn:active { transform: scale(0.97); } /* ぷにっと沈む */
+.submit-btn:active { transform: scale(0.97); }
 .submit-btn.danger { background: #ef4444; color: #fff; }
 .submit-btn.admin { background: #fbbf24; color: #1f2937; }
 .submit-btn.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
@@ -357,7 +367,7 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 body.light .custom-card.border-gold { border-left-color: #b88652; }
 .card-header-row { display: flex; justify-content: space-between; align-items: center; }
 
-/* 🐾 【項目1修正】ボタン＆翻訳ヒントのスタイル */
+/* 🐾 削除ボタン＆翻訳ヒントスタイル */
 .bug-card-del-btn {
   background: transparent; border: none; font-size: 16px; cursor: pointer;
   padding: 4px 8px; border-radius: 8px; line-height: 1; color: var(--sub);
@@ -506,7 +516,6 @@ select {
   <div class="menu-section">
     <div class="menu-section-title" data-ja="ガイド・サポート" data-en="GUIDE & SUPPORT">ガイド・サポート</div>
     <a class="menu-link" onclick="showPage('install')" data-ja="📖 MOD導入ガイド" data-en="📖 Installation Guide">📖 MOD導入ガイド</a>
-    <!-- 🐾 【項目3修正】FAQに統一 -->
     <a class="menu-link" onclick="showPage('faq')" data-ja="❓ よくある質問 (FAQ)" data-en="❓ FAQ">❓ よくある質問 (FAQ)</a>
     <a class="menu-link" onclick="showPage('commands')" data-ja="⌨️ コマンド一覧" data-en="⌨️ Commands">⌨️ コマンド一覧</a>
   </div>
@@ -561,7 +570,6 @@ select {
       </p>
     </section>
 
-    <!-- 🐾 茶白猫由来の説明を自然に記載 -->
     <section class="info-card">
       <h2><span style="color: #DDBB99 !important;">Tora</span> <span id="homeWhatIsTitle" data-ja="MODとは？" data-en="MOD Overview">MODとは？</span></h2>
       <p id="homeWhatIsDesc" data-html data-ja="Among Usをさらに深く、スリリングに遊ぶために開発を進めている拡張MODです。&lt;br&gt;（名前の「Tora」は、茶白の猫がモチーフになっています🐱🐾）&lt;br&gt;&lt;br&gt;通常プレイにはない独自の役職や特殊ルールを多数追加し、従来の推理戦に加えてより奥深い駆け引きや戦略性を楽しめるMODを目指して鋭意制作を進めています。" data-en="An expansion mod currently in development to bring deeper and more thrilling gameplay to Among Us. (Named after a sweet red tabby &amp; white cat! 🐱🐾)&lt;br&gt;&lt;br&gt;It aims to introduce a wide variety of unique custom roles and special rules for enhanced deduction and strategic depth.">
@@ -612,7 +620,7 @@ select {
       
       <div class="form-row">
         <input type="text" id="adminRoleName" class="form-input" placeholder="役職名 (例: イビルギャンブラー)" data-placeholder-ja="役職名 (例: イビルギャンブラー)" data-placeholder-en="Role Name">
-        <select id="adminRoleCamp" class="form-select">
+        <select id="adminRoleCamp" class="form-select" onchange="handleAdminCampChange(this.value)">
           <option value="インポスター" data-ja="インポスター" data-en="Impostor">インポスター</option>
           <option value="マッドメイト" data-ja="マッドメイト" data-en="Madmate">マッドメイト</option>
           <option value="クルーメイト" data-ja="クルーメイト" data-en="Crewmate">クルーメイト</option>
@@ -623,16 +631,23 @@ select {
         </select>
       </div>
 
-      <div class="form-group" style="margin-top: 10px;">
-        <label class="form-label" style="font-size: 13px;"><span data-ja="対応モード" data-en="Mode">対応モード</span></label>
+      <!-- 🎨 役職個別カラー選択＆モード -->
+      <div class="form-row" style="margin-top: 10px;">
+        <div class="role-color-picker-wrap">
+          <input type="color" id="adminRoleColor" class="color-picker-input" value="#ff4d4d" title="役職カラーを選択">
+          <div>
+            <label class="form-label" style="margin: 0; font-size: 13px;" data-ja="🎨 役職カラー" data-en="🎨 Role Color">🎨 役職カラー</label>
+            <span style="font-size: 11px; color: var(--sub);" data-ja="丸印や見出し線に反映" data-en="Custom color for dot & borders">丸印や見出し線に反映</span>
+          </div>
+        </div>
         <select id="adminRoleMode" class="form-select">
-          <option value="両方" data-ja="両方" data-en="Both">両方</option>
-          <option value="ホストMOD" data-ja="ホストMOD" data-en="Host-only">ホストMOD</option>
-          <option value="クライアントMOD" data-ja="クライアントMOD" data-en="Client-only">クライアントMOD</option>
+          <option value="両方" data-ja="両方 (ホスト・クライアント)" data-en="Both">両方 (ホスト・クライアント)</option>
+          <option value="ホストMOD" data-ja="ホストMODのみ" data-en="Host-only">ホストMODのみ</option>
+          <option value="クライアントMOD" data-ja="クライアントMODのみ" data-en="Client-only">クライアントMODのみ</option>
         </select>
       </div>
 
-      <textarea id="adminRoleDesc" class="form-textarea" style="min-height: 70px; margin-top: 8px;" placeholder="役職の説明文（改行ごとに箇条書きになります）" data-placeholder-ja="役職の説明文（改行ごとに箇条書きになります）" data-placeholder-en="Role description lines"></textarea>
+      <textarea id="adminRoleDesc" class="form-textarea" style="min-height: 70px; margin-top: 10px;" placeholder="役職の説明文（改行ごとに箇条書きになります）" data-placeholder-ja="役職の説明文（改行ごとに箇条書きになります）" data-placeholder-en="Role description lines"></textarea>
 
       <!-- 設定項目追加エリア -->
       <div style="margin-top: 10px;">
@@ -735,17 +750,28 @@ select {
           </select>
         </div>
 
-        <div class="form-group">
-          <label class="form-label"><span data-ja="陣営" data-en="Team / Camp">陣営</span> <span class="req" data-ja="*必須" data-en="*Required">*必須</span></label>
-          <select id="roleCamp" class="form-select" onchange="handleCampChange(this.value)" required>
-            <option value="インポスター" data-ja="インポスター" data-en="Impostor">インポスター</option>
-            <option value="マッドメイト" data-ja="マッドメイト" data-en="Madmate">マッドメイト</option>
-            <option value="クルーメイト" data-ja="クルーメイト" data-en="Crewmate">クルーメイト</option>
-            <option value="第三陣営" data-ja="第三陣営" data-en="Neutral">第三陣営</option>
-            <option value="コンビネーション" data-ja="コンビネーション" data-en="Combination">コンビネーション</option>
-            <option value="属性" data-ja="属性" data-en="Modifier">属性</option>
-            <option value="幽霊役職" data-ja="幽霊役職" data-en="Ghost Role">幽霊役職</option>
-          </select>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label"><span data-ja="陣営" data-en="Team / Camp">陣営</span> <span class="req" data-ja="*必須" data-en="*Required">*必須</span></label>
+            <select id="roleCamp" class="form-select" onchange="handleCampChange(this.value)" required>
+              <option value="インポスター" data-ja="インポスター" data-en="Impostor">インポスター</option>
+              <option value="マッドメイト" data-ja="マッドメイト" data-en="Madmate">マッドメイト</option>
+              <option value="クルーメイト" data-ja="クルーメイト" data-en="Crewmate">クルーメイト</option>
+              <option value="第三陣営" data-ja="第三陣営" data-en="Neutral">第三陣営</option>
+              <option value="コンビネーション" data-ja="コンビネーション" data-en="Combination">コンビネーション</option>
+              <option value="属性" data-ja="属性" data-en="Modifier">属性</option>
+              <option value="幽霊役職" data-ja="幽霊役職" data-en="Ghost Role">幽霊役職</option>
+            </select>
+          </div>
+
+          <!-- 🎨 提案時のイメージカラー -->
+          <div class="form-group">
+            <label class="form-label"><span data-ja="役職イメージカラー" data-en="Role Color">役職イメージカラー</span> <span class="opt" data-ja="任意" data-en="Optional">任意</span></label>
+            <div class="role-color-picker-wrap">
+              <input type="color" id="suggestRoleColor" class="color-picker-input" value="#ff4d4d">
+              <span style="font-size: 13px; color: var(--sub);" data-ja="役職の専用カラーを設定" data-en="Set a custom color">役職の専用カラーを設定</span>
+            </div>
+          </div>
         </div>
 
         <div class="form-group" id="normalRoleGroup">
@@ -938,7 +964,7 @@ select {
     </section>
   </div>
 
-  <!-- ⑦ よくある質問（FAQ）ページ 🐾 【項目3修正】FAQに統一 -->
+  <!-- ⑦ よくある質問（FAQ）ページ -->
   <div id="page-faq" class="page-view">
     <h1 data-ja="よくある質問 (FAQ)" data-en="Frequently Asked Questions (FAQ)">よくある質問 (FAQ)</h1>
     <div class="subtitle">FAQ & Troubleshooting</div>
@@ -1074,14 +1100,12 @@ select {
 </div>
 
 <script>
-/* localStorage が使えない環境 (プライベートモード等) でも止まらないように */
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
   remove(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 
-/* Bot の API */
 const BOT_SERVER_URL = (store.get("tora-bot-url-override") || "https://discord-bot-z6cl.onrender.com/").replace(/\/+$/, "") + "/";
 const BOT_OFFLINE_MSG = "現在はbotが落ちています。しばらくお待ちください。(長い場合は8時間程度かかります)";
 const BOT_OFFLINE_MSG_EN = "The bot is currently offline. Please wait a while (it may take up to about 8 hours).";
@@ -1290,12 +1314,32 @@ async function removeAnnouncement() {
   document.getElementById("adminNoticeInput").value = "";
 }
 
+/* 陣営ごとの標準色 */
+const defaultCampColors = {
+  "インポスター": "#ff4d4d",
+  "マッドメイト": "#ff4d4d",
+  "クルーメイト": "#38bdf8",
+  "第三陣営": "#9ca3af",
+  "コンビネーション": "#ffffff",
+  "属性": "#22c55e",
+  "幽霊役職": "#ffffff"
+};
+
+function handleAdminCampChange(camp) {
+  const colorPicker = document.getElementById("adminRoleColor");
+  if (colorPicker && defaultCampColors[camp]) {
+    colorPicker.value = defaultCampColors[camp];
+  }
+}
+
+/* 初期役職データ（個別カラー付き） */
 const defaultRoles = [
   {
     id: "default-1",
     name: "イビルギャンブラー",
     camp: "インポスター",
     mode: "両方",
+    color: "#ff4d4d",
     descLines: [
       "キルするたびに成功判定を行い、成功・失敗に応じたキルクールへ変更します。",
       "ターン開始直後はインポスター共通のキルクールです。"
@@ -1354,6 +1398,7 @@ async function offerLocalRoleUpload() {
     if (!r || ids.has(r.id)) return;
     base.push({
       ...r,
+      color: r.color || defaultCampColors[r.camp] || "#38bdf8",
       settingsList: (r.settingsList || []).map(s => s.type ? s : { name: s.name, type: "text", text: s.detail || "" })
     });
   });
@@ -1393,12 +1438,20 @@ function settingDetailText(s) {
   return d.join(" / ") || unit;
 }
 
+/* 🎨 役職のカラー取得（個別設定色を優先） */
+function getRoleColor(role) {
+  if (role && role.color) return role.color;
+  return getCampColor(role ? role.camp : "");
+}
+
+/* 管理者用：役職保存処理 */
 async function saveRoleDirectlyByAdmin() {
   if (!isAdmin) return;
   const editId = document.getElementById("editingRoleId").value;
   const name = document.getElementById("adminRoleName").value.trim();
   const camp = document.getElementById("adminRoleCamp").value;
   const mode = document.getElementById("adminRoleMode").value;
+  const color = document.getElementById("adminRoleColor").value || defaultCampColors[camp] || "#ff4d4d";
   const desc = document.getElementById("adminRoleDesc").value.trim();
 
   if (!name || !desc) {
@@ -1413,9 +1466,9 @@ async function saveRoleDirectlyByAdmin() {
   const base = customRolesList;
   let next;
   if (editId) {
-    next = base.map(r => r.id === editId ? { ...r, name, camp, mode, descLines, settingsList } : r);
+    next = base.map(r => r.id === editId ? { ...r, name, camp, mode, color, descLines, settingsList } : r);
   } else {
-    next = base.concat([{ id: `role-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name, camp, mode, descLines, settingsList }]);
+    next = base.concat([{ id: `role-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name, camp, mode, color, descLines, settingsList }]);
   }
 
   if (!(await saveRolesToServer(next))) return;
@@ -1436,6 +1489,7 @@ function editRoleByAdmin(roleId, event) {
   document.getElementById("adminRoleName").value = target.name;
   document.getElementById("adminRoleCamp").value = target.camp;
   document.getElementById("adminRoleMode").value = target.mode || "両方";
+  document.getElementById("adminRoleColor").value = target.color || defaultCampColors[target.camp] || "#ff4d4d";
   document.getElementById("adminRoleDesc").value = (target.descLines || []).join("\n");
 
   document.getElementById("adminSettingItemsContainer").innerHTML = "";
@@ -1459,6 +1513,7 @@ function cancelRoleEdit() {
   document.getElementById("editingRoleId").value = "";
   document.getElementById("adminRoleName").value = "";
   document.getElementById("adminRoleDesc").value = "";
+  document.getElementById("adminRoleColor").value = defaultCampColors["インポスター"];
   document.getElementById("adminSettingItemsContainer").innerHTML = "";
 
   const saveBtn = document.getElementById("adminRoleSaveBtn");
@@ -1524,6 +1579,7 @@ function campLabel(camp) {
   return camp;
 }
 
+/* 役職リスト描画（1つ1つの役職カラーを丸印に反映） */
 function renderRolesDisplay() {
   const container = document.getElementById("rolesListDisplay");
   if (!container) return;
@@ -1555,9 +1611,12 @@ function renderRolesDisplay() {
 
     const left = document.createElement("div");
     left.className = "role-item-left";
+    
+    /* 🎨 役職固有のカラーを反映 */
     const dot = document.createElement("span");
     dot.className = "role-dot";
-    dot.style.background = getCampColor(r.camp);
+    dot.style.background = getRoleColor(r);
+
     const nameEl = document.createElement("span");
     nameEl.textContent = r.name;
     left.append(dot, nameEl);
@@ -1585,11 +1644,12 @@ function renderRolesDisplay() {
   });
 }
 
+/* 役職詳細画面の描画（個別カラーをアクセント線に反映） */
 function showRoleDetail(role) {
-  const campColor = getCampColor(role.camp);
+  const roleColor = getRoleColor(role);
 
   document.querySelectorAll("#page-role-detail .detail-section-title").forEach(el => {
-    el.style.borderLeftColor = campColor;
+    el.style.borderLeftColor = roleColor;
   });
 
   document.getElementById("detailRoleName").textContent = role.name;
@@ -1711,6 +1771,11 @@ function handleCampChange(camp) {
   const combiRoleEn2 = document.getElementById("combiRoleNameEn2");
   const winGroup = document.getElementById("winConditionGroup");
   const winInput = document.getElementById("winCondition");
+
+  const suggestColor = document.getElementById("suggestRoleColor");
+  if (suggestColor && defaultCampColors[camp]) {
+    suggestColor.value = defaultCampColors[camp];
+  }
 
   if (camp === "コンビネーション") {
     normalGroup.style.display = "none"; roleName.required = false; roleNameEn.required = false;
@@ -1854,10 +1919,12 @@ async function handleSuggestSubmit(event) {
 
   const val = id => document.getElementById(id).value.trim();
   const camp = val("roleCamp");
+  const color = document.getElementById("suggestRoleColor").value || defaultCampColors[camp] || "#ff4d4d";
   const payload = {
     type: currentProposalType,
     mode: val("modMode"),
     camp,
+    color,
     origin: currentProposalType === 'port' ? val("originModName") : "",
     desc: val("roleDesc"),
     settings: collectSettings("settingItemsContainer")
