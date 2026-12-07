@@ -180,6 +180,37 @@ main { max-width: 900px; margin: auto; padding: 24px 20px 40px; }
 h1 { font-size: 32px; margin: 0 0 6px 0; display: flex; align-items: center; gap: 8px; }
 .subtitle { color: var(--sub); font-size: 15px; margin-bottom: 24px; }
 
+.wiki-hero { display: flex; align-items: center; gap: 20px; padding: 8px 0 24px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
+.wiki-hero-logo { width: 120px; height: 120px; object-fit: contain; flex-shrink: 0; }
+.wiki-hero-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.wiki-hero-title { font-size: 30px; margin: 0; }
+.wiki-hero-sub { margin: 0; color: var(--sub); font-size: 15px; line-height: 1.7; text-wrap: pretty; }
+
+.wiki-nav { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 32px; }
+.wiki-nav-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 20px 22px; background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; color: var(--text); text-decoration: none;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.wiki-nav-card:hover { background: var(--hover); border-color: var(--c-tora); }
+.wiki-nav-card:focus-visible { outline: 2px solid var(--c-tora); outline-offset: 2px; }
+.wiki-nav-card:active { transform: scale(0.99); }
+.wiki-nav-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.wiki-nav-title { font-size: 17px; font-weight: bold; }
+.wiki-nav-desc { font-size: 14px; color: var(--sub); line-height: 1.5; }
+.wiki-nav-arrow { font-size: 24px; color: var(--sub); line-height: 1; transition: color .15s, transform .15s; }
+.wiki-nav-card:hover .wiki-nav-arrow { color: var(--c-tora); transform: translateX(2px); }
+
+@media (min-width: 640px) { .wiki-nav { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) {
+  .wiki-hero { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .wiki-hero-logo { width: 96px; height: 96px; }
+  .wiki-hero-title { font-size: 26px; }
+}
+
+.info-card h2 { padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+
 .info-card {
   margin-bottom: 24px; padding: 24px; background: var(--card);
   border: 1px solid var(--border); border-radius: 20px; position: relative;
@@ -585,14 +616,6 @@ select {
   </div>
 
   <div class="menu-section">
-    <div class="menu-section-title" data-ja="コミュニティ" data-en="COMMUNITY">コミュニティ</div>
-    <a href="https://discord.gg/VsnVBmGXub" target="_blank" rel="noopener noreferrer" class="menu-link discord-link">
-      <span>💬</span>
-      <span data-ja="公式Discordサーバー" data-en="Official Discord Server">公式Discordサーバー</span>
-    </a>
-  </div>
-
-  <div class="menu-section">
     <div class="menu-section-title" data-ja="メイン" data-en="MAIN">メイン</div>
     <a class="menu-link" onclick="showPage('home')" data-ja="🏠 トップページ" data-en="🏠 Home">🏠 トップページ</a>
     <a class="menu-link suggest" onclick="showPage('suggest')" data-ja="💡 役職を提案する" data-en="💡 Suggest Role">💡 役職を提案する</a>
@@ -645,8 +668,65 @@ select {
       </div>
     </div>
 
-    <h1>🐾 <span style="color: #DDBB99 !important;">Tora</span> MOD</h1>
-    <div class="subtitle"><span style="color: #DDBB99 !important;">Tora</span> MOD Official Wiki</div>
+    <div class="wiki-hero">
+      <img src="logo.png" alt="Tora MOD" class="wiki-hero-logo" width="120" height="120">
+      <div class="wiki-hero-text">
+        <h1 class="wiki-hero-title"><span style="color: #DDBB99 !important;">Tora</span> MOD Wiki</h1>
+        <p class="wiki-hero-sub" data-ja="Among Us 拡張MOD「Tora MOD」の公式Wiki。役職・導入方法・コマンドなどをまとめています。" data-en="The official wiki for the Among Us expansion mod Tora MOD. Roles, installation, commands and more.">Among Us 拡張MOD「Tora MOD」の公式Wiki。役職・導入方法・コマンドなどをまとめています。</p>
+      </div>
+    </div>
+
+    <nav class="wiki-nav" aria-label="Wiki pages">
+      <a class="wiki-nav-card" href="#" onclick="showPage('roles'); selectFilter(document.querySelector('.filter-btn.all'), 'all'); return false;">
+        <span class="wiki-nav-body">
+          <span class="wiki-nav-title" data-ja="役職一覧" data-en="Role List">役職一覧</span>
+          <span class="wiki-nav-desc" data-ja="全役職の説明と陣営ごとの一覧" data-en="Descriptions of every role, grouped by team">全役職の説明と陣営ごとの一覧</span>
+        </span>
+        <span class="wiki-nav-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="wiki-nav-card" href="#" onclick="showPage('install'); return false;">
+        <span class="wiki-nav-body">
+          <span class="wiki-nav-title" data-ja="MOD導入ガイド" data-en="Installation Guide">MOD導入ガイド</span>
+          <span class="wiki-nav-desc" data-ja="ダウンロードから起動までの手順" data-en="Steps from download to launch">ダウンロードから起動までの手順</span>
+        </span>
+        <span class="wiki-nav-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="wiki-nav-card" href="#" onclick="showPage('commands'); return false;">
+        <span class="wiki-nav-body">
+          <span class="wiki-nav-title" data-ja="コマンド一覧" data-en="Commands">コマンド一覧</span>
+          <span class="wiki-nav-desc" data-ja="ゲーム内で使えるチャットコマンド" data-en="Chat commands available in game">ゲーム内で使えるチャットコマンド</span>
+        </span>
+        <span class="wiki-nav-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="wiki-nav-card" href="#" onclick="showPage('faq'); return false;">
+        <span class="wiki-nav-body">
+          <span class="wiki-nav-title" data-ja="よくある質問" data-en="FAQ">よくある質問</span>
+          <span class="wiki-nav-desc" data-ja="困ったときはまずここをチェック" data-en="Check here first when you get stuck">困ったときはまずここをチェック</span>
+        </span>
+        <span class="wiki-nav-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="wiki-nav-card" href="#" onclick="showPage('suggest'); return false;">
+        <span class="wiki-nav-body">
+          <span class="wiki-nav-title" data-ja="役職を提案する" data-en="Suggest a Role">役職を提案する</span>
+          <span class="wiki-nav-desc" data-ja="新しい役職のアイデアを送れます" data-en="Send your ideas for new roles">新しい役職のアイデアを送れます</span>
+        </span>
+        <span class="wiki-nav-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="wiki-nav-card" href="#" onclick="showPage('bug'); return false;">
+        <span class="wiki-nav-body">
+          <span class="wiki-nav-title" data-ja="バグ・要望の報告" data-en="Report Bugs &amp; Requests">バグ・要望の報告</span>
+          <span class="wiki-nav-desc" data-ja="サイトから運営へ送れます" data-en="Send reports straight to the team">サイトから運営へ送れます</span>
+        </span>
+        <span class="wiki-nav-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="wiki-nav-card" href="#" onclick="showPage('bug-list'); return false;">
+        <span class="wiki-nav-body">
+          <span class="wiki-nav-title" data-ja="バグ一覧（対応中）" data-en="Known Bugs">バグ一覧（対応中）</span>
+          <span class="wiki-nav-desc" data-ja="現在確認・修正中の不具合" data-en="Issues currently being fixed">現在確認・修正中の不具合</span>
+        </span>
+        <span class="wiki-nav-arrow" aria-hidden="true">›</span>
+      </a>
+    </nav>
 
     <section class="info-card">
       <h2>Welcome to <span style="color: #DDBB99 !important;">Tora</span> MOD Wiki</h2>
