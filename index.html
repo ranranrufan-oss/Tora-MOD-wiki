@@ -1863,6 +1863,28 @@ try {
   if (Array.isArray(cached)) customRolesList = cached;
 } catch (e) {}
 
+const ROLE_META_PREFIX = "[[tora-meta]]";
+function unpackRole(raw) {
+  const lines = Array.isArray(raw.descLines) ? raw.descLines.slice() : [];
+  let meta = {};
+  if (typeof lines[0] === "string" && lines[0].startsWith(ROLE_META_PREFIX)) {
+    try { meta = JSON.parse(lines[0].slice(ROLE_META_PREFIX.length)) || {}; } catch (e) {}
+    lines.shift();
+  }
+  return {
+    ...raw,
+    from: raw.from || meta.from,
+    intro: raw.intro || meta.intro,
+    color: raw.color || meta.color,
+    descLines: lines
+  };
+}
+function packRole(r) {
+  const lines = (r.descLines || []).filter(l => !(typeof l === "string" && l.startsWith(ROLE_META_PREFIX)));
+  const meta = { from: r.from || "", intro: r.intro || "", color: r.color || "" };
+  return { ...r, descLines: [ROLE_META_PREFIX + JSON.stringify(meta), ...lines] };
+}
+
 async function fetchServerRoles() {
   try {
     const r = await api("GET", "api/roles");
@@ -1870,7 +1892,7 @@ async function fetchServerRoles() {
     rolesFromServer = true;
     if (Array.isArray(r.data)) {
       const cacheMap = new Map((customRolesList || []).map(item => [item.id, item.color]));
-      customRolesList = r.data.map(item => ({
+      customRolesList = r.data.map(unpackRole).map(item => ({
         ...item,
         from: item.from || "Tora MOD",
         intro: item.intro || (item.descLines && item.descLines[0]) || "",
@@ -1890,10 +1912,10 @@ async function saveRolesToServer(nextList) {
   renderRolesDisplay();
 
   try {
-    const r = await api("PUT", "api/roles", nextList);
+    const r = await api("PUT", "api/roles", nextList.map(packRole));
     if (r && r.ok && Array.isArray(r.data && r.data.roles)) {
       const colorMap = new Map(nextList.map(item => [item.id, item.color]));
-      customRolesList = r.data.roles.map(item => ({
+      customRolesList = r.data.roles.map(unpackRole).map(item => ({
         ...item,
         from: item.from || "Tora MOD",
         intro: item.intro || (item.descLines && item.descLines[0]) || "",
