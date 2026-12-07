@@ -18,11 +18,13 @@
   --c-tora: #DDBB99; --c-paw: #f87171;
   --c-impostor: #ff4d4d; --c-madmate: #ff4d4d; --c-crewmate: #38bdf8;
   --c-neutral: #9ca3af; --c-ghost: #ffffff; --c-combination: #ffffff; --c-modifier: #22c55e;
+  --c-discord: #5865F2;
 }
 body.light {
   --bg: #f9f7f4; --header: #ffffff; --card: #ffffff; --card-inner: #f6f3ee;
   --sidebar-bg: #ffffff; --border: #e4decb; --text: #2a2621; --sub: #78716a;
   --hover: #efe9df; --c-ghost: #4b5563; --c-tora: #b88652; --c-paw: #ef4444;
+  --c-discord: #5865F2;
 }
 
 body.font-small { font-size: 13px; }
@@ -44,13 +46,13 @@ header {
   padding: 0 16px; background: var(--header); border-bottom: 2px solid var(--border);
   position: sticky; top: 0; z-index: 50;
 }
-.header-left, .header-right { display: flex; align-items: center; gap: 10px; }
+.header-left, .header-right { display: flex; align-items: center; gap: 8px; }
 .menu-button, .header-icon-btn {
   background: transparent; border: none; cursor: pointer; display: flex;
   flex-direction: column; justify-content: center; align-items: center;
   gap: 5px; width: 40px; height: 40px; padding: 0; border-radius: 12px;
 }
-.header-icon-btn { font-size: 18px; color: var(--text); background: var(--card); border: 1px solid var(--border); }
+.header-icon-btn { font-size: 18px; color: var(--text); background: var(--card); border: 1px solid var(--border); text-decoration: none; }
 .menu-button:active, .header-icon-btn:hover { background: var(--hover); }
 .menu-bar { display: block; width: 22px; height: 2.5px; background-color: var(--text); border-radius: 2px; }
 
@@ -79,6 +81,22 @@ body.light .announcement-banner { background: #faede0; color: #a46a36; border-co
   color: #ef4444; padding: 14px; border-radius: 16px; font-weight: bold; margin-bottom: 20px;
   text-align: center; font-size: 14px;
 }
+
+/* Discord案内カード */
+.discord-banner-card {
+  background: linear-gradient(135deg, rgba(88, 101, 242, 0.18), rgba(88, 101, 242, 0.05));
+  border: 1px solid rgba(88, 101, 242, 0.35);
+  border-radius: 20px; padding: 18px 20px; margin-bottom: 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.discord-banner-left { display: flex; align-items: center; gap: 14px; }
+.discord-icon-big { width: 36px; height: 36px; fill: #5865F2; flex-shrink: 0; }
+.discord-banner-btn {
+  background: #5865F2; color: #fff; padding: 9px 18px; border-radius: 12px;
+  font-size: 14px; font-weight: bold; text-decoration: none; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px; transition: opacity .15s, transform .1s;
+}
+.discord-banner-btn:hover { opacity: 0.92; transform: translateY(-1px); }
 
 /* サイドバー */
 .sidebar-overlay {
@@ -153,6 +171,7 @@ body.light .announcement-banner { background: #faede0; color: #a46a36; border-co
 .menu-link.suggest { color: #38bdf8 !important; font-weight: bold; }
 .menu-link.bug { color: #f87171 !important; font-weight: bold; }
 .menu-link.bug-list { color: #fbbf24 !important; font-weight: bold; }
+.menu-link.discord-link { color: #818cf8 !important; font-weight: bold; }
 
 /* ページ構成 */
 .page-view { display: none; }
@@ -236,10 +255,25 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
   cursor: pointer; text-decoration: none; color: var(--text); transition: background .15s, transform .15s;
 }
 .role-item-btn:hover { background: var(--hover); transform: translateY(-2px); }
-.role-item-left { display: flex; align-items: center; gap: 12px; font-weight: bold; font-size: 16px; }
-.role-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex-shrink: 0; box-shadow: 0 0 8px rgba(0,0,0,0.4); }
-.role-name-text { color: var(--text) !important; }
-.role-arrow { color: var(--sub); font-size: 18px; }
+.role-item-left { display: flex; align-items: flex-start; gap: 14px; flex: 1; min-width: 0; }
+.role-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex-shrink: 0; box-shadow: 0 0 8px rgba(0,0,0,0.4); margin-top: 4px; }
+.role-info-wrap { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.role-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.role-name-text { font-size: 16px; font-weight: bold; color: var(--text) !important; line-height: 1.3; }
+
+/* イントロ・移植元バッジ */
+.role-intro-text {
+  font-size: 13px; color: var(--sub); line-height: 1.4;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 95%;
+}
+.role-from-badge {
+  font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 8px;
+  background: rgba(221, 187, 153, 0.16); color: #DDBB99; border: 1px solid rgba(221, 187, 153, 0.35);
+  white-space: nowrap;
+}
+body.light .role-from-badge { color: #a46a36; border-color: #d8bca0; }
+
+.role-arrow { color: var(--sub); font-size: 18px; margin-left: 6px; }
 
 /* 役職詳細画面 */
 .back-btn {
@@ -505,6 +539,11 @@ select {
     </span>
   </div>
   <div class="header-right">
+    <a href="https://discord.gg/VsnVBmGXub" target="_blank" rel="noopener noreferrer" class="header-icon-btn" title="公式Discordに参加" aria-label="Discord">
+      <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: #5865F2;">
+        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.893.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+      </svg>
+    </a>
     <button class="header-icon-btn" onclick="openGlobalSearch()" title="検索">🔍</button>
     <button class="settings-button" id="headerSettingsBtn" onclick="openSettings()" data-ja="設定" data-en="Settings">設定</button>
   </div>
@@ -552,6 +591,14 @@ select {
   </div>
 
   <div class="menu-section">
+    <div class="menu-section-title" data-ja="コミュニティ" data-en="COMMUNITY">コミュニティ</div>
+    <a href="https://discord.gg/VsnVBmGXub" target="_blank" rel="noopener noreferrer" class="menu-link discord-link">
+      <span>💬</span>
+      <span data-ja="公式Discordサーバー" data-en="Official Discord Server">公式Discordサーバー</span>
+    </a>
+  </div>
+
+  <div class="menu-section">
     <div class="menu-section-title" data-ja="メイン" data-en="MAIN">メイン</div>
     <a class="menu-link" onclick="showPage('home')" data-ja="🏠 トップページ" data-en="🏠 Home">🏠 トップページ</a>
     <a class="menu-link suggest" onclick="showPage('suggest')" data-ja="💡 役職を提案する" data-en="💡 Suggest Role">💡 役職を提案する</a>
@@ -588,6 +635,20 @@ select {
 
   <!-- ① トップページ -->
   <div id="page-home" class="page-view active">
+    <!-- Discord 招待カード -->
+    <div class="discord-banner-card">
+      <div class="discord-banner-left">
+        <svg class="discord-icon-big" viewBox="0 0 24 24">
+          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.893.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+        </svg>
+        <div>
+          <div style="font-weight: bold; font-size: 16px;" data-ja="公式Discordサーバー" data-en="Official Discord Server">公式Discordサーバー</div>
+          <div style="font-size: 13px; color: var(--sub);" data-ja="アップデート情報やテストプレイ募集、バグ対応はこちら！" data-en="Updates, playtests, and bug tracking are handled here!">アップデート情報やテストプレイ募集、バグ対応はこちら！</div>
+        </div>
+      </div>
+      <a href="https://discord.gg/VsnVBmGXub" target="_blank" rel="noopener noreferrer" class="discord-banner-btn" data-ja="参加する 🐾" data-en="Join Discord 🐾">参加する 🐾</a>
+    </div>
+
     <div id="adminAnnouncementBox" class="admin-custom-box" style="display: none;">
       <label class="form-label" style="color: #fbbf24;" data-ja="[ADMIN] サイト内お知らせ（バナー）設定" data-en="[ADMIN] Announcement Banner Setting">[ADMIN] サイト内お知らせ（バナー）設定</label>
       <input type="text" id="adminNoticeInput" class="form-input" placeholder="例：現在、新役職のテストプレイを開催中です！" data-placeholder-ja="例：現在、新役職のテストプレイを開催中です！" data-placeholder-en="e.g. Test play event is currently running!">
@@ -658,6 +719,7 @@ select {
     <h1 data-ja="役職一覧" data-en="Role List">役職一覧</h1>
     <div class="subtitle"><span style="color: #DDBB99 !important;">Tora</span> MOD Roles</div>
 
+    <!-- 管理者（ADMIN）役職追加・編集枠 -->
     <div id="adminRoleAddBox" class="admin-custom-box" style="display: none;">
       <label class="form-label" id="adminRoleBoxTitle" style="color: #fbbf24;" data-ja="[ADMIN] 役職の直接追加 / 編集" data-en="[ADMIN] Add / Edit Custom Role">[ADMIN] 役職の直接追加 / 編集</label>
       <input type="hidden" id="editingRoleId" value="">
@@ -675,6 +737,43 @@ select {
         </select>
       </div>
 
+      <!-- 移植元 (From) & 対応モード -->
+      <div class="form-row" style="margin-top: 10px;">
+        <div>
+          <label class="form-label" style="font-size: 13px;"><span data-ja="移植元 (From)" data-en="Original Mod (From)">移植元 (From)</span></label>
+          <select id="adminRoleFrom" class="form-select">
+            <option value="Tora MOD">Tora MOD (オリジナル)</option>
+            <option value="SuperNewRoles">SuperNewRoles (SNR)</option>
+            <option value="Nebula on the Ship">Nebula on the Ship (Nos)</option>
+            <option value="Uchu addon">Uchu addon</option>
+            <option value="The Other Roles: GM Edition">The Other Roles: GM Edition (TOR-GM)</option>
+            <option value="The Other Roles">The Other Roles (TOR)</option>
+            <option value="Extreme Roles">Extreme Roles (EXR)</option>
+            <option value="Town Of Host K">Town Of Host K (TOHK)</option>
+            <option value="Town of Us">Town of Us (TOU)</option>
+            <option value="Town of Host">Town of Host (TOH)</option>
+            <option value="Town Of Host Y">Town Of Host Y (TOHY)</option>
+            <option value="Sheriff Mod">Sheriff Mod (SheriffMOD)</option>
+            <option value="au.libhalt.net">au.libhalt.net (au.)</option>
+            <option value="その他">その他</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" style="font-size: 13px;"><span data-ja="対応モード" data-en="Mode">対応モード</span></label>
+          <select id="adminRoleMode" class="form-select">
+            <option value="両方" data-ja="両方 (ホスト・クライアント)" data-en="Both">両方 (ホスト・クライアント)</option>
+            <option value="ホストMOD" data-ja="ホストMODのみ" data-en="Host-only">ホストMODのみ</option>
+            <option value="クライアントMOD" data-ja="クライアントMODのみ" data-en="Client-only">クライアントMODのみ</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- イントロ（役職名の下に表示される短い紹介文） -->
+      <div style="margin-top: 10px;">
+        <label class="form-label" style="font-size: 13px;"><span data-ja="役職イントロ (一行紹介・概要)" data-en="Role Intro (Short summary)">役職イントロ (一行紹介・概要)</span></label>
+        <input type="text" id="adminRoleIntro" class="form-input" placeholder="一覧で役職名の下に表示される短い要約 (例: キルするたびにクールダウンが変動するギャンブラー)" data-placeholder-ja="一覧で役職名の下に表示される短い要約 (例: キルするたびにクールダウンが変動するギャンブラー)" data-placeholder-en="Short intro shown below role name">
+      </div>
+
       <div class="form-row" style="margin-top: 10px;">
         <div class="role-color-picker-wrap">
           <input type="color" id="adminRoleColor" class="color-picker-input" value="#ff4d4d" oninput="updateAdminColorPreview(this.value)">
@@ -686,14 +785,9 @@ select {
             <span style="font-size: 11px; color: var(--sub);" data-ja="一覧の丸印（●）や詳細線の色に反映" data-en="Applies to dot & border">一覧の丸印（●）や詳細線の色に反映</span>
           </div>
         </div>
-        <select id="adminRoleMode" class="form-select">
-          <option value="両方" data-ja="両方 (ホスト・クライアント)" data-en="Both">両方 (ホスト・クライアント)</option>
-          <option value="ホストMOD" data-ja="ホストMODのみ" data-en="Host-only">ホストMODのみ</option>
-          <option value="クライアントMOD" data-ja="クライアントMODのみ" data-en="Client-only">クライアントMODのみ</option>
-        </select>
       </div>
 
-      <textarea id="adminRoleDesc" class="form-textarea" style="min-height: 70px; margin-top: 10px;" placeholder="役職の説明文（改行ごとに箇条書きになります）" data-placeholder-ja="役職の説明文（改行ごとに箇条書きになります）" data-placeholder-en="Role description lines"></textarea>
+      <textarea id="adminRoleDesc" class="form-textarea" style="min-height: 80px; margin-top: 10px;" placeholder="役職の詳しい説明文（改行ごとに箇条書きになります）" data-placeholder-ja="役職の詳しい説明文（改行ごとに箇条書きになります）" data-placeholder-en="Role description lines"></textarea>
 
       <div style="margin-top: 10px;">
         <label class="form-label" style="font-size: 13px;"><span data-ja="役職の設定項目（表形式で追加）" data-en="Role Settings (Table)">役職の設定項目（表形式で追加）</span></label>
@@ -711,7 +805,7 @@ select {
     <section class="search-container">
       <div class="search-box-wrapper">
         <svg class="search-icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="text" id="roleSearchInput" class="search-input" placeholder="役職名で検索..." data-placeholder-ja="役職名で検索..." data-placeholder-en="Search by role name..." oninput="renderRolesDisplay()">
+        <input type="text" id="roleSearchInput" class="search-input" placeholder="役職名や能力で検索..." data-placeholder-ja="役職名や能力で検索..." data-placeholder-en="Search by role name..." oninput="renderRolesDisplay()">
       </div>
 
       <div class="mode-tabs">
@@ -741,13 +835,28 @@ select {
   <!-- ②-2 役職詳細画面 -->
   <div id="page-role-detail" class="page-view">
     <button type="button" class="back-btn" onclick="showPage('roles')" data-ja="‹ 役職一覧に戻る" data-en="‹ Back to Roles">‹ 役職一覧に戻る</button>
-    <h1 id="detailRoleName" style="margin-bottom: 24px;">役職名</h1>
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+      <h1 id="detailRoleName" style="margin: 0;">役職名</h1>
+      <span id="detailRoleFromBadge" class="role-from-badge">Tora MOD</span>
+    </div>
+    
+    <div id="detailIntroSection">
+      <div class="detail-section-title" data-ja="概要 (Intro)" data-en="Summary (Intro)">概要 (Intro)</div>
+      <div class="detail-plain-text" id="detailRoleIntro" style="font-weight: bold; color: #DDBB99;"></div>
+    </div>
+
     <div class="detail-section-title" data-ja="陣営" data-en="Team">陣営</div>
     <div class="detail-plain-text" id="detailRoleCamp">インポスター陣営</div>
+
+    <div class="detail-section-title" data-ja="移植元 / 出典 (From)" data-en="From (Origin)">移植元 / 出典 (From)</div>
+    <div class="detail-plain-text" id="detailRoleFrom">Tora MOD</div>
+
     <div class="detail-section-title" data-ja="対応モード" data-en="Supported Mode">対応モード</div>
     <div class="detail-plain-text" id="detailRoleMode">両方 (ホスト・クライアント対応)</div>
+
     <div class="detail-section-title" data-ja="役職説明" data-en="Role Description">役職説明</div>
     <ul class="detail-list" id="detailRoleDescList"></ul>
+
     <div class="detail-section-title" data-ja="ゲーム設定" data-en="Game Settings">ゲーム設定</div>
     <div class="settings-table-wrapper">
       <table class="settings-table">
@@ -775,7 +884,22 @@ select {
 
         <div class="form-group" id="originModGroup" style="display: none;">
           <label class="form-label"><span data-ja="移植元のMOD名・ゲーム名" data-en="Original Mod / Game Name">移植元のMOD名・ゲーム名</span> <span class="req" data-ja="*必須" data-en="*Required">*必須</span></label>
-          <input type="text" id="originModName" class="form-input" placeholder="例：Town of Us、The Other Roles、人狼ゲームなど">
+          <select id="originModSelect" class="form-select">
+            <option value="SuperNewRoles">SuperNewRoles (SNR)</option>
+            <option value="Nebula on the Ship">Nebula on the Ship (Nos)</option>
+            <option value="Uchu addon">Uchu addon</option>
+            <option value="The Other Roles: GM Edition">The Other Roles: GM Edition (TOR-GM)</option>
+            <option value="The Other Roles">The Other Roles (TOR)</option>
+            <option value="Extreme Roles">Extreme Roles (EXR)</option>
+            <option value="Town Of Host K">Town Of Host K (TOHK)</option>
+            <option value="Town of Us">Town of Us (TOU)</option>
+            <option value="Town of Host">Town of Host (TOH)</option>
+            <option value="Town Of Host Y">Town Of Host Y (TOHY)</option>
+            <option value="Sheriff Mod">Sheriff Mod (SheriffMOD)</option>
+            <option value="au.libhalt.net">au.libhalt.net (au.)</option>
+            <option value="その他">その他 (自由記述)</option>
+          </select>
+          <input type="text" id="originModName" class="form-input" placeholder="「その他」の場合はMOD名・ゲーム名を入力" style="margin-top: 8px;">
         </div>
 
         <div class="form-group">
@@ -880,6 +1004,11 @@ select {
         <div class="form-group" id="combiWin2Group" style="display: none;">
           <label class="form-label"><span data-ja="役職2の勝利条件" data-en="Role 2 Win Condition">役職2の勝利条件</span> <span class="req" data-ja="*必須" data-en="*Required">*必須</span></label>
           <textarea id="combiWin2" class="form-textarea" style="min-height: 70px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label"><span data-ja="イントロ・一行要約" data-en="Role Intro / Summary">イントロ・一行要約</span> <span class="opt" data-ja="任意" data-en="Optional">任意</span></label>
+          <input type="text" id="roleIntro" class="form-input" placeholder="役職の簡単な特徴（一覧や詳細の上部に表示されます）">
         </div>
 
         <div class="form-group">
@@ -1084,7 +1213,7 @@ select {
   🐾 <span style="color: #DDBB99 !important;">Tora</span> MOD Wiki - Inspired by a sweet red tabby &amp; white cat 🐱
 </footer>
 
-<!-- 🔐 本番ログイン / 新規登録モーダル (※Appleログイン削除済み) -->
+<!-- 🔐 本番ログイン / 新規登録モーダル (Apple削除済み) -->
 <div class="modal" id="authModal">
   <div class="modal-content">
     <div class="modal-header">
@@ -1282,7 +1411,6 @@ function clearAuthStatus() {
   statusEl.style.display = "none";
 }
 
-// ユーザーUIの更新（サイドバーに反映）
 function updateAuthUI(user) {
   const sidebarGuest = document.getElementById("sidebarGuestBox");
   const sidebarUser = document.getElementById("sidebarUserBox");
@@ -1308,15 +1436,12 @@ function updateAuthUI(user) {
   }
 }
 
-// エラーメッセージの分かりやすい翻訳
 function formatFirebaseAuthError(error) {
   const code = error.code || "";
   const en = (currentLang === 'en');
   switch (code) {
     case 'auth/operation-not-allowed':
-      return en 
-        ? "This sign-in method is not enabled in Firebase Console yet." 
-        : "このログイン方法はFirebaseでまだ有効化されていません。Firebaseで有効にするか、Googleまたはメールでログインしてください。";
+      return en ? "Sign-in method not enabled." : "このログイン方法は有効化されていません。";
     case 'auth/invalid-email':
       return en ? "Invalid email address." : "有効なメールアドレスを入力してください。";
     case 'auth/user-disabled':
@@ -1331,16 +1456,11 @@ function formatFirebaseAuthError(error) {
       return en ? "Password should be at least 6 characters." : "パスワードは6文字以上で入力してください。";
     case 'auth/popup-closed-by-user':
       return en ? "Login was cancelled." : "ログイン画面が閉じられました。";
-    case 'auth/network-request-failed':
-      return en ? "Network error. Please check your connection." : "通信エラーが発生しました。接続を確認してください。";
-    case 'auth/unauthorized-domain':
-      return en ? "This domain is not authorized in Firebase." : "このドメインはFirebaseで許可されていません。Firebaseの設定でドメインを追加してください。";
     default:
       return error.message || (en ? "An authentication error occurred." : "認証エラーが発生しました。");
   }
 }
 
-// 🌐 Googleログイン
 async function handleGoogleSignIn() {
   clearAuthStatus();
   try {
@@ -1352,7 +1472,6 @@ async function handleGoogleSignIn() {
   }
 }
 
-// 🐙 GitHubログイン
 async function handleGitHubSignIn() {
   clearAuthStatus();
   try {
@@ -1364,7 +1483,6 @@ async function handleGitHubSignIn() {
   }
 }
 
-// ✉️ メール・パスワード認証（新規登録／ログイン）
 async function handleEmailAuthSubmit(event) {
   event.preventDefault();
   clearAuthStatus();
@@ -1393,7 +1511,6 @@ async function handleEmailAuthSubmit(event) {
   }
 }
 
-// パスワード再設定メール
 async function handlePasswordReset() {
   clearAuthStatus();
   const email = document.getElementById("authEmail").value.trim();
@@ -1411,7 +1528,6 @@ async function handlePasswordReset() {
   }
 }
 
-// ログアウト処理
 async function handleUserSignOut() {
   if (confirm(currentLang === 'en' ? "Are you sure you want to log out?" : "ログアウトしますか？")) {
     if (authInstance) {
@@ -1423,7 +1539,7 @@ async function handleUserSignOut() {
 }
 
 /* =========================================================
-   既存のBotサーバー・Admin API
+   Bot サーバー & 設定
    ========================================================= */
 const BOT_SERVER_URL = (store.get("tora-bot-url-override") || "https://discord-bot-z6cl.onrender.com/").replace(/\/+$/, "") + "/";
 const BOT_OFFLINE_MSG = "現在はbotが落ちています。しばらくお待ちください。(長い場合は8時間程度かかります)";
@@ -1599,9 +1715,6 @@ function loadAnnouncement() {
   const textEl = document.getElementById("announcementText");
   if (notice) {
     textEl.textContent = notice;
-    if (currentLang === 'en') {
-      translateTextToEn(notice).then(t => { if (announcementText === notice && currentLang === 'en') textEl.textContent = t; });
-    }
     banner.style.display = "flex";
   } else {
     banner.style.display = "none";
@@ -1660,6 +1773,8 @@ const defaultRoles = [
   {
     id: "default-1",
     name: "イビルギャンブラー",
+    from: "Tora MOD",
+    intro: "キルするたびに成功判定を行い、成功・失敗に応じたキルクールへ変動する。",
     camp: "インポスター",
     mode: "両方",
     color: "#ff4d4d",
@@ -1691,6 +1806,8 @@ async function fetchServerRoles() {
       const cacheMap = new Map((customRolesList || []).map(item => [item.id, item.color]));
       customRolesList = r.data.map(item => ({
         ...item,
+        from: item.from || "Tora MOD",
+        intro: item.intro || (item.descLines && item.descLines[0]) || "",
         color: item.color || cacheMap.get(item.id) || defaultCampColors[item.camp] || "#38bdf8"
       }));
     } else {
@@ -1712,6 +1829,8 @@ async function saveRolesToServer(nextList) {
       const colorMap = new Map(nextList.map(item => [item.id, item.color]));
       customRolesList = r.data.roles.map(item => ({
         ...item,
+        from: item.from || "Tora MOD",
+        intro: item.intro || (item.descLines && item.descLines[0]) || "",
         color: item.color || colorMap.get(item.id) || defaultCampColors[item.camp] || "#38bdf8"
       }));
       store.set("tora-roles-cache", JSON.stringify(customRolesList));
@@ -1730,8 +1849,8 @@ async function offerLocalRoleUpload() {
   if (!rolesFromServer) return;
   const serverEmpty = customRolesList === defaultRoles;
   const msg = currentLang === 'en'
-    ? `This browser has ${local.length} role(s) saved only locally. Upload them to the bot so everyone can see them?` + (serverEmpty ? "" : "\n(They will be added to the roles already on the bot.)")
-    : `このブラウザにだけ保存されている役職が ${local.length} 件あります。bot に保存して全員に見えるようにしますか？` + (serverEmpty ? "" : "\n(bot にある役職に追加します)");
+    ? `This browser has ${local.length} role(s) saved only locally. Upload them to the bot so everyone can see them?`
+    : `このブラウザにだけ保存されている役職が ${local.length} 件あります。bot に保存して全員に見えるようにしますか？`;
   if (!confirm(msg)) return;
   const base = serverEmpty ? [] : customRolesList.slice();
   const ids = new Set(base.map(r => r.id));
@@ -1739,6 +1858,8 @@ async function offerLocalRoleUpload() {
     if (!r || ids.has(r.id)) return;
     base.push({
       ...r,
+      from: r.from || "Tora MOD",
+      intro: r.intro || (r.descLines && r.descLines[0]) || "",
       color: r.color || defaultCampColors[r.camp] || "#38bdf8",
       settingsList: (r.settingsList || []).map(s => s.type ? s : { name: s.name, type: "text", text: s.detail || "" })
     });
@@ -1791,6 +1912,8 @@ async function saveRoleDirectlyByAdmin() {
   const editId = document.getElementById("editingRoleId").value;
   const name = document.getElementById("adminRoleName").value.trim();
   const camp = document.getElementById("adminRoleCamp").value;
+  const from = document.getElementById("adminRoleFrom").value;
+  const intro = document.getElementById("adminRoleIntro").value.trim();
   const mode = document.getElementById("adminRoleMode").value;
   const color = document.getElementById("adminRoleColor").value || defaultCampColors[camp] || "#ff4d4d";
   const desc = document.getElementById("adminRoleDesc").value.trim();
@@ -1802,12 +1925,13 @@ async function saveRoleDirectlyByAdmin() {
 
   const settingsList = collectSettings("adminSettingItemsContainer");
   const descLines = desc.split("\n").filter(l => l.trim() !== "");
+  const roleIntro = intro || (descLines[0] || "");
   const base = customRolesList;
   let next;
   if (editId) {
-    next = base.map(r => r.id === editId ? { ...r, name, camp, mode, color, descLines, settingsList } : r);
+    next = base.map(r => r.id === editId ? { ...r, name, camp, from, intro: roleIntro, mode, color, descLines, settingsList } : r);
   } else {
-    next = base.concat([{ id: `role-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name, camp, mode, color, descLines, settingsList }]);
+    next = base.concat([{ id: `role-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name, camp, from, intro: roleIntro, mode, color, descLines, settingsList }]);
   }
 
   await saveRolesToServer(next);
@@ -1827,6 +1951,8 @@ function editRoleByAdmin(roleId, event) {
   document.getElementById("editingRoleId").value = target.id;
   document.getElementById("adminRoleName").value = target.name;
   document.getElementById("adminRoleCamp").value = target.camp;
+  document.getElementById("adminRoleFrom").value = target.from || "Tora MOD";
+  document.getElementById("adminRoleIntro").value = target.intro || "";
   document.getElementById("adminRoleMode").value = target.mode || "両方";
   
   const targetColor = target.color || defaultCampColors[target.camp] || "#ff4d4d";
@@ -1855,6 +1981,8 @@ function editRoleByAdmin(roleId, event) {
 function cancelRoleEdit() {
   document.getElementById("editingRoleId").value = "";
   document.getElementById("adminRoleName").value = "";
+  document.getElementById("adminRoleIntro").value = "";
+  document.getElementById("adminRoleFrom").value = "Tora MOD";
   document.getElementById("adminRoleDesc").value = "";
   document.getElementById("adminRoleColor").value = defaultCampColors["インポスター"];
   updateAdminColorPreview(defaultCampColors["インポスター"]);
@@ -1921,6 +2049,7 @@ function campLabel(camp) {
   return camp;
 }
 
+// 役職一覧の表示（役職名の下にイントロ・fromバッジを表示）
 function renderRolesDisplay() {
   const container = document.getElementById("rolesListDisplay");
   if (!container) return;
@@ -1930,7 +2059,12 @@ function renderRolesDisplay() {
   const filtered = customRolesList.filter(r => {
     const matchCamp = (activeRoleFilter === "all" || (r.camp || "").includes(activeRoleFilter));
     const matchMode = (activeModeFilter === "all" || r.mode === activeModeFilter || r.mode === "両方");
-    const matchSearch = (!searchVal || (r.name || "").toLowerCase().includes(searchVal) || (r.descLines && r.descLines.join(" ").toLowerCase().includes(searchVal)));
+    const matchSearch = (!searchVal || 
+      (r.name || "").toLowerCase().includes(searchVal) || 
+      (r.intro || "").toLowerCase().includes(searchVal) ||
+      (r.from || "").toLowerCase().includes(searchVal) ||
+      (r.descLines && r.descLines.join(" ").toLowerCase().includes(searchVal))
+    );
     return matchCamp && matchMode && matchSearch;
   });
 
@@ -1958,10 +2092,36 @@ function renderRolesDisplay() {
     dot.className = "role-dot";
     dot.style.background = roleColor;
 
+    const infoWrap = document.createElement("div");
+    infoWrap.className = "role-info-wrap";
+
+    const titleRow = document.createElement("div");
+    titleRow.className = "role-title-row";
+
     const nameEl = document.createElement("span");
     nameEl.className = "role-name-text";
     nameEl.textContent = r.name;
-    left.append(dot, nameEl);
+    titleRow.appendChild(nameEl);
+
+    if (r.from) {
+      const fromBadge = document.createElement("span");
+      fromBadge.className = "role-from-badge";
+      fromBadge.textContent = r.from;
+      titleRow.appendChild(fromBadge);
+    }
+
+    infoWrap.appendChild(titleRow);
+
+    // イントロ文
+    const introText = r.intro || (r.descLines && r.descLines[0]) || "";
+    if (introText) {
+      const introEl = document.createElement("div");
+      introEl.className = "role-intro-text";
+      introEl.textContent = introText;
+      infoWrap.appendChild(introEl);
+    }
+
+    left.append(dot, infoWrap);
 
     const right = document.createElement("div");
     right.style.cssText = "display: flex; align-items: center; gap: 8px;";
@@ -1996,7 +2156,20 @@ function showRoleDetail(role) {
   const titleEl = document.getElementById("detailRoleName");
   titleEl.textContent = role.name;
 
+  const fromBadge = document.getElementById("detailRoleFromBadge");
+  fromBadge.textContent = role.from || "Tora MOD";
+
+  const introEl = document.getElementById("detailRoleIntro");
+  const introSec = document.getElementById("detailIntroSection");
+  if (role.intro) {
+    introSec.style.display = "block";
+    introEl.textContent = role.intro;
+  } else {
+    introSec.style.display = "none";
+  }
+
   document.getElementById("detailRoleCamp").textContent = campLabel(role.camp);
+  document.getElementById("detailRoleFrom").textContent = role.from || "Tora MOD";
   const mode = MODE_LABEL[role.mode || "両方"];
   document.getElementById("detailRoleMode").textContent = mode ? mode[currentLang === 'en' ? 'en' : 'ja'] : role.mode;
 
@@ -2045,18 +2218,17 @@ function switchProposalType(type) {
   const btnRole = document.getElementById("btnTypeRole");
   const btnPort = document.getElementById("btnTypePort");
   const originGroup = document.getElementById("originModGroup");
-  const originInput = document.getElementById("originModName");
   const title = document.getElementById("suggestPageTitle");
   const subtitle = document.getElementById("suggestPageSubtitle");
 
   if (type === 'port') {
     btnPort.classList.add("active"); btnRole.classList.remove("active");
-    originGroup.style.display = "block"; originInput.required = !isAdmin;
+    originGroup.style.display = "block";
     title.textContent = currentLang === 'en' ? "Role Porting Suggestion" : "役職の移植案";
     subtitle.textContent = "Role Porting Suggestion";
   } else {
     btnRole.classList.add("active"); btnPort.classList.remove("active");
-    originGroup.style.display = "none"; originInput.required = false;
+    originGroup.style.display = "none";
     title.textContent = currentLang === 'en' ? "Role Suggestion" : "役職の提案";
     subtitle.textContent = "Role Suggestion";
   }
@@ -2263,12 +2435,20 @@ async function handleSuggestSubmit(event) {
   const val = id => document.getElementById(id).value.trim();
   const camp = val("roleCamp");
   const color = document.getElementById("suggestRoleColor").value || defaultCampColors[camp] || "#ff4d4d";
+  
+  let origin = "";
+  if (currentProposalType === 'port') {
+    const sel = val("originModSelect");
+    origin = (sel === "その他") ? val("originModName") : sel;
+  }
+
   const payload = {
     type: currentProposalType,
     mode: val("modMode"),
     camp,
     color,
-    origin: currentProposalType === 'port' ? val("originModName") : "",
+    origin,
+    intro: val("roleIntro"),
     desc: val("roleDesc"),
     settings: collectSettings("settingItemsContainer")
   };
@@ -2351,41 +2531,6 @@ async function handleBugSubmit(event) {
   resetBtn();
 }
 
-let bugTranslationCache = {};
-try { bugTranslationCache = JSON.parse(store.get("tora-bug-translations") || "{}") || {}; } catch (e) {}
-Object.keys(bugTranslationCache).forEach(k => {
-  if (/MYMEMORY|QUERY LENGTH LIMIT|INVALID LANGUAGE PAIR/i.test(bugTranslationCache[k] || "")) delete bugTranslationCache[k];
-});
-
-const translationInFlight = new Map();
-const MAX_TRANSLATE_CHARS = 450;
-
-async function translateTextToEn(text) {
-  if (!text) return "";
-  if (bugTranslationCache[text]) return bugTranslationCache[text];
-  if (text.length > MAX_TRANSLATE_CHARS) return text;
-  if (translationInFlight.has(text)) return translationInFlight.get(text);
-  const job = (async () => {
-    try {
-      const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=ja|en`);
-      if (!res.ok) return text;
-      const data = await res.json();
-      const status = Number(data && data.responseStatus);
-      const translated = data && data.responseData && data.responseData.translatedText;
-      if (status === 200 && translated && !/MYMEMORY WARNING/i.test(translated)) {
-        bugTranslationCache[text] = translated;
-        const keys = Object.keys(bugTranslationCache);
-        if (keys.length > 300) keys.slice(0, keys.length - 300).forEach(k => delete bugTranslationCache[k]);
-        store.set("tora-bug-translations", JSON.stringify(bugTranslationCache));
-        return translated;
-      }
-    } catch (e) {}
-    return text;
-  })();
-  translationInFlight.set(text, job);
-  try { return await job; } finally { translationInFlight.delete(text); }
-}
-
 let loadedBugs = [];
 
 function setBugListMessage(text, color) {
@@ -2410,7 +2555,7 @@ async function fetchBugList() {
   } catch (e) {
     setBugListMessage(currentLang === 'en'
       ? 'Could not connect to the bot. It may be offline; please try again later.'
-      : 'Botに接続できませんでした。Botが落ちている可能性があります。しばらくしてから開き直してください。', "#ff4d4d");
+      : 'Botに接続できませんでした。しばらくしてから開き直してください。', "#ff4d4d");
     return;
   }
 
@@ -2430,23 +2575,7 @@ function renderBugList() {
     card.className = "custom-card border-gold";
     const descP = document.createElement("p");
     descP.className = "bug-desc";
-    const original = bug.desc || (currentLang === 'en' ? "No details" : "詳細なし");
-
-    if (currentLang === 'en' && bug.desc) {
-      if (bugTranslationCache[bug.desc]) {
-        descP.textContent = bugTranslationCache[bug.desc];
-      } else {
-        descP.textContent = original + " ";
-        const hint = document.createElement("span");
-        hint.className = "translating-hint";
-        hint.textContent = "Translating...";
-        descP.appendChild(hint);
-        translateTextToEn(bug.desc).then(t => { if (currentLang === 'en') descP.textContent = t; });
-      }
-    } else {
-      descP.textContent = original;
-    }
-
+    descP.textContent = bug.desc || (currentLang === 'en' ? "No details" : "詳細なし");
     card.appendChild(descP);
 
     if (isAdmin) {
@@ -2530,11 +2659,11 @@ function handleGlobalSearch(keyword) {
   );
 
   customRolesList.forEach(r => {
-    if ((r.name || "").toLowerCase().includes(q) || (r.camp || "").toLowerCase().includes(q) || (r.descLines && r.descLines.join(" ").toLowerCase().includes(q))) {
+    if ((r.name || "").toLowerCase().includes(q) || (r.intro || "").toLowerCase().includes(q) || (r.from || "").toLowerCase().includes(q) || (r.descLines && r.descLines.join(" ").toLowerCase().includes(q))) {
       results.push({
         type: "役職", typeEn: "Role",
         title: r.name, titleEn: r.name,
-        role: r, desc: `${campLabel(r.camp)} - ${r.descLines ? r.descLines[0] || "" : ""}`
+        role: r, desc: `${campLabel(r.camp)} | ${r.from || "Tora MOD"} - ${r.intro || (r.descLines ? r.descLines[0] || "" : "")}`
       });
     }
   });
