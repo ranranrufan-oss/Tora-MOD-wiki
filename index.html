@@ -686,7 +686,6 @@ select {
     <a class="menu-link suggest" onclick="showPage('suggest')" data-ja="💡 役職を提案する" data-en="💡 Suggest Role">💡 役職を提案する</a>
     <a class="menu-link bug" onclick="showPage('bug')" data-ja="🐛 バグ報告" data-en="🐛 Report Bug">🐛 バグ報告</a>
     <a class="menu-link bug-list" onclick="showPage('bug-list')" data-ja="📋 バグ一覧（対応中）" data-en="📋 Known Bugs">📋 バグ一覧（対応中）</a>
-    <a class="menu-link credits" onclick="showPage('credits')" data-ja="📜 クレジット (移植したMOD)" data-en="📜 Credits (Ported Mods)">📜 クレジット (移植したMOD)</a>
   </div>
 
   <div class="menu-section">
@@ -708,8 +707,10 @@ select {
     <a class="menu-link ghost"       onclick="showPage('roles'); selectFilter(document.querySelector('.filter-btn.ghost'), '幽霊役職');" data-ja="幽霊役職" data-en="Ghost Role">幽霊役職</a>
   </div>
 
+  <!-- その他セクション（クレジットを移動・絵文字とカッコを削除） -->
   <div class="menu-section">
     <div class="menu-section-title" data-ja="その他" data-en="OTHER">その他</div>
+    <a class="menu-link credits" onclick="showPage('credits')" data-ja="クレジット" data-en="Credits">クレジット</a>
     <a class="menu-link" onclick="toggleSidebar(); openSettings();" data-ja="⚙️ システム設定" data-en="⚙️ System Settings">⚙️ システム設定</a>
   </div>
 </nav>
@@ -2572,11 +2573,10 @@ function showRoleDetail(role) {
 /* ==========================================================================
    📜【クレジット（移植したMOD＆役職一覧）の初期コード】
    ==========================================================================
-   ■ 役職の追加・編集方法:
+   ■ 役職の追加方法:
      各MODブロックの中にある:
        <ul class="credit-role-ul">
          <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
-         <li>役職名</li>
        </ul>
      の中に <li>役職名</li> を自由に追加してください！
      （役職を書いていないMODは自動で非表示になります）
@@ -3212,7 +3212,7 @@ async function deleteBugDirectly(bugId) {
 const searchDatabase = [
   { type: "ページ", typeEn: "Page", title: "トップページ", titleEn: "Home", page: "home", desc: "Tora MOD 公式Wikiのメイン画面" },
   { type: "ページ", typeEn: "Page", title: "役職一覧", titleEn: "Role List", page: "roles", desc: "インポスター・クルーなどの全役職" },
-  { type: "ページ", typeEn: "Page", title: "クレジット (移植したMOD)", titleEn: "Credits", page: "credits", desc: "役職を移植させていただいたMOD一覧" },
+  { type: "ページ", typeEn: "Page", title: "クレジット", titleEn: "Credits", page: "credits", desc: "役職を移植させていただいたMOD一覧" },
   { type: "ページ", typeEn: "Page", title: "役職を提案する", titleEn: "Suggest Role", page: "suggest", desc: "新役職・移植案の投稿フォーム" },
   { type: "ページ", typeEn: "Page", title: "バグ報告", titleEn: "Report Bug", page: "bug", desc: "不具合やログの報告フォーム" },
   { type: "ページ", typeEn: "Page", title: "バグ一覧", titleEn: "Known Bugs", page: "bug-list", desc: "現在対応中の不具合一覧" },
