@@ -122,7 +122,7 @@ body.light .announcement-banner { background: #faede0; color: #a46a36; border-co
 }
 .sidebar-close { background: none; border: none; color: var(--sub); font-size: 26px; cursor: pointer; }
 
-/* サイドバー内アカウントUI (絵文字なし) */
+/* サイドバー内アカウントUI */
 .sidebar-auth-section { margin-bottom: 20px; }
 .sidebar-login-trigger {
   width: 100%; background: #38bdf8; color: #0b1120; border: none;
@@ -394,7 +394,7 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 .credit-role-item-row {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
-.credit-role-text { font-size: 14px; color: var(--text); line-height: 1.5; }
+.credit-role-text { font-size: 14px; line-height: 1.5; }
 .credit-role-del-btn {
   background: none; border: none; color: #ff4d4d; font-size: 15px; cursor: pointer; padding: 2px 6px; border-radius: 6px;
 }
@@ -1052,7 +1052,7 @@ select {
         <h2 class="credit-accent-title" data-ja="他のMODから移植した役職" data-en="Roles ported from other mods">他のMODから移植した役職</h2>
       </div>
 
-      <p style="font-size: 13px; color: var(--sub); margin-bottom: 20px;" data-ja="各MODからアイデアを参考にさせていただいた役職一覧です。" data-en="List of roles ported or inspired by other mods.">各MODからアイデアを参考にさせていただいた役職一覧です。</p>
+      <p style="font-size: 13px; color: var(--sub); margin-bottom: 20px;" data-ja="各MODからアイデアを参考にさせていただいた役職一覧です。役職一覧に載っている役職はタップすると詳細が開きます。" data-en="List of roles ported or inspired by other mods. Tap linked roles to open their details.">各MODからアイデアを参考にさせていただいた役職一覧です。役職一覧に載っている役職はタップすると詳細が開きます。</p>
 
       <hr class="credit-section-divider">
 
@@ -2568,7 +2568,7 @@ function showRoleDetail(role) {
 
 /* ==========================================================================
    📜 クレジット（移植元MODマスターデータ＆役職管理）
-   ※コード編集で消えてしまわない安全な自動連携＋画面追加システム
+   ※役職一覧との自動リンク照合 ＆ 画面上からのワンタップ安全追加対応
    ========================================================================== */
 const CREDIT_MODS = [
   { id: "Among Us", name: "Among Us (公式 / Innersloth)", color: "#ffffff", url: "https://innersloth.com/gameAmongUs.php", tag: "Official Game" },
@@ -2587,12 +2587,23 @@ const CREDIT_MODS = [
   { id: "Sheriff Mod", name: "Sheriff Mod", color: "#f3ba42", url: "https://github.com/WoodgamerHD/Sheriff-Mod", tag: "GitHub ↗" }
 ];
 
-let extraCreditsRoles = {};
+/* クレジットに表示する役職の初期登録データ */
+const defaultExtraCreditsRoles = {
+  "au.libhalt.net": ["ナイス猫又", "イビル猫又", "てるてる", "マッドてるてる"],
+  "Extreme Roles": ["アサシンとマーリン"],
+  "The Other Roles": ["ジャッカル", "サイドキック"],
+  "Sheriff Mod": ["シェリフ"]
+};
+
+let extraCreditsRoles = defaultExtraCreditsRoles;
 try {
   const cachedExtra = JSON.parse(store.get("tora-extra-credits") || "null");
-  if (cachedExtra && typeof cachedExtra === "object") extraCreditsRoles = cachedExtra;
+  if (cachedExtra && typeof cachedExtra === "object") {
+    extraCreditsRoles = { ...defaultExtraCreditsRoles, ...cachedExtra };
+  }
 } catch (e) {}
 
+/* 🐾 クレジット一覧の描画（役職一覧に載っているならリンク化、ないなら通常文字） */
 function renderCreditsDisplay() {
   const container = document.getElementById("creditsContentDisplay");
   if (!container) return;
@@ -2630,22 +2641,36 @@ function renderCreditsDisplay() {
     header.append(titleDiv, rightWrap);
     block.appendChild(header);
 
-    // 役職リストの生成
-    // 1. 役職一覧（customRolesList）に登録されている該当MODの役職を自動抽出
-    const linkedRoles = customRolesList
-      .filter(r => (r.from || "").toLowerCase().includes(mod.id.toLowerCase()))
-      .map(r => ({ name: r.name, isLinked: true, raw: r }));
+    // 🐾 役職リストの生成と照合
+    // A: 役職一覧（customRolesList）に登録されている該当MODの役職
+    const fromRoles = customRolesList.filter(r => (r.from || "").toLowerCase().includes(mod.id.toLowerCase()));
 
-    // 2. クレジット画面から直接追加された役職
-    const manualRoles = (extraCreditsRoles[mod.id] || [])
-      .map((name, idx) => ({ name, isLinked: false, index: idx }));
+    // B: 手動追加・初期設定された役職リスト
+    const manualNames = extraCreditsRoles[mod.id] || [];
 
-    const allRoles = [...linkedRoles, ...manualRoles];
+    // 重複を排除して統一リストを作成
+    const uniqueRoleList = [];
+    const seen = new Set();
+
+    manualNames.forEach(name => {
+      const trimmed = name.trim();
+      if (trimmed && !seen.has(trimmed.toLowerCase())) {
+        seen.add(trimmed.toLowerCase());
+        uniqueRoleList.push({ name: trimmed, isManual: true });
+      }
+    });
+
+    fromRoles.forEach(r => {
+      if (!seen.has(r.name.toLowerCase())) {
+        seen.add(r.name.toLowerCase());
+        uniqueRoleList.push({ name: r.name, isManual: false });
+      }
+    });
 
     const ul = document.createElement("ul");
     ul.className = "credit-role-ul";
 
-    allRoles.forEach(item => {
+    uniqueRoleList.forEach(item => {
       const li = document.createElement("li");
       const row = document.createElement("div");
       row.className = "credit-role-item-row";
@@ -2653,24 +2678,30 @@ function renderCreditsDisplay() {
       const span = document.createElement("span");
       span.className = "credit-role-text";
 
-      if (item.isLinked) {
+      // 🐾 役職一覧（customRolesList）に載っているか判定！
+      const matchedRole = customRolesList.find(r => r.name.toLowerCase() === item.name.toLowerCase());
+
+      if (matchedRole) {
+        // 載っているなら：青色リンクになり、押した時その役職のページ（詳細画面）に飛ぶ！
         span.textContent = item.name;
-        span.title = "役職詳細を表示";
-        span.style.cssText = "cursor: pointer; color: #38bdf8; text-decoration: underline;";
-        span.onclick = () => showRoleDetail(item.raw);
+        span.title = currentLang === 'en' ? "View role details" : "役職詳細を表示";
+        span.style.cssText = "cursor: pointer; color: #38bdf8; text-decoration: underline; text-underline-offset: 3px; font-weight: bold;";
+        span.onclick = () => showRoleDetail(matchedRole);
       } else {
+        // ないなら：何もない（普通の文字、クリック不可）
         span.textContent = item.name;
+        span.style.cssText = "cursor: default; color: var(--text); text-decoration: none;";
       }
       row.appendChild(span);
 
-      // 管理者かつ手動追加された役職の場合は削除「×」ボタンを表示
-      if (isAdmin && !item.isLinked) {
+      // 管理者モードの場合、手動追加役職の削除ボタンを表示
+      if (isAdmin && item.isManual) {
         const delBtn = document.createElement("button");
         delBtn.type = "button";
         delBtn.className = "credit-role-del-btn";
         delBtn.textContent = "×";
         delBtn.title = "この役職をクレジットから削除";
-        delBtn.onclick = () => handleDeleteCreditRole(mod.id, item.index);
+        delBtn.onclick = () => handleDeleteCreditRole(mod.id, item.name);
         row.appendChild(delBtn);
       }
 
@@ -2694,17 +2725,16 @@ async function handleAddCreditRolePrompt(modId) {
   store.set("tora-extra-credits", JSON.stringify(extraCreditsRoles));
   renderCreditsDisplay();
 
-  // サーバーへも安全に保存
   try { await api("PUT", "api/settings", { creditsExtra: extraCreditsRoles }); } catch (e) {}
   alert(currentLang === 'en' ? "Role added to credits!" : "クレジットに役職を追加しました！");
 }
 
-async function handleDeleteCreditRole(modId, index) {
+async function handleDeleteCreditRole(modId, roleName) {
   if (!isAdmin) return;
-  if (!confirm(currentLang === 'en' ? "Delete this role from credits?" : "この役職をクレジットから削除しますか？")) return;
+  if (!confirm(currentLang === 'en' ? `Delete "${roleName}" from credits?` : `「${roleName}」をクレジットから削除しますか？`)) return;
 
   if (extraCreditsRoles[modId]) {
-    extraCreditsRoles[modId].splice(index, 1);
+    extraCreditsRoles[modId] = extraCreditsRoles[modId].filter(n => n.toLowerCase() !== roleName.toLowerCase());
     store.set("tora-extra-credits", JSON.stringify(extraCreditsRoles));
     renderCreditsDisplay();
     try { await api("PUT", "api/settings", { creditsExtra: extraCreditsRoles }); } catch (e) {}
