@@ -358,7 +358,7 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 .settings-table th { background: var(--card); font-weight: bold; width: 45%; }
 .settings-table tr:last-child td { border-bottom: none; }
 
-/* クレジット表示用スタイル (青線からトラMODカラーに変更) */
+/* クレジット表示用スタイル (青線からトラMODカラーに変更 ＆ 役職リスト対応) */
 .credit-accent-box {
   border-left: 5px solid var(--c-tora); padding-left: 14px; margin-bottom: 24px;
 }
@@ -369,8 +369,11 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
   border: 0; border-top: 1px solid var(--border); margin: 20px 0 24px 0;
 }
 .credit-item-block {
-  margin-bottom: 14px; padding: 12px 16px; background: var(--card-inner);
-  border: 1px solid var(--border); border-radius: 14px; display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px; padding: 14px 18px; background: var(--card-inner);
+  border: 1px solid var(--border); border-radius: 14px;
+}
+.credit-mod-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
 .credit-mod-name {
   font-size: 16px; font-weight: bold; margin: 0; display: flex; align-items: center; gap: 10px;
@@ -380,6 +383,16 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 }
 .credit-mod-link:hover { opacity: 0.8; }
 .credit-link-hint { font-size: 12px; color: var(--sub); }
+
+/* 🐾 各MOD下の役職リスト */
+.credit-role-ul {
+  list-style-type: circle; padding-left: 28px; margin: 10px 0 2px 0;
+  display: flex; flex-direction: column; gap: 6px; border-top: 1px dashed var(--border);
+  padding-top: 10px;
+}
+.credit-role-ul li {
+  font-size: 14px; color: var(--text); line-height: 1.6;
+}
 
 /* フォーム共通 */
 .form-group { margin-bottom: 18px; }
@@ -1043,7 +1056,7 @@ select {
 
       <hr class="credit-section-divider">
 
-      <!-- クレジット本文表示エリア（役職は抜き、Fromの全MODを掲載） -->
+      <!-- クレジット本文表示エリア -->
       <div id="creditsContentDisplay"></div>
     </section>
   </div>
@@ -2002,7 +2015,7 @@ function formatFromBadgeHtml(fromName) {
     return '<span style="color:#ff8800;font-weight:bold;">Super</span><span style="color:#ff2222;font-weight:bold;">New</span><span style="color:#00e600;font-weight:bold;">Roles</span>';
   }
   if (f.includes("GM Edition") || f.includes("TOR-GM")) {
-    return '<span style="color:#ff1111;font-weight:bold;">The Other Roles: </span><span style="color:#ffffff;font-weight:bold;">GM</span>';
+    return '<span style="color:#ff1111;font-weight:bold;">The Other Roles: </span><span style="color:#ffffff;font-weight:bold;">GM Edition</span>';
   }
   if (f.includes("Town Of Host Y") || f === "TOHY") {
     return '<span style="color:#00f0ff;font-weight:bold;">Town Of Host </span><span style="color:#ffee00;font-weight:bold;">Y</span>';
@@ -2582,111 +2595,221 @@ function showRoleDetail(role) {
   showPage("role-detail");
 }
 
-/* =========================================================
-   📜 クレジット（移植したMOD）管理
-   ※各MODのロゴカラー・色分けを完全反映
-   ========================================================= */
+/* ==========================================================================
+   📜【クレジット（移植したMOD＆役職一覧）の初期コード】
+   ==========================================================================
+   ■ 役職の追加・編集方法:
+     各MODブロックの下部にある:
+       <ul class="credit-role-ul">
+         <li>役職名1</li>
+         <li>役職名2</li>
+       </ul>
+     の中に <li>役職名</li> を自由に追加してください！
+     （役職がまだないMODは空欄で大丈夫です）
+   ========================================================================== */
+
 const defaultCreditsHtml = `
+<!-- ① Among Us (公式) -->
 <div class="credit-item-block">
-  <div class="credit-mod-name">
-    🐾 <a href="https://innersloth.com/gameAmongUs.php" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ffffff;">Among Us (公式 / Innersloth)</a>
+  <div class="credit-mod-header">
+    <div class="credit-mod-name">
+      🐾 <a href="https://innersloth.com/gameAmongUs.php" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ffffff;">Among Us (公式 / Innersloth)</a>
+    </div>
+    <span class="credit-link-hint">Official Game</span>
   </div>
-  <span class="credit-link-hint">Official Game</span>
+  <ul class="credit-role-ul">
+    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
+    <li>エンジニア (公式)</li>
+    <li>科学者 (公式)</li>
+    <li>守護天使 (公式)</li>
+    <li>変身者 (公式)</li>
+  </ul>
 </div>
 
+<!-- ② au.libhalt.net (au.) -->
 <div class="credit-item-block">
-  <div class="credit-mod-name">
-    🐾 <a href="https://au.libhalt.net" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ffffff;">au.libhalt.net (au.)</a>
+  <div class="credit-mod-header">
+    <div class="credit-mod-name">
+      🐾 <a href="https://au.libhalt.net" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ffffff;">au.libhalt.net (au.)</a>
+    </div>
+    <span class="credit-link-hint">Link ↗</span>
   </div>
-  <span class="credit-link-hint">Link ↗</span>
+  <ul class="credit-role-ul">
+    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
+    <li>ナイス猫又</li>
+    <li>イビル猫又</li>
+    <li>てるてる</li>
+    <li>マッドてるてる (名前は此方由来です)</li>
+  </ul>
 </div>
 
+<!-- ③ Nebula on the Ship (Nos) -->
 <div class="credit-item-block">
-  <div class="credit-mod-name">
-    🐾 <a href="https://github.com/Dolly1016/Nebula" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ffffff;">Nebula on the Ship (Nos)</a>
+  <div class="credit-mod-header">
+    <div class="credit-mod-name">
+      🐾 <a href="https://github.com/Dolly1016/Nebula" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ffffff;">Nebula on the Ship (Nos)</a>
+    </div>
+    <span class="credit-link-hint">GitHub ↗</span>
   </div>
-  <span class="credit-link-hint">GitHub ↗</span>
+  <ul class="credit-role-ul">
+    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
+    <!-- <li>役職名を追加</li> -->
+  </ul>
 </div>
 
+<!-- ④ Extreme Roles (EXR) -->
 <div class="credit-item-block">
-  <div class="credit-mod-name">
-    🐾 <a href="https://github.com/yukieiji/ExtremeRoles" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ffffff;">Extreme Roles (EXR)</a>
+  <div class="credit-mod-header">
+    <div class="credit-mod-name">
+      🐾 <a href="https://github.com/yukieiji/ExtremeRoles" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ffffff;">Extreme Roles (EXR)</a>
+    </div>
+    <span class="credit-link-hint">GitHub ↗</span>
   </div>
-  <span class="credit-link-hint">GitHub ↗</span>
+  <ul class="credit-role-ul">
+    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
+    <li>アサシンとマーリン</li>
+  </ul>
 </div>
 
-<!-- SNR: Super(オレンジ), New(赤), Roles(緑) -->
+<!-- ⑤ SuperNewRoles (SNR: 3色) -->
 <div class="credit-item-block">
-  <div class="credit-mod-name">
-    🐾 <a href="https://github.com/ykundesu/SuperNewRoles" target="_blank" rel="noopener noreferrer" class="credit-mod-link"><span style="color:#ff8800;">Super</span><span style="color:#ff2222;">New</span><span style="color:#00e600;">Roles</span></a>
+  <div class="credit-mod-header">
+    <div class="credit-mod-name">
+      🐾 <a href="https://github.com/ykundesu/SuperNewRoles" target="_blank" rel="noopener noreferrer" class="credit-mod-link"><span style="color:#ff8800;">Super</span><span style="color:#ff2222;">New</span><span style="color:#00e600;">Roles</span></a>
+    </div>
+    <span class="credit-link-hint">GitHub ↗</span>
   </div>
-  <span class="credit-link-hint">GitHub ↗</span>
+  <ul class="credit-role-ul">
+    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
+    <!-- <li>役職名を追加</li> -->
+  </ul>
 </div>
 
+<!-- ⑥ The Other Roles (TOR) -->
 <div class="credit-item-block">
-  <div class="credit-mod-name">
-    🐾 <a href="https://github.com/Eisbison/TheOtherRoles" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ff1111;">The Other Roles (TOR)</a>
+  <div class="credit-mod-header">
+    <div class="credit-mod-name">
+      🐾 <a href="https://github.com/Eisbison/TheOtherRoles" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ff1111;">The Other Roles (TOR)</a>
+    </div>
+    <span class="credit-link-hint">GitHub ↗</span>
   </div>
-  <span class="credit-link-hint">GitHub ↗</span>
+  <ul class="credit-role-ul">
+    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
+    <li>ジャッカル (Dhalucard原案)</li>
+    <li>サイドキック (Dhalucard原案)</li>
+  </ul>
 </div>
 
-<!-- TOR-GM: GM部分を白に -->
+<!-- ⑦ The Other Roles: GM Edition (TOR-GM) -->
 <div class="credit-item-block">
-  <div class="credit-mod-name">
-    🐾 <a href="https://github.com/Alchyr/TheOtherRoles-GMEdition" target="_blank" rel="noopener noreferrer" class="credit-mod-link"><span style="color:#ff1111;">The Other Roles: </span><span style="color:#ffffff;">GM Edition</span></a>
+  <div class="credit-mod-header">
+    <div class="credit-mod-name">
+      🐾 <a href="https://github.com/Alchyr/TheOtherRoles-GMEdition" target="_blank" rel="noopener noreferrer" class="credit-mod-link"><span style="color:#ff1111;">The Other Roles: </span><span style="color:#ffffff;">GM Edition</span></a>
+    </div>
+    <span class="credit-link-hint">GitHub ↗</span>
   </div>
-  <span class="credit-link-hint">GitHub ↗</span>
+  <ul class="credit-role-ul">
+    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
+    <!-- <li>役職名を追加</li> -->
+  </ul>
 </div>
 
+<!-- ⑧ Town of Host (TOH) -->
 <div class="credit-item-block">
-  <div class="credit-mod-name">
-    🐾 <a href="https://github.com/tukasa0001/TownOfHost" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #00f0ff;">Town of Host (TOH)</a>
+  <div class="credit-mod-header">
+    <div class="credit-mod-name">
+      🐾 <a href="https://github.com/tukasa0001/TownOfHost" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #00f0ff;">Town of Host (TOH)</a>
+    </div>
+    <span class="credit-link-hint">GitHub ↗</span>
   </div>
-  <span class="credit-link-hint">GitHub ↗</span>
+  <ul class="credit-role-ul">
+    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
+    <!-- <li>役職名を追加</li> -->
+  </ul>
 </div>
 
+<!-- ⑨ Town Of Host K (TOHK) -->
 <div class="credit-item-block">
-  <div class="credit-mod-name">
-    🐾 <a href="https://github.com/tukasa0001/TownOfHost" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #00f0ff;">Town Of Host K (TOHK)</a>
+  <div class="credit-mod-header">
+    <div class="credit-mod-name">
+      🐾 <a href="https://github.com/tukasa0001/TownOfHost" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #00f0ff;">Town Of Host K (TOHK)</a>
+    </div>
+    <span class="credit-link-hint">GitHub ↗</span>
   </div>
-  <span class="credit-link-hint">GitHub ↗</span>
+  <ul class="credit-role-ul">
+    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
+    <!-- <li>役職名を追加</li> -->
+  </ul>
 </div>
 
-<!-- TOHY: Yを黄色に -->
+<!-- ⑩ Town Of Host Y (TOHY: Yが黄色) -->
 <div class="credit-item-block">
-  <div class="credit-mod-name">
-    🐾 <a href="https://github.com/Yumenopon/TownOfHostEdited" target="_blank" rel="noopener noreferrer" class="credit-mod-link"><span style="color:#00f0ff;">Town Of Host </span><span style="color:#ffee00;">Y</span></a>
+  <div class="credit-mod-header">
+    <div class="credit-mod-name">
+      🐾 <a href="https://github.com/Yumenopon/TownOfHostEdited" target="_blank" rel="noopener noreferrer" class="credit-mod-link"><span style="color:#00f0ff;">Town Of Host </span><span style="color:#ffee00;">Y</span></a>
+    </div>
+    <span class="credit-link-hint">GitHub ↗</span>
   </div>
-  <span class="credit-link-hint">GitHub ↗</span>
+  <ul class="credit-role-ul">
+    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
+    <!-- <li>役職名を追加</li> -->
+  </ul>
 </div>
 
+<!-- ⑪ Town Of Host PKO (TOH-PKO) -->
 <div class="credit-item-block">
-  <div class="credit-mod-name">
-    🐾 <a href="https://github.com/PKO1610/TownOfHostPKO" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ff7a00;">Town Of Host PKO (TOH-PKO)</a>
+  <div class="credit-mod-header">
+    <div class="credit-mod-name">
+      🐾 <a href="https://github.com/PKO1610/TownOfHostPKO" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ff7a00;">Town Of Host PKO (TOH-PKO)</a>
+    </div>
+    <span class="credit-link-hint">GitHub ↗</span>
   </div>
-  <span class="credit-link-hint">GitHub ↗</span>
+  <ul class="credit-role-ul">
+    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
+    <!-- <li>役職名を追加</li> -->
+  </ul>
 </div>
 
+<!-- ⑫ Town of Us (TOU) -->
 <div class="credit-item-block">
-  <div class="credit-mod-name">
-    🐾 <a href="https://github.com/eDonnes124/Town-Of-Us-R" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #e59400;">Town of Us (TOU)</a>
+  <div class="credit-mod-header">
+    <div class="credit-mod-name">
+      🐾 <a href="https://github.com/eDonnes124/Town-Of-Us-R" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #e59400;">Town of Us (TOU)</a>
+    </div>
+    <span class="credit-link-hint">GitHub ↗</span>
   </div>
-  <span class="credit-link-hint">GitHub ↗</span>
+  <ul class="credit-role-ul">
+    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
+    <!-- <li>役職名を追加</li> -->
+  </ul>
 </div>
 
+<!-- ⑬ Uchu addon -->
 <div class="credit-item-block">
-  <div class="credit-mod-name">
-    🐾 <a href="https://github.com/codyphobe/UchuAddon" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #0066ff;">Uchu addon</a>
+  <div class="credit-mod-header">
+    <div class="credit-mod-name">
+      🐾 <a href="https://github.com/codyphobe/UchuAddon" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #0066ff;">Uchu addon</a>
+    </div>
+    <span class="credit-link-hint">GitHub ↗</span>
   </div>
-  <span class="credit-link-hint">GitHub ↗</span>
+  <ul class="credit-role-ul">
+    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
+    <!-- <li>役職名を追加</li> -->
+  </ul>
 </div>
 
-<!-- Sheriff Mod: ()を削除 -->
+<!-- ⑭ Sheriff Mod (SheriffMOD) -->
 <div class="credit-item-block">
-  <div class="credit-mod-name">
-    🐾 <a href="https://github.com/WoodgamerHD/Sheriff-Mod" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #f3ba42;">Sheriff Mod</a>
+  <div class="credit-mod-header">
+    <div class="credit-mod-name">
+      🐾 <a href="https://github.com/WoodgamerHD/Sheriff-Mod" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #f3ba42;">Sheriff Mod</a>
+    </div>
+    <span class="credit-link-hint">GitHub ↗</span>
   </div>
-  <span class="credit-link-hint">GitHub ↗</span>
+  <ul class="credit-role-ul">
+    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
+    <li>シェリフ</li>
+  </ul>
 </div>
 `;
 
