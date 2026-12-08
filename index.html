@@ -358,9 +358,9 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 .settings-table th { background: var(--card); font-weight: bold; width: 45%; }
 .settings-table tr:last-child td { border-bottom: none; }
 
-/* クレジット表示用スタイル (画像準拠) */
+/* クレジット表示用スタイル (青線からトラMODカラーに変更) */
 .credit-accent-box {
-  border-left: 5px solid #0284c7; padding-left: 14px; margin-bottom: 24px;
+  border-left: 5px solid var(--c-tora); padding-left: 14px; margin-bottom: 24px;
 }
 .credit-accent-title {
   font-size: 26px; font-weight: bold; margin: 0; line-height: 1.35; color: var(--text);
@@ -369,21 +369,17 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
   border: 0; border-top: 1px solid var(--border); margin: 20px 0 24px 0;
 }
 .credit-item-block {
-  margin-bottom: 24px;
+  margin-bottom: 14px; padding: 12px 16px; background: var(--card-inner);
+  border: 1px solid var(--border); border-radius: 14px; display: flex; align-items: center; justify-content: space-between;
 }
 .credit-mod-name {
-  font-size: 18px; font-weight: bold; margin: 0 0 10px 0; display: flex; align-items: center; gap: 8px;
+  font-size: 16px; font-weight: bold; margin: 0; display: flex; align-items: center; gap: 10px;
 }
 .credit-mod-link {
-  color: #38bdf8; text-decoration: underline; text-underline-offset: 4px;
+  text-decoration: underline; text-underline-offset: 4px; transition: opacity .15s;
 }
-.credit-mod-link:hover { opacity: 0.85; }
-.credit-role-ul {
-  list-style-type: circle; padding-left: 28px; margin: 0; display: flex; flex-direction: column; gap: 8px;
-}
-.credit-role-ul li {
-  font-size: 15px; color: var(--text); line-height: 1.6;
-}
+.credit-mod-link:hover { opacity: 0.8; }
+.credit-link-hint { font-size: 12px; color: var(--sub); }
 
 /* フォーム共通 */
 .form-group { margin-bottom: 18px; }
@@ -674,7 +670,7 @@ select {
     <a class="menu-link suggest" onclick="showPage('suggest')" data-ja="💡 役職を提案する" data-en="💡 Suggest Role">💡 役職を提案する</a>
     <a class="menu-link bug" onclick="showPage('bug')" data-ja="🐛 バグ報告" data-en="🐛 Report Bug">🐛 バグ報告</a>
     <a class="menu-link bug-list" onclick="showPage('bug-list')" data-ja="📋 バグ一覧（対応中）" data-en="📋 Known Bugs">📋 バグ一覧（対応中）</a>
-    <a class="menu-link credits" onclick="showPage('credits')" data-ja="📜 クレジット (引用・参考)" data-en="📜 Credits &amp; Thanks">📜 クレジット (引用・参考)</a>
+    <a class="menu-link credits" onclick="showPage('credits')" data-ja="📜 クレジット (移植したMOD)" data-en="📜 Credits (Ported Mods)">📜 クレジット (移植したMOD)</a>
   </div>
 
   <div class="menu-section">
@@ -785,8 +781,8 @@ select {
       </a>
       <a class="wiki-nav-card" href="#" onclick="showPage('credits'); return false;">
         <span class="wiki-nav-body">
-          <span class="wiki-nav-title" data-ja="クレジット (引用・参考)" data-en="Credits &amp; References">クレジット (引用・参考)</span>
-          <span class="wiki-nav-desc" data-ja="移植元や参考にさせていただいたMOD" data-en="Original mods and inspirations">移植元や参考にさせていただいたMOD</span>
+          <span class="wiki-nav-title" data-ja="クレジット (移植したMOD)" data-en="Credits (Ported Mods)">クレジット (移植したMOD)</span>
+          <span class="wiki-nav-desc" data-ja="役職を移植させていただいたMOD一覧" data-en="List of all ported mods">役職を移植させていただいたMOD一覧</span>
         </span>
         <span class="wiki-nav-arrow" aria-hidden="true">›</span>
       </a>
@@ -931,7 +927,7 @@ select {
         <input type="text" id="roleSearchInput" class="search-input" placeholder="役職名や能力で検索..." data-placeholder-ja="役職名や能力で検索..." data-placeholder-en="Search by role name..." oninput="renderRolesDisplay()">
       </div>
 
-      <!-- モードタブ (両方を削除済み) -->
+      <!-- モードタブ -->
       <div class="mode-tabs">
         <button type="button" class="mode-tab-btn active" onclick="selectModeFilter(this, 'all')" data-ja="すべて" data-en="All">すべて</button>
         <button type="button" class="mode-tab-btn" onclick="selectModeFilter(this, 'ホストMOD')" data-ja="ホストMOD" data-en="Host-only">ホストMOD</button>
@@ -1024,10 +1020,10 @@ select {
     </div>
   </div>
 
-  <!-- ②-3 📜 クレジット（引用・参考）ページ -->
+  <!-- ②-3 📜 クレジット（移植したMOD）ページ -->
   <div id="page-credits" class="page-view">
-    <h1 data-ja="クレジット (引用・参考)" data-en="Credits &amp; References">クレジット (引用・参考)</h1>
-    <div class="subtitle">Credits &amp; Inspired Mods</div>
+    <h1 data-ja="クレジット (移植したMOD)" data-en="Credits (Ported Mods)">クレジット (移植したMOD)</h1>
+    <div class="subtitle">Credits &amp; Ported Mods</div>
 
     <section class="info-card">
       <!-- 管理者用クレジット編集枠 -->
@@ -1040,13 +1036,14 @@ select {
         </div>
       </div>
 
+      <!-- 青線からトラMODカラーに変更 -->
       <div class="credit-accent-box">
-        <h2 class="credit-accent-title" data-ja="他のmodから移植、または参考にした役職" data-en="Roles ported or inspired by other mods">他のmodから移植、または<br>参考にした役職</h2>
+        <h2 class="credit-accent-title" data-ja="他のMODから移植した役職" data-en="Roles ported from other mods">他のMODから移植した役職</h2>
       </div>
 
       <hr class="credit-section-divider">
 
-      <!-- クレジット本文表示エリア -->
+      <!-- クレジット本文表示エリア（役職は抜き、Fromの全MODを掲載） -->
       <div id="creditsContentDisplay"></div>
     </section>
   </div>
@@ -2541,38 +2538,106 @@ function showRoleDetail(role) {
 }
 
 /* =========================================================
-   📜 クレジット (引用・参考) 管理
+   📜 クレジット（移植したMOD）管理
+   ※役職は抜き、Fromにある全MODを網羅して掲載
    ========================================================= */
 const defaultCreditsHtml = `
 <div class="credit-item-block">
   <div class="credit-mod-name">
-    🐾 <a href="https://au.libhalt.net" target="_blank" rel="noopener noreferrer" class="credit-mod-link">au.libhalt.net</a>
+    🐾 <a href="https://innersloth.com/gameAmongUs.php" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ffffff;">Among Us (公式 / Innersloth)</a>
   </div>
-  <ul class="credit-role-ul">
-    <li>ナイス猫又</li>
-    <li>イビル猫又 |</li>
-    <li>てるてる</li>
-    <li>マッドてるてる (名前は此方由来です)</li>
-  </ul>
+  <span class="credit-link-hint">Official Game</span>
 </div>
 
 <div class="credit-item-block">
   <div class="credit-mod-name">
-    🐾 Dhalucard (TORより引用)
+    🐾 <a href="https://au.libhalt.net" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ffffff;">au.libhalt.net (au.)</a>
   </div>
-  <ul class="credit-role-ul">
-    <li>ジャッカル</li>
-    <li>サイドキック</li>
-  </ul>
+  <span class="credit-link-hint">Link ↗</span>
 </div>
 
 <div class="credit-item-block">
   <div class="credit-mod-name">
-    🐾 <span class="credit-mod-link" style="text-decoration: none;">ExtremeRoles</span>
+    🐾 <a href="https://github.com/Dolly1016/Nebula" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ffffff;">Nebula on the Ship (Nos)</a>
   </div>
-  <ul class="credit-role-ul">
-    <li>アサシンとマーリン</li>
-  </ul>
+  <span class="credit-link-hint">GitHub ↗</span>
+</div>
+
+<div class="credit-item-block">
+  <div class="credit-mod-name">
+    🐾 <a href="https://github.com/yukieiji/ExtremeRoles" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ffffff;">Extreme Roles (EXR)</a>
+  </div>
+  <span class="credit-link-hint">GitHub ↗</span>
+</div>
+
+<div class="credit-item-block">
+  <div class="credit-mod-name">
+    🐾 <a href="https://github.com/ykundesu/SuperNewRoles" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ff2020;">SuperNewRoles (SNR)</a>
+  </div>
+  <span class="credit-link-hint">GitHub ↗</span>
+</div>
+
+<div class="credit-item-block">
+  <div class="credit-mod-name">
+    🐾 <a href="https://github.com/Eisbison/TheOtherRoles" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ff1111;">The Other Roles (TOR)</a>
+  </div>
+  <span class="credit-link-hint">GitHub ↗</span>
+</div>
+
+<div class="credit-item-block">
+  <div class="credit-mod-name">
+    🐾 <a href="https://github.com/Alchyr/TheOtherRoles-GMEdition" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ff1111;">The Other Roles: GM Edition (TOR-GM)</a>
+  </div>
+  <span class="credit-link-hint">GitHub ↗</span>
+</div>
+
+<div class="credit-item-block">
+  <div class="credit-mod-name">
+    🐾 <a href="https://github.com/tukasa0001/TownOfHost" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #00f0ff;">Town of Host (TOH)</a>
+  </div>
+  <span class="credit-link-hint">GitHub ↗</span>
+</div>
+
+<div class="credit-item-block">
+  <div class="credit-mod-name">
+    🐾 <a href="https://github.com/tukasa0001/TownOfHost" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #00f0ff;">Town Of Host K (TOHK)</a>
+  </div>
+  <span class="credit-link-hint">GitHub ↗</span>
+</div>
+
+<div class="credit-item-block">
+  <div class="credit-mod-name">
+    🐾 <a href="https://github.com/Yumenopon/TownOfHostEdited" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #00f0ff;">Town Of Host Y (TOHY)</a>
+  </div>
+  <span class="credit-link-hint">GitHub ↗</span>
+</div>
+
+<div class="credit-item-block">
+  <div class="credit-mod-name">
+    🐾 <a href="https://github.com/PKO1610/TownOfHostPKO" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ff7a00;">Town Of Host PKO (TOH-PKO)</a>
+  </div>
+  <span class="credit-link-hint">GitHub ↗</span>
+</div>
+
+<div class="credit-item-block">
+  <div class="credit-mod-name">
+    🐾 <a href="https://github.com/eDonnes124/Town-Of-Us-R" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #e59400;">Town of Us (TOU)</a>
+  </div>
+  <span class="credit-link-hint">GitHub ↗</span>
+</div>
+
+<div class="credit-item-block">
+  <div class="credit-mod-name">
+    🐾 <a href="https://github.com/codyphobe/UchuAddon" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #0066ff;">Uchu addon</a>
+  </div>
+  <span class="credit-link-hint">GitHub ↗</span>
+</div>
+
+<div class="credit-item-block">
+  <div class="credit-mod-name">
+    🐾 <a href="https://github.com/WoodgamerHD/Sheriff-Mod" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #f3ba42;">Sheriff Mod (SheriffMOD)</a>
+  </div>
+  <span class="credit-link-hint">GitHub ↗</span>
 </div>
 `;
 
@@ -3022,7 +3087,7 @@ async function deleteBugDirectly(bugId) {
 const searchDatabase = [
   { type: "ページ", typeEn: "Page", title: "トップページ", titleEn: "Home", page: "home", desc: "Tora MOD 公式Wikiのメイン画面" },
   { type: "ページ", typeEn: "Page", title: "役職一覧", titleEn: "Role List", page: "roles", desc: "インポスター・クルーなどの全役職" },
-  { type: "ページ", typeEn: "Page", title: "クレジット (引用・参考)", titleEn: "Credits", page: "credits", desc: "移植元や参考にさせていただいたMOD一覧" },
+  { type: "ページ", typeEn: "Page", title: "クレジット (移植したMOD)", titleEn: "Credits", page: "credits", desc: "役職を移植させていただいたMOD一覧" },
   { type: "ページ", typeEn: "Page", title: "役職を提案する", titleEn: "Suggest Role", page: "suggest", desc: "新役職・移植案の投稿フォーム" },
   { type: "ページ", typeEn: "Page", title: "バグ報告", titleEn: "Report Bug", page: "bug", desc: "不具合やログの報告フォーム" },
   { type: "ページ", typeEn: "Page", title: "バグ一覧", titleEn: "Known Bugs", page: "bug-list", desc: "現在対応中の不具合一覧" },
