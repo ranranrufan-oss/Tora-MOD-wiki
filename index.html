@@ -861,18 +861,18 @@ select {
           <select id="adminRoleFrom" class="form-select">
             <option value="Tora MOD">Tora MOD (オリジナル)</option>
             <option value="Among Us">Among Us (公式)</option>
-            <option value="SuperNewRoles">SuperNewRoles (SNR)</option>
+            <option value="SuperNewRoles">SuperNewRoles</option>
             <option value="Nebula on the Ship">Nebula on the Ship (Nos)</option>
             <option value="Uchu addon">Uchu addon</option>
-            <option value="The Other Roles: GM Edition">The Other Roles: GM Edition (TOR-GM)</option>
+            <option value="The Other Roles: GM Edition">The Other Roles: GM Edition</option>
             <option value="The Other Roles">The Other Roles (TOR)</option>
             <option value="Extreme Roles">Extreme Roles (EXR)</option>
             <option value="Town Of Host K">Town Of Host K (TOHK)</option>
             <option value="Town of Us">Town of Us (TOU)</option>
             <option value="Town of Host">Town of Host (TOH)</option>
-            <option value="Town Of Host Y">Town Of Host Y (TOHY)</option>
+            <option value="Town Of Host Y">Town Of Host Y</option>
             <option value="Town Of Host PKO">Town Of Host PKO (TOH-PKO)</option>
-            <option value="Sheriff Mod">Sheriff Mod (SheriffMOD)</option>
+            <option value="Sheriff Mod">Sheriff Mod</option>
             <option value="au.libhalt.net">au.libhalt.net (au.)</option>
             <option value="その他">その他</option>
           </select>
@@ -941,18 +941,18 @@ select {
           <option value="all" data-ja="すべての移植元" data-en="All Origins">すべての移植元</option>
           <option value="Tora MOD">Tora MOD (オリジナル)</option>
           <option value="Among Us">Among Us (公式)</option>
-          <option value="SuperNewRoles">SuperNewRoles (SNR)</option>
+          <option value="SuperNewRoles">SuperNewRoles</option>
           <option value="Nebula on the Ship">Nebula on the Ship (Nos)</option>
           <option value="Uchu addon">Uchu addon</option>
-          <option value="The Other Roles: GM Edition">The Other Roles: GM Edition (TOR-GM)</option>
+          <option value="The Other Roles: GM Edition">The Other Roles: GM Edition</option>
           <option value="The Other Roles">The Other Roles (TOR)</option>
           <option value="Extreme Roles">Extreme Roles (EXR)</option>
           <option value="Town Of Host K">Town Of Host K (TOHK)</option>
           <option value="Town of Us">Town of Us (TOU)</option>
           <option value="Town of Host">Town of Host (TOH)</option>
-          <option value="Town Of Host Y">Town Of Host Y (TOHY)</option>
+          <option value="Town Of Host Y">Town Of Host Y</option>
           <option value="Town Of Host PKO">Town Of Host PKO (TOH-PKO)</option>
-          <option value="Sheriff Mod">Sheriff Mod (SheriffMOD)</option>
+          <option value="Sheriff Mod">Sheriff Mod</option>
           <option value="au.libhalt.net">au.libhalt.net (au.)</option>
           <option value="その他" data-ja="その他" data-en="Others">その他</option>
         </select>
@@ -1068,18 +1068,18 @@ select {
           <label class="form-label"><span data-ja="移植元のMOD名・ゲーム名" data-en="Original Mod / Game Name">移植元のMOD名・ゲーム名</span> <span class="req" data-ja="*必須" data-en="*Required">*必須</span></label>
           <select id="originModSelect" class="form-select">
             <option value="Among Us">Among Us (公式)</option>
-            <option value="SuperNewRoles">SuperNewRoles (SNR)</option>
+            <option value="SuperNewRoles">SuperNewRoles</option>
             <option value="Nebula on the Ship">Nebula on the Ship (Nos)</option>
             <option value="Uchu addon">Uchu addon</option>
-            <option value="The Other Roles: GM Edition">The Other Roles: GM Edition (TOR-GM)</option>
+            <option value="The Other Roles: GM Edition">The Other Roles: GM Edition</option>
             <option value="The Other Roles">The Other Roles (TOR)</option>
             <option value="Extreme Roles">Extreme Roles (EXR)</option>
             <option value="Town Of Host K">Town Of Host K (TOHK)</option>
             <option value="Town of Us">Town of Us (TOU)</option>
             <option value="Town of Host">Town of Host (TOH)</option>
-            <option value="Town Of Host Y">Town Of Host Y (TOHY)</option>
+            <option value="Town Of Host Y">Town Of Host Y</option>
             <option value="Town Of Host PKO">Town Of Host PKO (TOH-PKO)</option>
-            <option value="Sheriff Mod">Sheriff Mod (SheriffMOD)</option>
+            <option value="Sheriff Mod">Sheriff Mod</option>
             <option value="au.libhalt.net">au.libhalt.net (au.)</option>
             <option value="その他">その他 (自由記述)</option>
           </select>
@@ -1966,7 +1966,6 @@ const FROM_COLORS = {
   "TOH-PKO": "#ff7a00",
   "PKO": "#ff7a00",
   "Sheriff Mod": "#f3ba42",      // シェリフイエロー
-  "SheriffMOD": "#f3ba42",
   "Town of Us": "#e59400",       // アンバーゴールド
   "TOU": "#e59400",
   "Town of Host": "#00f0ff",     // シアン
@@ -1976,7 +1975,7 @@ const FROM_COLORS = {
   "Town Of Host Y": "#00f0ff",
   "TOHY": "#00f0ff",
   "Uchu addon": "#0066ff",       // ブルー
-  "SuperNewRoles": "#ff2020",    // レッド
+  "SuperNewRoles": "#ff2020",    // 代表色
   "SNR": "#ff2020",
   "The Other Roles: GM Edition": "#ff1111",
   "TOR-GM": "#ff1111",
@@ -1995,6 +1994,22 @@ function getFromColor(from) {
   return "#DDBB99";
 }
 
+/* 🐾 移植元バッジおよび表示のカラーHTML整形 (SNRの3色・TOR-GMの白GM・TOHYの黄色Yを適用) */
+function formatFromBadgeHtml(fromName) {
+  if (!fromName) return "Tora MOD";
+  const f = fromName.trim();
+  if (f.includes("SuperNewRoles") || f === "SNR") {
+    return '<span style="color:#ff8800;font-weight:bold;">Super</span><span style="color:#ff2222;font-weight:bold;">New</span><span style="color:#00e600;font-weight:bold;">Roles</span>';
+  }
+  if (f.includes("GM Edition") || f.includes("TOR-GM")) {
+    return '<span style="color:#ff1111;font-weight:bold;">The Other Roles: </span><span style="color:#ffffff;font-weight:bold;">GM</span>';
+  }
+  if (f.includes("Town Of Host Y") || f === "TOHY") {
+    return '<span style="color:#00f0ff;font-weight:bold;">Town Of Host </span><span style="color:#ffee00;font-weight:bold;">Y</span>';
+  }
+  return f;
+}
+
 function updateAdminColorPreview(val) {
   const preview = document.getElementById("adminColorPreviewDot");
   if (preview) preview.style.background = val;
@@ -2007,6 +2022,31 @@ function handleAdminCampChange(camp) {
     updateAdminColorPreview(defaultCampColors[camp]);
   }
 }
+
+/* ==========================================================================
+   🐾【役職データの登録・追加エリア】
+   ==========================================================================
+   ■ 新しい役職をコードで直接追加したい場合は、以下の【役職テンプレート】を
+     コピーして defaultRoles 配列の中に追加してください！
+     
+   【役職テンプレート（コピー用）】
+   {
+     id: "role-unique-id-1",            // 役職の一意なID（重複しない文字列）
+     name: "役職名",                    // 役職名（例: シェリフ）
+     from: "Tora MOD",                  // 移植元（例: Among Us, SuperNewRoles, Town Of Host Y など）
+     intro: "一覧に表示される短い要約",    // 役職名の下に表示される概要
+     camp: "インポスター",              // 陣営（インポスター / マッドメイト / クルーメイト / 第三陣営 / コンビネーション / 属性 / 幽霊役職）
+     mode: "両方",                      // 対応モード（両方 / ホストMOD / クライアントMOD）
+     color: "#ff4d4d",                  // 丸印などのシンボルカラー（#カラーコード）
+     descLines: [                       // 詳しい能力説明文（改行ごとにカンマ区切り）
+       "説明文の1行目です。",
+       "説明文の2行目です。"
+     ],
+     settingsList: [                    // ゲーム設定の表（不要なら [] 空配列でOK）
+       { name: "設定項目名", type: "text", text: "設定の詳細内容" }
+     ]
+   },
+   ========================================================================== */
 
 const defaultRoles = [
   {
@@ -2027,6 +2067,7 @@ const defaultRoles = [
       { name: "成功確率", type: "text", text: "キル成功の判定確率を設定します (例: 50%)" }
     ]
   }
+  // 🐾 新しい役職はここに追加できます！
 ];
 
 let customRolesList = defaultRoles;
@@ -2402,13 +2443,15 @@ function renderRolesDisplay() {
     if (r.from) {
       const fromBadge = document.createElement("span");
       fromBadge.className = "role-from-badge";
-      fromBadge.textContent = r.from;
+      fromBadge.innerHTML = formatFromBadgeHtml(r.from);
       
       // 🐾 Fromごとの個別カラー適用
       const fColor = getFromColor(r.from);
-      fromBadge.style.color = fColor;
       fromBadge.style.borderColor = fColor === '#ffffff' ? 'rgba(255, 255, 255, 0.4)' : `${fColor}55`;
       fromBadge.style.background = fColor === '#ffffff' ? 'rgba(255, 255, 255, 0.12)' : `${fColor}1a`;
+      if (!r.from.includes("SuperNewRoles") && !r.from.includes("GM Edition") && !r.from.includes("Town Of Host Y")) {
+        fromBadge.style.color = fColor;
+      }
       
       titleRow.appendChild(fromBadge);
     }
@@ -2476,13 +2519,15 @@ function showRoleDetail(role) {
   titleEl.textContent = role.name;
 
   const fromBadge = document.getElementById("detailRoleFromBadge");
-  fromBadge.textContent = role.from || "Tora MOD";
+  fromBadge.innerHTML = formatFromBadgeHtml(role.from || "Tora MOD");
   
   // 🐾 詳細画面のバッジにもカラー適用
   const fColor = getFromColor(role.from);
-  fromBadge.style.color = fColor;
   fromBadge.style.borderColor = fColor === '#ffffff' ? 'rgba(255, 255, 255, 0.4)' : `${fColor}55`;
   fromBadge.style.background = fColor === '#ffffff' ? 'rgba(255, 255, 255, 0.12)' : `${fColor}1a`;
+  if (!role.from.includes("SuperNewRoles") && !role.from.includes("GM Edition") && !role.from.includes("Town Of Host Y")) {
+    fromBadge.style.color = fColor;
+  }
 
   const introEl = document.getElementById("detailRoleIntro");
   const introSec = document.getElementById("detailIntroSection");
@@ -2494,7 +2539,7 @@ function showRoleDetail(role) {
   }
 
   document.getElementById("detailRoleCamp").textContent = campLabel(role.camp);
-  document.getElementById("detailRoleFrom").textContent = role.from || "Tora MOD";
+  document.getElementById("detailRoleFrom").innerHTML = formatFromBadgeHtml(role.from || "Tora MOD");
   const mode = MODE_LABEL[role.mode || "両方"];
   document.getElementById("detailRoleMode").textContent = mode ? mode[currentLang === 'en' ? 'en' : 'ja'] : role.mode;
 
@@ -2539,7 +2584,7 @@ function showRoleDetail(role) {
 
 /* =========================================================
    📜 クレジット（移植したMOD）管理
-   ※役職は抜き、Fromにある全MODを網羅して掲載
+   ※各MODのロゴカラー・色分けを完全反映
    ========================================================= */
 const defaultCreditsHtml = `
 <div class="credit-item-block">
@@ -2570,9 +2615,10 @@ const defaultCreditsHtml = `
   <span class="credit-link-hint">GitHub ↗</span>
 </div>
 
+<!-- SNR: Super(オレンジ), New(赤), Roles(緑) -->
 <div class="credit-item-block">
   <div class="credit-mod-name">
-    🐾 <a href="https://github.com/ykundesu/SuperNewRoles" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ff2020;">SuperNewRoles (SNR)</a>
+    🐾 <a href="https://github.com/ykundesu/SuperNewRoles" target="_blank" rel="noopener noreferrer" class="credit-mod-link"><span style="color:#ff8800;">Super</span><span style="color:#ff2222;">New</span><span style="color:#00e600;">Roles</span></a>
   </div>
   <span class="credit-link-hint">GitHub ↗</span>
 </div>
@@ -2584,9 +2630,10 @@ const defaultCreditsHtml = `
   <span class="credit-link-hint">GitHub ↗</span>
 </div>
 
+<!-- TOR-GM: GM部分を白に -->
 <div class="credit-item-block">
   <div class="credit-mod-name">
-    🐾 <a href="https://github.com/Alchyr/TheOtherRoles-GMEdition" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ff1111;">The Other Roles: GM Edition (TOR-GM)</a>
+    🐾 <a href="https://github.com/Alchyr/TheOtherRoles-GMEdition" target="_blank" rel="noopener noreferrer" class="credit-mod-link"><span style="color:#ff1111;">The Other Roles: </span><span style="color:#ffffff;">GM Edition</span></a>
   </div>
   <span class="credit-link-hint">GitHub ↗</span>
 </div>
@@ -2605,9 +2652,10 @@ const defaultCreditsHtml = `
   <span class="credit-link-hint">GitHub ↗</span>
 </div>
 
+<!-- TOHY: Yを黄色に -->
 <div class="credit-item-block">
   <div class="credit-mod-name">
-    🐾 <a href="https://github.com/Yumenopon/TownOfHostEdited" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #00f0ff;">Town Of Host Y (TOHY)</a>
+    🐾 <a href="https://github.com/Yumenopon/TownOfHostEdited" target="_blank" rel="noopener noreferrer" class="credit-mod-link"><span style="color:#00f0ff;">Town Of Host </span><span style="color:#ffee00;">Y</span></a>
   </div>
   <span class="credit-link-hint">GitHub ↗</span>
 </div>
@@ -2633,9 +2681,10 @@ const defaultCreditsHtml = `
   <span class="credit-link-hint">GitHub ↗</span>
 </div>
 
+<!-- Sheriff Mod: ()を削除 -->
 <div class="credit-item-block">
   <div class="credit-mod-name">
-    🐾 <a href="https://github.com/WoodgamerHD/Sheriff-Mod" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #f3ba42;">Sheriff Mod (SheriffMOD)</a>
+    🐾 <a href="https://github.com/WoodgamerHD/Sheriff-Mod" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #f3ba42;">Sheriff Mod</a>
   </div>
   <span class="credit-link-hint">GitHub ↗</span>
 </div>
