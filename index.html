@@ -171,6 +171,7 @@ body.light .announcement-banner { background: #faede0; color: #a46a36; border-co
 .menu-link.suggest { color: #38bdf8 !important; font-weight: bold; }
 .menu-link.bug { color: #f87171 !important; font-weight: bold; }
 .menu-link.bug-list { color: #fbbf24 !important; font-weight: bold; }
+.menu-link.credits { color: #38bdf8 !important; font-weight: bold; }
 .menu-link.discord-link { color: #818cf8 !important; font-weight: bold; }
 
 /* ページ構成 */
@@ -285,7 +286,16 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 .from-filter-label { font-size: 13px; font-weight: bold; color: var(--sub); white-space: nowrap; }
 .from-filter-select { flex: 1; border: none; background: transparent; color: var(--text); font-size: 13px; outline: none; cursor: pointer; }
 
-.search-count { font-size: 13px; color: var(--sub); padding-left: 4px; }
+/* ソートツールバー */
+.role-sort-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding: 0 4px;
+}
+.role-sort-label { font-size: 13px; color: var(--sub); font-weight: bold; display: flex; align-items: center; gap: 6px; }
+.role-sort-select {
+  background: var(--card-inner); border: 1px solid var(--border); color: var(--text);
+  padding: 6px 12px; border-radius: 10px; font-size: 13px; outline: none;
+}
+.search-count { font-size: 13px; color: var(--sub); }
 
 /* 役職一覧リスト */
 .role-item-btn {
@@ -312,6 +322,13 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
   color: #DDBB99;
   white-space: nowrap;
 }
+
+.role-order-btn {
+  background: var(--card-inner); border: 1px solid var(--border); color: var(--text);
+  font-size: 12px; font-weight: bold; cursor: pointer; padding: 4px 8px; border-radius: 8px;
+  line-height: 1; transition: background .15s, color .15s;
+}
+.role-order-btn:hover { background: var(--hover); color: #38bdf8; }
 
 .role-arrow { color: var(--sub); font-size: 18px; margin-left: 6px; }
 
@@ -340,6 +357,33 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 .settings-table th, .settings-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); }
 .settings-table th { background: var(--card); font-weight: bold; width: 45%; }
 .settings-table tr:last-child td { border-bottom: none; }
+
+/* クレジット表示用スタイル (画像準拠) */
+.credit-accent-box {
+  border-left: 5px solid #0284c7; padding-left: 14px; margin-bottom: 24px;
+}
+.credit-accent-title {
+  font-size: 26px; font-weight: bold; margin: 0; line-height: 1.35; color: var(--text);
+}
+.credit-section-divider {
+  border: 0; border-top: 1px solid var(--border); margin: 20px 0 24px 0;
+}
+.credit-item-block {
+  margin-bottom: 24px;
+}
+.credit-mod-name {
+  font-size: 18px; font-weight: bold; margin: 0 0 10px 0; display: flex; align-items: center; gap: 8px;
+}
+.credit-mod-link {
+  color: #38bdf8; text-decoration: underline; text-underline-offset: 4px;
+}
+.credit-mod-link:hover { opacity: 0.85; }
+.credit-role-ul {
+  list-style-type: circle; padding-left: 28px; margin: 0; display: flex; flex-direction: column; gap: 8px;
+}
+.credit-role-ul li {
+  font-size: 15px; color: var(--text); line-height: 1.6;
+}
 
 /* フォーム共通 */
 .form-group { margin-bottom: 18px; }
@@ -630,6 +674,7 @@ select {
     <a class="menu-link suggest" onclick="showPage('suggest')" data-ja="💡 役職を提案する" data-en="💡 Suggest Role">💡 役職を提案する</a>
     <a class="menu-link bug" onclick="showPage('bug')" data-ja="🐛 バグ報告" data-en="🐛 Report Bug">🐛 バグ報告</a>
     <a class="menu-link bug-list" onclick="showPage('bug-list')" data-ja="📋 バグ一覧（対応中）" data-en="📋 Known Bugs">📋 バグ一覧（対応中）</a>
+    <a class="menu-link credits" onclick="showPage('credits')" data-ja="📜 クレジット (引用・参考)" data-en="📜 Credits &amp; Thanks">📜 クレジット (引用・参考)</a>
   </div>
 
   <div class="menu-section">
@@ -738,6 +783,13 @@ select {
         </span>
         <span class="wiki-nav-arrow" aria-hidden="true">›</span>
       </a>
+      <a class="wiki-nav-card" href="#" onclick="showPage('credits'); return false;">
+        <span class="wiki-nav-body">
+          <span class="wiki-nav-title" data-ja="クレジット (引用・参考)" data-en="Credits &amp; References">クレジット (引用・参考)</span>
+          <span class="wiki-nav-desc" data-ja="移植元や参考にさせていただいたMOD" data-en="Original mods and inspirations">移植元や参考にさせていただいたMOD</span>
+        </span>
+        <span class="wiki-nav-arrow" aria-hidden="true">›</span>
+      </a>
       <a class="wiki-nav-card" href="#" onclick="showPage('install'); return false;">
         <span class="wiki-nav-body">
           <span class="wiki-nav-title" data-ja="MOD導入ガイド" data-en="Installation Guide">MOD導入ガイド</span>
@@ -812,6 +864,7 @@ select {
           <label class="form-label" style="font-size: 13px;"><span data-ja="移植元 (From)" data-en="Original Mod (From)">移植元 (From)</span></label>
           <select id="adminRoleFrom" class="form-select">
             <option value="Tora MOD">Tora MOD (オリジナル)</option>
+            <option value="Among Us">Among Us (公式)</option>
             <option value="SuperNewRoles">SuperNewRoles (SNR)</option>
             <option value="Nebula on the Ship">Nebula on the Ship (Nos)</option>
             <option value="Uchu addon">Uchu addon</option>
@@ -878,7 +931,7 @@ select {
         <input type="text" id="roleSearchInput" class="search-input" placeholder="役職名や能力で検索..." data-placeholder-ja="役職名や能力で検索..." data-placeholder-en="Search by role name..." oninput="renderRolesDisplay()">
       </div>
 
-      <!-- モードタブ (両方を削除) -->
+      <!-- モードタブ (両方を削除済み) -->
       <div class="mode-tabs">
         <button type="button" class="mode-tab-btn active" onclick="selectModeFilter(this, 'all')" data-ja="すべて" data-en="All">すべて</button>
         <button type="button" class="mode-tab-btn" onclick="selectModeFilter(this, 'ホストMOD')" data-ja="ホストMOD" data-en="Host-only">ホストMOD</button>
@@ -891,6 +944,7 @@ select {
         <select id="roleFromFilter" class="from-filter-select" onchange="selectFromFilter(this.value)">
           <option value="all" data-ja="すべての移植元" data-en="All Origins">すべての移植元</option>
           <option value="Tora MOD">Tora MOD (オリジナル)</option>
+          <option value="Among Us">Among Us (公式)</option>
           <option value="SuperNewRoles">SuperNewRoles (SNR)</option>
           <option value="Nebula on the Ship">Nebula on the Ship (Nos)</option>
           <option value="Uchu addon">Uchu addon</option>
@@ -919,7 +973,18 @@ select {
         <button class="filter-btn ghost"       type="button" onclick="selectFilter(this, '幽霊役職')" data-ja="幽霊役職" data-en="Ghost Role">幽霊役職</button>
       </div>
 
-      <div class="search-count" id="roleSearchCount">0件</div>
+      <!-- 並び順切り替え ＆ 件数表示 -->
+      <div class="role-sort-row">
+        <div class="role-sort-label">
+          <span data-ja="⇅ 並び順:" data-en="⇅ Sort:">⇅ 並び順:</span>
+          <select id="roleSortSelect" class="role-sort-select" onchange="changeRoleSort(this.value)">
+            <option value="custom" data-ja="カスタム (管理者設定順)" data-en="Default (Admin Order)">カスタム (管理者設定順)</option>
+            <option value="name-asc" data-ja="50音順 (A-Z・漢字含む)" data-en="Name (A-Z / 50音)">50音順 (A-Z・漢字含む)</option>
+            <option value="name-desc" data-ja="50音順 (逆順)" data-en="Name (Z-A / 逆順)">50音順 (逆順)</option>
+          </select>
+        </div>
+        <div class="search-count" id="roleSearchCount">0件</div>
+      </div>
     </section>
 
     <div id="rolesListDisplay" class="role-list-container"></div>
@@ -959,6 +1024,33 @@ select {
     </div>
   </div>
 
+  <!-- ②-3 📜 クレジット（引用・参考）ページ -->
+  <div id="page-credits" class="page-view">
+    <h1 data-ja="クレジット (引用・参考)" data-en="Credits &amp; References">クレジット (引用・参考)</h1>
+    <div class="subtitle">Credits &amp; Inspired Mods</div>
+
+    <section class="info-card">
+      <!-- 管理者用クレジット編集枠 -->
+      <div id="adminCreditsEditBox" class="admin-custom-box" style="display: none;">
+        <label class="form-label" style="color: #fbbf24;" data-ja="[ADMIN] クレジット内容の編集 (HTML対応)" data-en="[ADMIN] Edit Credits (HTML supported)">[ADMIN] クレジット内容の編集 (HTML対応)</label>
+        <textarea id="adminCreditsInput" class="form-textarea" style="min-height: 180px; font-family: Consolas, monospace; font-size: 13px;"></textarea>
+        <div style="display: flex; gap: 8px; margin-top: 10px;">
+          <button type="button" class="submit-btn admin" style="margin: 0; flex: 1;" onclick="saveCreditsByAdmin()" data-ja="クレジットを保存" data-en="Save Credits">クレジットを保存</button>
+          <button type="button" class="submit-btn secondary" style="margin: 0; width: auto;" onclick="resetCreditsToDefault()" data-ja="初期状態に戻す" data-en="Reset to Default">初期状態に戻す</button>
+        </div>
+      </div>
+
+      <div class="credit-accent-box">
+        <h2 class="credit-accent-title" data-ja="他のmodから移植、または参考にした役職" data-en="Roles ported or inspired by other mods">他のmodから移植、または<br>参考にした役職</h2>
+      </div>
+
+      <hr class="credit-section-divider">
+
+      <!-- クレジット本文表示エリア -->
+      <div id="creditsContentDisplay"></div>
+    </section>
+  </div>
+
   <!-- ③ 役職提案ページ -->
   <div id="page-suggest" class="page-view">
     <h1 id="suggestPageTitle">役職の提案</h1>
@@ -978,6 +1070,7 @@ select {
         <div class="form-group" id="originModGroup" style="display: none;">
           <label class="form-label"><span data-ja="移植元のMOD名・ゲーム名" data-en="Original Mod / Game Name">移植元のMOD名・ゲーム名</span> <span class="req" data-ja="*必須" data-en="*Required">*必須</span></label>
           <select id="originModSelect" class="form-select">
+            <option value="Among Us">Among Us (公式)</option>
             <option value="SuperNewRoles">SuperNewRoles (SNR)</option>
             <option value="Nebula on the Ship">Nebula on the Ship (Nos)</option>
             <option value="Uchu addon">Uchu addon</option>
@@ -1696,6 +1789,9 @@ function updateAdminUI() {
   const adminRoleBox = document.getElementById("adminRoleAddBox");
   if (adminRoleBox) adminRoleBox.style.display = isAdmin ? "block" : "none";
 
+  const adminCreditsBox = document.getElementById("adminCreditsEditBox");
+  if (adminCreditsBox) adminCreditsBox.style.display = isAdmin ? "block" : "none";
+
   const removeBannerBtn = document.getElementById("adminRemoveBannerBtn");
   if (removeBannerBtn) removeBannerBtn.style.display = isAdmin ? "block" : "none";
 
@@ -1769,7 +1865,7 @@ async function handleMenuSecretTap() {
   adminKey = key; isAdmin = true;
   store.set("tora-admin-key", key);
   updateAdminUI();
-  alert(currentLang === 'en' ? "🎉 Admin mode enabled!" : "🎉 管理者モードを有効化しました！\n・未入力送信\n・バグ＆役職の直接追加・編集・削除\n・お知らせ掲載＆受付停止スイッチが利用可能");
+  alert(currentLang === 'en' ? "🎉 Admin mode enabled!" : "🎉 管理者モードを有効化しました！\n・未入力送信\n・バグ＆役職の直接追加・編集・削除・順序変更\n・クレジット編集・お知らせ掲載＆受付停止スイッチが利用可能");
   offerLocalRoleUpload();
 }
 
@@ -1787,6 +1883,11 @@ function applyServerSettings(data) {
   if (!data || typeof data !== "object") return;
   announcementText = String(data.announcement || "");
   isPaused = data.paused === true;
+  if (data.credits) {
+    creditsContent = String(data.credits);
+    store.set("tora-credits-cache", creditsContent);
+    renderCreditsDisplay();
+  }
   store.set("tora-settings-cache", JSON.stringify({ announcement: announcementText, paused: isPaused }));
   loadAnnouncement();
   updateAdminUI();
@@ -1857,11 +1958,12 @@ const defaultCampColors = {
 
 /* 🐾 各移植元 (From) の専用シンボルカラー設定 */
 const FROM_COLORS = {
-  "Extreme Roles": "#ffffff",
+  "Among Us": "#ffffff",         // Among Us 公式は白
+  "Extreme Roles": "#ffffff",    // EXR 白
   "EXR": "#ffffff",
-  "Nebula on the Ship": "#ffffff",
+  "Nebula on the Ship": "#ffffff", // Nos 白
   "Nos": "#ffffff",
-  "au.libhalt.net": "#ffffff",
+  "au.libhalt.net": "#ffffff",   // au. 白
   "au.": "#ffffff",
   "Town Of Host PKO": "#ff7a00", // PKOはオレンジ
   "TOH-PKO": "#ff7a00",
@@ -2166,9 +2268,25 @@ async function deleteRoleDirectly(roleId, event) {
   await saveRolesToServer(customRolesList.filter(r => r.id !== roleId));
 }
 
+/* 🐾 管理者用：役職の順番並び替え (↑ / ↓) */
+async function moveRoleOrder(roleId, direction, event) {
+  if (event) event.stopPropagation();
+  if (!isAdmin) return;
+  const idx = customRolesList.findIndex(r => r.id === roleId);
+  if (idx === -1) return;
+  const targetIdx = idx + direction;
+  if (targetIdx < 0 || targetIdx >= customRolesList.length) return;
+
+  const next = customRolesList.slice();
+  const [removed] = next.splice(idx, 1);
+  next.splice(targetIdx, 0, removed);
+  await saveRolesToServer(next);
+}
+
 let activeRoleFilter = "all";
 let activeModeFilter = "all";
 let activeFromFilter = "all";
+let currentRoleSort = "custom"; // "custom", "name-asc", "name-desc"
 
 function selectModeFilter(btn, modeName) {
   document.querySelectorAll(".mode-tab-btn").forEach(b => b.classList.remove("active"));
@@ -2186,6 +2304,11 @@ function selectFilter(btn, campName) {
   document.querySelectorAll(".filter-tags .filter-btn").forEach(b => b.classList.remove("active"));
   if (btn) btn.classList.add("active");
   activeRoleFilter = campName;
+  renderRolesDisplay();
+}
+
+function changeRoleSort(val) {
+  currentRoleSort = val;
   renderRolesDisplay();
 }
 
@@ -2224,7 +2347,7 @@ function renderRolesDisplay() {
   const searchVal = document.getElementById("roleSearchInput").value.toLowerCase().trim();
   const countEl = document.getElementById("roleSearchCount");
 
-  const filtered = customRolesList.filter(r => {
+  let filtered = customRolesList.filter(r => {
     const matchCamp = (activeRoleFilter === "all" || (r.camp || "").includes(activeRoleFilter));
     const matchMode = (activeModeFilter === "all" || r.mode === activeModeFilter || r.mode === "両方");
     const matchFrom = (activeFromFilter === "all" || (r.from || "").toLowerCase().includes(activeFromFilter.toLowerCase()));
@@ -2236,6 +2359,13 @@ function renderRolesDisplay() {
     );
     return matchCamp && matchMode && matchFrom && matchSearch;
   });
+
+  // 🐾 50音順 (漢字含む) ソートの適用
+  if (currentRoleSort === "name-asc") {
+    filtered = filtered.slice().sort((a, b) => (a.name || "").localeCompare(b.name || "", 'ja'));
+  } else if (currentRoleSort === "name-desc") {
+    filtered = filtered.slice().sort((a, b) => (b.name || "").localeCompare(a.name || "", 'ja'));
+  }
 
   if (countEl) countEl.textContent = currentLang === 'en' ? `${filtered.length}` : `${filtered.length}件`;
 
@@ -2300,8 +2430,24 @@ function renderRolesDisplay() {
     left.append(dot, infoWrap);
 
     const right = document.createElement("div");
-    right.style.cssText = "display: flex; align-items: center; gap: 8px;";
+    right.style.cssText = "display: flex; align-items: center; gap: 6px;";
+    
+    // 管理者モード中かつカスタム順の場合、上下移動ボタンを表示
     if (isAdmin) {
+      if (currentRoleSort === "custom") {
+        const upBtn = document.createElement("button");
+        upBtn.type = "button"; upBtn.className = "role-order-btn"; upBtn.textContent = "▲";
+        upBtn.title = "上に移動";
+        upBtn.onclick = e => moveRoleOrder(r.id, -1, e);
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button"; downBtn.className = "role-order-btn"; downBtn.textContent = "▼";
+        downBtn.title = "下に移動";
+        downBtn.onclick = e => moveRoleOrder(r.id, 1, e);
+
+        right.append(upBtn, downBtn);
+      }
+
       const edit = document.createElement("button");
       edit.type = "button"; edit.className = "bug-card-del-btn"; edit.style.color = "#38bdf8";
       edit.title = "編集"; edit.textContent = "✏️";
@@ -2394,6 +2540,80 @@ function showRoleDetail(role) {
   showPage("role-detail");
 }
 
+/* =========================================================
+   📜 クレジット (引用・参考) 管理
+   ========================================================= */
+const defaultCreditsHtml = `
+<div class="credit-item-block">
+  <div class="credit-mod-name">
+    🐾 <a href="https://au.libhalt.net" target="_blank" rel="noopener noreferrer" class="credit-mod-link">au.libhalt.net</a>
+  </div>
+  <ul class="credit-role-ul">
+    <li>ナイス猫又</li>
+    <li>イビル猫又 |</li>
+    <li>てるてる</li>
+    <li>マッドてるてる (名前は此方由来です)</li>
+  </ul>
+</div>
+
+<div class="credit-item-block">
+  <div class="credit-mod-name">
+    🐾 Dhalucard (TORより引用)
+  </div>
+  <ul class="credit-role-ul">
+    <li>ジャッカル</li>
+    <li>サイドキック</li>
+  </ul>
+</div>
+
+<div class="credit-item-block">
+  <div class="credit-mod-name">
+    🐾 <span class="credit-mod-link" style="text-decoration: none;">ExtremeRoles</span>
+  </div>
+  <ul class="credit-role-ul">
+    <li>アサシンとマーリン</li>
+  </ul>
+</div>
+`;
+
+let creditsContent = defaultCreditsHtml;
+try {
+  const cachedCredits = store.get("tora-credits-cache");
+  if (cachedCredits) creditsContent = cachedCredits;
+} catch (e) {}
+
+function renderCreditsDisplay() {
+  const container = document.getElementById("creditsContentDisplay");
+  if (container) container.innerHTML = creditsContent;
+  const input = document.getElementById("adminCreditsInput");
+  if (input) input.value = creditsContent;
+}
+
+async function saveCreditsByAdmin() {
+  if (!isAdmin) return;
+  const input = document.getElementById("adminCreditsInput");
+  const val = input.value.trim();
+  if (!val) {
+    alert(currentLang === 'en' ? "Please enter credits content." : "クレジット内容を入力してください。");
+    return;
+  }
+  creditsContent = val;
+  store.set("tora-credits-cache", creditsContent);
+  renderCreditsDisplay();
+
+  let r = null;
+  try { r = await api("PUT", "api/settings", { credits: creditsContent }); } catch (e) {}
+  alert(currentLang === 'en' ? "Credits updated successfully!" : "クレジットの内容を更新しました！");
+}
+
+function resetCreditsToDefault() {
+  if (!isAdmin) return;
+  if (!confirm(currentLang === 'en' ? "Reset credits to default?" : "クレジットの内容を初期状態に戻しますか？")) return;
+  creditsContent = defaultCreditsHtml;
+  store.set("tora-credits-cache", creditsContent);
+  renderCreditsDisplay();
+}
+
 let currentProposalType = 'role';
 function switchProposalType(type) {
   currentProposalType = type;
@@ -2436,6 +2656,8 @@ function showPage(pageName, filterCategory) {
       if (targetBtn) targetBtn.classList.add("active");
     }
     renderRolesDisplay();
+  } else if (pageName === 'credits') {
+    renderCreditsDisplay();
   } else if (pageName === 'bug-list') {
     fetchBugList();
   }
@@ -2800,6 +3022,7 @@ async function deleteBugDirectly(bugId) {
 const searchDatabase = [
   { type: "ページ", typeEn: "Page", title: "トップページ", titleEn: "Home", page: "home", desc: "Tora MOD 公式Wikiのメイン画面" },
   { type: "ページ", typeEn: "Page", title: "役職一覧", titleEn: "Role List", page: "roles", desc: "インポスター・クルーなどの全役職" },
+  { type: "ページ", typeEn: "Page", title: "クレジット (引用・参考)", titleEn: "Credits", page: "credits", desc: "移植元や参考にさせていただいたMOD一覧" },
   { type: "ページ", typeEn: "Page", title: "役職を提案する", titleEn: "Suggest Role", page: "suggest", desc: "新役職・移植案の投稿フォーム" },
   { type: "ページ", typeEn: "Page", title: "バグ報告", titleEn: "Report Bug", page: "bug", desc: "不具合やログの報告フォーム" },
   { type: "ページ", typeEn: "Page", title: "バグ一覧", titleEn: "Known Bugs", page: "bug-list", desc: "現在対応中の不具合一覧" },
@@ -2924,6 +3147,7 @@ function applyLanguage(lang) {
   switchProposalType(currentProposalType);
   if (loadedBugs && loadedBugs.length > 0) renderBugList();
   renderRolesDisplay();
+  renderCreditsDisplay();
   updateAdminUI();
   loadAnnouncement();
   switchAuthTab(authCurrentTab);
@@ -2965,6 +3189,7 @@ applyFontSize(savedFontSize);
 applyLanguage(currentLang);
 fetchServerSettings();
 fetchServerRoles();
+renderCreditsDisplay();
 
 document.getElementById("settingsModal").addEventListener("click", function(e) {
   if (e.target === this) closeSettings();
