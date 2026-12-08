@@ -324,12 +324,12 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
   white-space: nowrap;
 }
 
-.role-order-btn {
+.role-order-btn, .credit-order-btn {
   background: var(--card-inner); border: 1px solid var(--border); color: var(--text);
-  font-size: 12px; font-weight: bold; cursor: pointer; padding: 4px 8px; border-radius: 8px;
+  font-size: 11px; font-weight: bold; cursor: pointer; padding: 3px 6px; border-radius: 6px;
   line-height: 1; transition: background .15s, color .15s;
 }
-.role-order-btn:hover { background: var(--hover); color: #38bdf8; }
+.role-order-btn:hover, .credit-order-btn:hover { background: var(--hover); color: #38bdf8; }
 
 .role-arrow { color: var(--sub); font-size: 18px; margin-left: 6px; }
 
@@ -395,6 +395,7 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
 .credit-role-text { font-size: 14px; line-height: 1.5; }
+.credit-role-actions { display: flex; align-items: center; gap: 4px; }
 .credit-role-del-btn {
   background: none; border: none; color: #ff4d4d; font-size: 15px; cursor: pointer; padding: 2px 6px; border-radius: 6px;
 }
@@ -1056,7 +1057,7 @@ select {
 
       <hr class="credit-section-divider">
 
-      <!-- クレジット本文表示エリア（役職一覧との自動連動＆ワンタップ追加対応） -->
+      <!-- クレジット本文表示エリア（役職一覧との自動連動＆ワンタップ追加・並び替え対応） -->
       <div id="creditsContentDisplay"></div>
     </section>
   </div>
@@ -1873,7 +1874,7 @@ async function handleMenuSecretTap() {
   adminKey = key; isAdmin = true;
   store.set("tora-admin-key", key);
   updateAdminUI();
-  alert(currentLang === 'en' ? "🎉 Admin mode enabled!" : "🎉 管理者モードを有効化しました！\n・未入力送信\n・バグ＆役職の直接追加・編集・削除・順序変更\n・クレジット役職の追加/削除・お知らせ掲載＆受付停止スイッチが利用可能");
+  alert(currentLang === 'en' ? "🎉 Admin mode enabled!" : "🎉 管理者モードを有効化しました！\n・未入力送信\n・バグ＆役職の直接追加・編集・削除・順序変更\n・クレジット役職の追加/削除/並び替え・お知らせ掲載＆受付停止スイッチが利用可能");
   offerLocalRoleUpload();
 }
 
@@ -2568,7 +2569,7 @@ function showRoleDetail(role) {
 
 /* ==========================================================================
    📜 クレジット（移植元MODマスターデータ＆役職管理）
-   ※役職一覧との自動リンク照合 ＆ 画面上からのワンタップ安全追加対応
+   ※ジャッカル等の初期固定なし ＆ 役職の並び替え（▲/▼）・安全追加対応
    ========================================================================== */
 const CREDIT_MODS = [
   { id: "Among Us", name: "Among Us (公式 / Innersloth)", color: "#ffffff", url: "https://innersloth.com/gameAmongUs.php", tag: "Official Game" },
@@ -2587,23 +2588,16 @@ const CREDIT_MODS = [
   { id: "Sheriff Mod", name: "Sheriff Mod", color: "#f3ba42", url: "https://github.com/WoodgamerHD/Sheriff-Mod", tag: "GitHub ↗" }
 ];
 
-/* クレジットに表示する役職の初期登録データ */
-const defaultExtraCreditsRoles = {
-  "au.libhalt.net": ["ナイス猫又", "イビル猫又", "てるてる", "マッドてるてる"],
-  "Extreme Roles": ["アサシンとマーリン"],
-  "The Other Roles": ["ジャッカル", "サイドキック"],
-  "Sheriff Mod": ["シェリフ"]
-};
-
-let extraCreditsRoles = defaultExtraCreditsRoles;
+/* 🐾 固定役職を排除：初期状態は完全フリー（空オブジェクト） */
+let extraCreditsRoles = {};
 try {
   const cachedExtra = JSON.parse(store.get("tora-extra-credits") || "null");
   if (cachedExtra && typeof cachedExtra === "object") {
-    extraCreditsRoles = { ...defaultExtraCreditsRoles, ...cachedExtra };
+    extraCreditsRoles = cachedExtra;
   }
 } catch (e) {}
 
-/* 🐾 クレジット一覧の描画（役職一覧に載っているならリンク化、ないなら通常文字） */
+/* 🐾 クレジット一覧の描画（役職一覧に載っていればリンク化・並び替え▲▼対応） */
 function renderCreditsDisplay() {
   const container = document.getElementById("creditsContentDisplay");
   if (!container) return;
@@ -2641,36 +2635,22 @@ function renderCreditsDisplay() {
     header.append(titleDiv, rightWrap);
     block.appendChild(header);
 
-    // 🐾 役職リストの生成と照合
-    // A: 役職一覧（customRolesList）に登録されている該当MODの役職
+    // 役職リストの統合・並び順管理
+    if (!extraCreditsRoles[mod.id]) extraCreditsRoles[mod.id] = [];
+    const currentList = extraCreditsRoles[mod.id];
+
+    // 役職一覧（customRolesList）にあって、まだリストにない役職があれば追加
     const fromRoles = customRolesList.filter(r => (r.from || "").toLowerCase().includes(mod.id.toLowerCase()));
-
-    // B: 手動追加・初期設定された役職リスト
-    const manualNames = extraCreditsRoles[mod.id] || [];
-
-    // 重複を排除して統一リストを作成
-    const uniqueRoleList = [];
-    const seen = new Set();
-
-    manualNames.forEach(name => {
-      const trimmed = name.trim();
-      if (trimmed && !seen.has(trimmed.toLowerCase())) {
-        seen.add(trimmed.toLowerCase());
-        uniqueRoleList.push({ name: trimmed, isManual: true });
-      }
-    });
-
     fromRoles.forEach(r => {
-      if (!seen.has(r.name.toLowerCase())) {
-        seen.add(r.name.toLowerCase());
-        uniqueRoleList.push({ name: r.name, isManual: false });
+      if (!currentList.some(name => name.toLowerCase() === r.name.toLowerCase())) {
+        currentList.push(r.name);
       }
     });
 
     const ul = document.createElement("ul");
     ul.className = "credit-role-ul";
 
-    uniqueRoleList.forEach(item => {
+    currentList.forEach((roleName, index) => {
       const li = document.createElement("li");
       const row = document.createElement("div");
       row.className = "credit-role-item-row";
@@ -2679,30 +2659,49 @@ function renderCreditsDisplay() {
       span.className = "credit-role-text";
 
       // 🐾 役職一覧（customRolesList）に載っているか判定！
-      const matchedRole = customRolesList.find(r => r.name.toLowerCase() === item.name.toLowerCase());
+      const matchedRole = customRolesList.find(r => r.name.toLowerCase() === roleName.toLowerCase());
 
       if (matchedRole) {
-        // 載っているなら：青色リンクになり、押した時その役職のページ（詳細画面）に飛ぶ！
-        span.textContent = item.name;
+        // 載っているなら：青文字＆下線でクリックすると詳細画面へ飛ぶ！
+        span.textContent = roleName;
         span.title = currentLang === 'en' ? "View role details" : "役職詳細を表示";
         span.style.cssText = "cursor: pointer; color: #38bdf8; text-decoration: underline; text-underline-offset: 3px; font-weight: bold;";
         span.onclick = () => showRoleDetail(matchedRole);
       } else {
-        // ないなら：何もない（普通の文字、クリック不可）
-        span.textContent = item.name;
+        // 載っていないなら：何もない（普通の文字、クリック無効）
+        span.textContent = roleName;
         span.style.cssText = "cursor: default; color: var(--text); text-decoration: none;";
       }
       row.appendChild(span);
 
-      // 管理者モードの場合、手動追加役職の削除ボタンを表示
-      if (isAdmin && item.isManual) {
+      // 管理者モードの場合、並び替え（▲ / ▼）と削除（×）ボタンを表示
+      if (isAdmin) {
+        const actionWrap = document.createElement("div");
+        actionWrap.className = "credit-role-actions";
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "credit-order-btn";
+        upBtn.textContent = "▲";
+        upBtn.title = "上に移動";
+        upBtn.onclick = e => moveCreditRoleOrder(mod.id, index, -1, e);
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "credit-order-btn";
+        downBtn.textContent = "▼";
+        downBtn.title = "下に移動";
+        downBtn.onclick = e => moveCreditRoleOrder(mod.id, index, 1, e);
+
         const delBtn = document.createElement("button");
         delBtn.type = "button";
         delBtn.className = "credit-role-del-btn";
         delBtn.textContent = "×";
-        delBtn.title = "この役職をクレジットから削除";
-        delBtn.onclick = () => handleDeleteCreditRole(mod.id, item.name);
-        row.appendChild(delBtn);
+        delBtn.title = "この役職を削除";
+        delBtn.onclick = e => handleDeleteCreditRole(mod.id, index, e);
+
+        actionWrap.append(upBtn, downBtn, delBtn);
+        row.appendChild(actionWrap);
       }
 
       li.appendChild(row);
@@ -2714,6 +2713,25 @@ function renderCreditsDisplay() {
   });
 }
 
+/* 🐾 クレジット内役職の並び替え（▲ / ▼） */
+async function moveCreditRoleOrder(modId, index, direction, event) {
+  if (event) event.stopPropagation();
+  if (!isAdmin) return;
+  const list = extraCreditsRoles[modId];
+  if (!list) return;
+  const targetIndex = index + direction;
+  if (targetIndex < 0 || targetIndex >= list.length) return;
+
+  const [removed] = list.splice(index, 1);
+  list.splice(targetIndex, 0, removed);
+
+  store.set("tora-extra-credits", JSON.stringify(extraCreditsRoles));
+  renderCreditsDisplay();
+
+  try { await api("PUT", "api/settings", { creditsExtra: extraCreditsRoles }); } catch (e) {}
+}
+
+/* 🐾 クレジットへの役職追加 */
 async function handleAddCreditRolePrompt(modId) {
   if (!isAdmin) return;
   const roleName = prompt(currentLang === 'en' ? `Enter role name to add to [${modId}]:` : `【${modId}】に追加する役職名を入力してください:`);
@@ -2729,16 +2747,21 @@ async function handleAddCreditRolePrompt(modId) {
   alert(currentLang === 'en' ? "Role added to credits!" : "クレジットに役職を追加しました！");
 }
 
-async function handleDeleteCreditRole(modId, roleName) {
+/* 🐾 クレジットからの役職削除 */
+async function handleDeleteCreditRole(modId, index, event) {
+  if (event) event.stopPropagation();
   if (!isAdmin) return;
+  const list = extraCreditsRoles[modId];
+  if (!list || !list[index]) return;
+  const roleName = list[index];
+
   if (!confirm(currentLang === 'en' ? `Delete "${roleName}" from credits?` : `「${roleName}」をクレジットから削除しますか？`)) return;
 
-  if (extraCreditsRoles[modId]) {
-    extraCreditsRoles[modId] = extraCreditsRoles[modId].filter(n => n.toLowerCase() !== roleName.toLowerCase());
-    store.set("tora-extra-credits", JSON.stringify(extraCreditsRoles));
-    renderCreditsDisplay();
-    try { await api("PUT", "api/settings", { creditsExtra: extraCreditsRoles }); } catch (e) {}
-  }
+  list.splice(index, 1);
+  store.set("tora-extra-credits", JSON.stringify(extraCreditsRoles));
+  renderCreditsDisplay();
+
+  try { await api("PUT", "api/settings", { creditsExtra: extraCreditsRoles }); } catch (e) {}
 }
 
 let currentProposalType = 'role';
