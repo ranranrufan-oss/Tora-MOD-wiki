@@ -277,6 +277,14 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
   cursor: pointer; transition: all .2s;
 }
 .mode-tab-btn.active { background: var(--card); color: var(--text); }
+
+.from-filter-row {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+  background: var(--card-inner); padding: 8px 12px; border-radius: 14px; border: 1px solid var(--border);
+}
+.from-filter-label { font-size: 13px; font-weight: bold; color: var(--sub); white-space: nowrap; }
+.from-filter-select { flex: 1; border: none; background: transparent; color: var(--text); font-size: 13px; outline: none; cursor: pointer; }
+
 .search-count { font-size: 13px; color: var(--sub); padding-left: 4px; }
 
 /* 役職一覧リスト */
@@ -299,10 +307,11 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 }
 .role-from-badge {
   font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 8px;
-  background: rgba(221, 187, 153, 0.16); color: #DDBB99; border: 1px solid rgba(221, 187, 153, 0.35);
+  border: 1px solid rgba(221, 187, 153, 0.35);
+  background: rgba(221, 187, 153, 0.16);
+  color: #DDBB99;
   white-space: nowrap;
 }
-body.light .role-from-badge { color: #a46a36; border-color: #d8bca0; }
 
 .role-arrow { color: var(--sub); font-size: 18px; margin-left: 6px; }
 
@@ -676,7 +685,6 @@ select {
       </div>
     </div>
 
-
     <section class="info-card">
       <h2>Welcome to <span style="color: #DDBB99 !important;">Tora</span> MOD Wiki</h2>
       <p id="homeWelcomeDesc" data-html data-ja="&lt;span style=&quot;color: #DDBB99 !important;&quot;&gt;Tora&lt;/span&gt; MODに関する情報をまとめたWikiです。&lt;br&gt;役職・システム・設定などの最新情報を随時掲載していきます🐾" data-en="An official wiki compiling information about Tora MOD. Role details, game systems, and configuration options will be posted here regularly. 🐾">
@@ -814,6 +822,7 @@ select {
             <option value="Town of Us">Town of Us (TOU)</option>
             <option value="Town of Host">Town of Host (TOH)</option>
             <option value="Town Of Host Y">Town Of Host Y (TOHY)</option>
+            <option value="Town Of Host PKO">Town Of Host PKO (TOH-PKO)</option>
             <option value="Sheriff Mod">Sheriff Mod (SheriffMOD)</option>
             <option value="au.libhalt.net">au.libhalt.net (au.)</option>
             <option value="その他">その他</option>
@@ -869,11 +878,34 @@ select {
         <input type="text" id="roleSearchInput" class="search-input" placeholder="役職名や能力で検索..." data-placeholder-ja="役職名や能力で検索..." data-placeholder-en="Search by role name..." oninput="renderRolesDisplay()">
       </div>
 
+      <!-- モードタブ (両方を削除) -->
       <div class="mode-tabs">
         <button type="button" class="mode-tab-btn active" onclick="selectModeFilter(this, 'all')" data-ja="すべて" data-en="All">すべて</button>
         <button type="button" class="mode-tab-btn" onclick="selectModeFilter(this, 'ホストMOD')" data-ja="ホストMOD" data-en="Host-only">ホストMOD</button>
         <button type="button" class="mode-tab-btn" onclick="selectModeFilter(this, 'クライアントMOD')" data-ja="クライアントMOD" data-en="Client-only">クライアントMOD</button>
-        <button type="button" class="mode-tab-btn" onclick="selectModeFilter(this, '両方')" data-ja="両方" data-en="Both">両方</button>
+      </div>
+
+      <!-- 移植元（From）絞り込み -->
+      <div class="from-filter-row">
+        <span class="from-filter-label" data-ja="🐾 移植元 (From):" data-en="🐾 Origin:">🐾 移植元 (From):</span>
+        <select id="roleFromFilter" class="from-filter-select" onchange="selectFromFilter(this.value)">
+          <option value="all" data-ja="すべての移植元" data-en="All Origins">すべての移植元</option>
+          <option value="Tora MOD">Tora MOD (オリジナル)</option>
+          <option value="SuperNewRoles">SuperNewRoles (SNR)</option>
+          <option value="Nebula on the Ship">Nebula on the Ship (Nos)</option>
+          <option value="Uchu addon">Uchu addon</option>
+          <option value="The Other Roles: GM Edition">The Other Roles: GM Edition (TOR-GM)</option>
+          <option value="The Other Roles">The Other Roles (TOR)</option>
+          <option value="Extreme Roles">Extreme Roles (EXR)</option>
+          <option value="Town Of Host K">Town Of Host K (TOHK)</option>
+          <option value="Town of Us">Town of Us (TOU)</option>
+          <option value="Town of Host">Town of Host (TOH)</option>
+          <option value="Town Of Host Y">Town Of Host Y (TOHY)</option>
+          <option value="Town Of Host PKO">Town Of Host PKO (TOH-PKO)</option>
+          <option value="Sheriff Mod">Sheriff Mod (SheriffMOD)</option>
+          <option value="au.libhalt.net">au.libhalt.net (au.)</option>
+          <option value="その他" data-ja="その他" data-en="Others">その他</option>
+        </select>
       </div>
 
       <div class="filter-tags">
@@ -956,6 +988,7 @@ select {
             <option value="Town of Us">Town of Us (TOU)</option>
             <option value="Town of Host">Town of Host (TOH)</option>
             <option value="Town Of Host Y">Town Of Host Y (TOHY)</option>
+            <option value="Town Of Host PKO">Town Of Host PKO (TOH-PKO)</option>
             <option value="Sheriff Mod">Sheriff Mod (SheriffMOD)</option>
             <option value="au.libhalt.net">au.libhalt.net (au.)</option>
             <option value="その他">その他 (自由記述)</option>
@@ -1279,7 +1312,7 @@ select {
   </div>
 </footer>
 
-<!-- 🔐 本番ログイン / 新規登録モーダル (Apple削除済み) -->
+<!-- 🔐 本番ログイン / 新規登録モーダル -->
 <div class="modal" id="authModal">
   <div class="modal-content">
     <div class="modal-header">
@@ -1822,6 +1855,47 @@ const defaultCampColors = {
   "幽霊役職": "#ffffff"
 };
 
+/* 🐾 各移植元 (From) の専用シンボルカラー設定 */
+const FROM_COLORS = {
+  "Extreme Roles": "#ffffff",
+  "EXR": "#ffffff",
+  "Nebula on the Ship": "#ffffff",
+  "Nos": "#ffffff",
+  "au.libhalt.net": "#ffffff",
+  "au.": "#ffffff",
+  "Town Of Host PKO": "#ff7a00", // PKOはオレンジ
+  "TOH-PKO": "#ff7a00",
+  "PKO": "#ff7a00",
+  "Sheriff Mod": "#f3ba42",      // シェリフイエロー
+  "SheriffMOD": "#f3ba42",
+  "Town of Us": "#e59400",       // アンバーゴールド
+  "TOU": "#e59400",
+  "Town of Host": "#00f0ff",     // シアン
+  "TOH": "#00f0ff",
+  "Town Of Host K": "#00f0ff",
+  "TOHK": "#00f0ff",
+  "Town Of Host Y": "#00f0ff",
+  "TOHY": "#00f0ff",
+  "Uchu addon": "#0066ff",       // ブルー
+  "SuperNewRoles": "#ff2020",    // レッド
+  "SNR": "#ff2020",
+  "The Other Roles: GM Edition": "#ff1111",
+  "TOR-GM": "#ff1111",
+  "The Other Roles": "#ff1111",
+  "TOR": "#ff1111",
+  "Tora MOD": "#DDBB99"
+};
+
+function getFromColor(from) {
+  if (!from) return "#DDBB99";
+  for (const key in FROM_COLORS) {
+    if (from.toLowerCase().includes(key.toLowerCase())) {
+      return FROM_COLORS[key];
+    }
+  }
+  return "#DDBB99";
+}
+
 function updateAdminColorPreview(val) {
   const preview = document.getElementById("adminColorPreviewDot");
   if (preview) preview.style.background = val;
@@ -2094,11 +2168,17 @@ async function deleteRoleDirectly(roleId, event) {
 
 let activeRoleFilter = "all";
 let activeModeFilter = "all";
+let activeFromFilter = "all";
 
 function selectModeFilter(btn, modeName) {
   document.querySelectorAll(".mode-tab-btn").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
   activeModeFilter = modeName;
+  renderRolesDisplay();
+}
+
+function selectFromFilter(fromVal) {
+  activeFromFilter = fromVal;
   renderRolesDisplay();
 }
 
@@ -2147,13 +2227,14 @@ function renderRolesDisplay() {
   const filtered = customRolesList.filter(r => {
     const matchCamp = (activeRoleFilter === "all" || (r.camp || "").includes(activeRoleFilter));
     const matchMode = (activeModeFilter === "all" || r.mode === activeModeFilter || r.mode === "両方");
+    const matchFrom = (activeFromFilter === "all" || (r.from || "").toLowerCase().includes(activeFromFilter.toLowerCase()));
     const matchSearch = (!searchVal || 
       (r.name || "").toLowerCase().includes(searchVal) || 
       (r.intro || "").toLowerCase().includes(searchVal) ||
       (r.from || "").toLowerCase().includes(searchVal) ||
       (r.descLines && r.descLines.join(" ").toLowerCase().includes(searchVal))
     );
-    return matchCamp && matchMode && matchSearch;
+    return matchCamp && matchMode && matchFrom && matchSearch;
   });
 
   if (countEl) countEl.textContent = currentLang === 'en' ? `${filtered.length}` : `${filtered.length}件`;
@@ -2195,6 +2276,13 @@ function renderRolesDisplay() {
       const fromBadge = document.createElement("span");
       fromBadge.className = "role-from-badge";
       fromBadge.textContent = r.from;
+      
+      // 🐾 Fromごとの個別カラー適用
+      const fColor = getFromColor(r.from);
+      fromBadge.style.color = fColor;
+      fromBadge.style.borderColor = fColor === '#ffffff' ? 'rgba(255, 255, 255, 0.4)' : `${fColor}55`;
+      fromBadge.style.background = fColor === '#ffffff' ? 'rgba(255, 255, 255, 0.12)' : `${fColor}1a`;
+      
       titleRow.appendChild(fromBadge);
     }
 
@@ -2246,6 +2334,12 @@ function showRoleDetail(role) {
 
   const fromBadge = document.getElementById("detailRoleFromBadge");
   fromBadge.textContent = role.from || "Tora MOD";
+  
+  // 🐾 詳細画面のバッジにもカラー適用
+  const fColor = getFromColor(role.from);
+  fromBadge.style.color = fColor;
+  fromBadge.style.borderColor = fColor === '#ffffff' ? 'rgba(255, 255, 255, 0.4)' : `${fColor}55`;
+  fromBadge.style.background = fColor === '#ffffff' ? 'rgba(255, 255, 255, 0.12)' : `${fColor}1a`;
 
   const introEl = document.getElementById("detailRoleIntro");
   const introSec = document.getElementById("detailIntroSection");
