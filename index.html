@@ -122,7 +122,7 @@ body.light .announcement-banner { background: #faede0; color: #a46a36; border-co
 }
 .sidebar-close { background: none; border: none; color: var(--sub); font-size: 26px; cursor: pointer; }
 
-/* サイドバー内アカウントUI (絵文字削除) */
+/* サイドバー内アカウントUI (絵文字なし) */
 .sidebar-auth-section { margin-bottom: 20px; }
 .sidebar-login-trigger {
   width: 100%; background: #38bdf8; color: #0b1120; border: none;
@@ -154,7 +154,7 @@ body.light .announcement-banner { background: #faede0; color: #a46a36; border-co
 }
 .sidebar-logout-btn:hover { background: var(--hover); }
 
-/* サイドバーメニューリンク (絵文字全削除) */
+/* サイドバーメニューリンク (絵文字なし) */
 .menu-section { margin-bottom: 22px; }
 .menu-section-title { font-size: 12px; color: var(--sub); font-weight: bold; margin-bottom: 8px; padding-left: 8px; letter-spacing: 0.5px; }
 .menu-link {
@@ -371,10 +371,10 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 }
 .credit-item-block {
   margin-bottom: 16px; padding: 14px 18px; background: var(--card-inner);
-  border: 1px solid var(--border); border-radius: 14px;
+  border: 1px solid var(--border); border-radius: 14px; display: flex; flex-direction: column; gap: 8px;
 }
 .credit-mod-header {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
 }
 .credit-mod-name {
   font-size: 16px; font-weight: bold; margin: 0; display: flex; align-items: center; gap: 10px;
@@ -385,18 +385,27 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 .credit-mod-link:hover { opacity: 0.8; }
 .credit-link-hint { font-size: 12px; color: var(--sub); }
 
-/* 各MOD下の役職リスト（空の場合は非表示） */
 .credit-role-ul {
-  list-style-type: circle; padding-left: 28px; margin: 10px 0 2px 0;
-  display: flex; flex-direction: column; gap: 6px; border-top: 1px dashed var(--border);
+  list-style-type: circle; padding-left: 28px; margin: 6px 0 0 0;
+  display: flex; flex-direction: column; gap: 8px; border-top: 1px dashed var(--border);
   padding-top: 10px;
 }
-.credit-role-ul:empty {
-  display: none;
+.credit-role-ul:empty { display: none; }
+.credit-role-item-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
-.credit-role-ul li {
-  font-size: 14px; color: var(--text); line-height: 1.6;
+.credit-role-text { font-size: 14px; color: var(--text); line-height: 1.5; }
+.credit-role-del-btn {
+  background: none; border: none; color: #ff4d4d; font-size: 15px; cursor: pointer; padding: 2px 6px; border-radius: 6px;
 }
+.credit-role-del-btn:hover { background: rgba(239, 68, 68, 0.15); }
+
+.credit-add-role-btn {
+  background: var(--card); border: 1px dashed var(--border); color: #38bdf8;
+  font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 8px;
+  cursor: pointer; transition: background .15s, border-color .15s;
+}
+.credit-add-role-btn:hover { background: rgba(56, 189, 248, 0.1); border-color: #38bdf8; }
 
 /* フォーム共通 */
 .form-group { margin-bottom: 18px; }
@@ -530,7 +539,6 @@ body.light .custom-card.border-gold { border-left-color: #b88652; }
   transition: background .15s, color .15s;
 }
 .bug-card-del-btn:hover { background: var(--hover); color: #ff4d4d; }
-.translating-hint { font-size: 11px; color: var(--sub); font-style: italic; margin-left: 6px; }
 
 /* FAQ */
 .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
@@ -651,7 +659,7 @@ select {
 
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
-<!-- サイドバー (絵文字をすべて削除) -->
+<!-- サイドバー (絵文字なし) -->
 <nav class="sidebar" id="sidebar">
   <div class="sidebar-header">
     <h3 onclick="handleMenuSecretTap()"><span id="sidebarMenuTitle" data-ja="メニュー" data-en="Menu">メニュー</span> <span id="adminBadge" class="admin-badge" style="display: none;">ADMIN</span></h3>
@@ -660,14 +668,12 @@ select {
 
   <!-- サイドバー内アカウントUI -->
   <div class="sidebar-auth-section">
-    <!-- 未ログイン時 -->
     <div id="sidebarGuestBox">
       <button type="button" class="sidebar-login-trigger" onclick="openAuthModal()">
         <span data-ja="ログイン / 新規登録" data-en="Log In / Sign Up">ログイン / 新規登録</span>
       </button>
     </div>
 
-    <!-- ログイン中 -->
     <div id="sidebarUserBox" class="sidebar-user-card" style="display: none;">
       <div class="sidebar-user-top">
         <div class="sidebar-user-avatar" id="sidebarUserAvatar">U</div>
@@ -1042,23 +1048,15 @@ select {
     <div class="subtitle">Credits &amp; Ported Mods</div>
 
     <section class="info-card">
-      <!-- 管理者用クレジット編集枠 -->
-      <div id="adminCreditsEditBox" class="admin-custom-box" style="display: none;">
-        <label class="form-label" style="color: #fbbf24;" data-ja="[ADMIN] クレジット内容の編集 (HTML対応)" data-en="[ADMIN] Edit Credits (HTML supported)">[ADMIN] クレジット内容の編集 (HTML対応)</label>
-        <textarea id="adminCreditsInput" class="form-textarea" style="min-height: 180px; font-family: Consolas, monospace; font-size: 13px;"></textarea>
-        <div style="display: flex; gap: 8px; margin-top: 10px;">
-          <button type="button" class="submit-btn admin" style="margin: 0; flex: 1;" onclick="saveCreditsByAdmin()" data-ja="クレジットを保存" data-en="Save Credits">クレジットを保存</button>
-          <button type="button" class="submit-btn secondary" style="margin: 0; width: auto;" onclick="resetCreditsToDefault()" data-ja="コードの内容に戻す" data-en="Reload from Code">コードの内容に戻す</button>
-        </div>
-      </div>
-
       <div class="credit-accent-box">
         <h2 class="credit-accent-title" data-ja="他のMODから移植した役職" data-en="Roles ported from other mods">他のMODから移植した役職</h2>
       </div>
 
+      <p style="font-size: 13px; color: var(--sub); margin-bottom: 20px;" data-ja="各MODからアイデアを参考にさせていただいた役職一覧です。" data-en="List of roles ported or inspired by other mods.">各MODからアイデアを参考にさせていただいた役職一覧です。</p>
+
       <hr class="credit-section-divider">
 
-      <!-- クレジット本文表示エリア -->
+      <!-- クレジット本文表示エリア（役職一覧との自動連動＆ワンタップ追加対応） -->
       <div id="creditsContentDisplay"></div>
     </section>
   </div>
@@ -1801,9 +1799,6 @@ function updateAdminUI() {
   const adminRoleBox = document.getElementById("adminRoleAddBox");
   if (adminRoleBox) adminRoleBox.style.display = isAdmin ? "block" : "none";
 
-  const adminCreditsBox = document.getElementById("adminCreditsEditBox");
-  if (adminCreditsBox) adminCreditsBox.style.display = isAdmin ? "block" : "none";
-
   const removeBannerBtn = document.getElementById("adminRemoveBannerBtn");
   if (removeBannerBtn) removeBannerBtn.style.display = isAdmin ? "block" : "none";
 
@@ -1838,6 +1833,7 @@ function updateAdminUI() {
   switchProposalType(currentProposalType);
 
   renderRolesDisplay();
+  renderCreditsDisplay();
   if (loadedBugs && loadedBugs.length > 0) renderBugList();
 }
 
@@ -1877,7 +1873,7 @@ async function handleMenuSecretTap() {
   adminKey = key; isAdmin = true;
   store.set("tora-admin-key", key);
   updateAdminUI();
-  alert(currentLang === 'en' ? "🎉 Admin mode enabled!" : "🎉 管理者モードを有効化しました！\n・未入力送信\n・バグ＆役職の直接追加・編集・削除・順序変更\n・クレジット編集・お知らせ掲載＆受付停止スイッチが利用可能");
+  alert(currentLang === 'en' ? "🎉 Admin mode enabled!" : "🎉 管理者モードを有効化しました！\n・未入力送信\n・バグ＆役職の直接追加・編集・削除・順序変更\n・クレジット役職の追加/削除・お知らせ掲載＆受付停止スイッチが利用可能");
   offerLocalRoleUpload();
 }
 
@@ -1895,9 +1891,9 @@ function applyServerSettings(data) {
   if (!data || typeof data !== "object") return;
   announcementText = String(data.announcement || "");
   isPaused = data.paused === true;
-  if (data.credits && !store.get("tora-credits-code-override")) {
-    creditsContent = String(data.credits);
-    store.set("tora-credits-cache", creditsContent);
+  if (data.creditsExtra && typeof data.creditsExtra === "object") {
+    extraCreditsRoles = data.creditsExtra;
+    store.set("tora-extra-credits", JSON.stringify(extraCreditsRoles));
     renderCreditsDisplay();
   }
   store.set("tora-settings-cache", JSON.stringify({ announcement: announcementText, paused: isPaused }));
@@ -2109,6 +2105,7 @@ async function fetchServerRoles() {
     }
     store.set("tora-roles-cache", JSON.stringify(customRolesList));
     renderRolesDisplay();
+    renderCreditsDisplay();
   } catch (e) {}
 }
 
@@ -2116,6 +2113,7 @@ async function saveRolesToServer(nextList) {
   customRolesList = nextList;
   store.set("tora-roles-cache", JSON.stringify(customRolesList));
   renderRolesDisplay();
+  renderCreditsDisplay();
 
   try {
     const r = await api("PUT", "api/roles", nextList.map(packRole));
@@ -2129,6 +2127,7 @@ async function saveRolesToServer(nextList) {
       }));
       store.set("tora-roles-cache", JSON.stringify(customRolesList));
       renderRolesDisplay();
+      renderCreditsDisplay();
     }
   } catch (e) {}
 
@@ -2298,7 +2297,6 @@ async function deleteRoleDirectly(roleId, event) {
   await saveRolesToServer(customRolesList.filter(r => r.id !== roleId));
 }
 
-/* 管理者用：役職の順番並び替え (↑ / ↓) */
 async function moveRoleOrder(roleId, direction, event) {
   if (event) event.stopPropagation();
   if (!isAdmin) return;
@@ -2569,258 +2567,148 @@ function showRoleDetail(role) {
 }
 
 /* ==========================================================================
-   📜【クレジット（移植したMOD＆役職一覧）の初期コード】
-   ==========================================================================
-   ■ 役職の追加方法:
-     各MODブロックの中にある:
-       <ul class="credit-role-ul">
-         <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
-       </ul>
-     の中に <li>役職名</li> を自由に追加してください！
-     （役職を書いていないMODは自動で非表示になります）
+   📜 クレジット（移植元MODマスターデータ＆役職管理）
+   ※コード編集で消えてしまわない安全な自動連携＋画面追加システム
    ========================================================================== */
+const CREDIT_MODS = [
+  { id: "Among Us", name: "Among Us (公式 / Innersloth)", color: "#ffffff", url: "https://innersloth.com/gameAmongUs.php", tag: "Official Game" },
+  { id: "au.libhalt.net", name: "au.libhalt.net (au.)", color: "#ffffff", url: "https://au.libhalt.net", tag: "Link ↗" },
+  { id: "Nebula on the Ship", name: "Nebula on the Ship (Nos)", color: "#ffffff", url: "https://github.com/Dolly1016/Nebula", tag: "GitHub ↗" },
+  { id: "Extreme Roles", name: "Extreme Roles (EXR)", color: "#ffffff", url: "https://github.com/yukieiji/ExtremeRoles", tag: "GitHub ↗" },
+  { id: "SuperNewRoles", name: '<span style="color:#ff8800;">Super</span><span style="color:#ff2222;">New</span><span style="color:#00e600;">Roles</span>', color: "#ff2020", url: "https://github.com/ykundesu/SuperNewRoles", tag: "GitHub ↗" },
+  { id: "The Other Roles", name: "The Other Roles (TOR)", color: "#ff1111", url: "https://github.com/Eisbison/TheOtherRoles", tag: "GitHub ↗" },
+  { id: "The Other Roles: GM Edition", name: '<span style="color:#ff1111;">The Other Roles: </span><span style="color:#ffffff;">GM Edition</span>', color: "#ff1111", url: "https://github.com/Alchyr/TheOtherRoles-GMEdition", tag: "GitHub ↗" },
+  { id: "Town of Host", name: "Town of Host (TOH)", color: "#00f0ff", url: "https://github.com/tukasa0001/TownOfHost", tag: "GitHub ↗" },
+  { id: "Town Of Host K", name: "Town Of Host K (TOHK)", color: "#00f0ff", url: "https://github.com/tukasa0001/TownOfHost", tag: "GitHub ↗" },
+  { id: "Town Of Host Y", name: '<span style="color:#00f0ff;">Town Of Host </span><span style="color:#ffee00;">Y</span>', color: "#00f0ff", url: "https://github.com/Yumenopon/TownOfHostEdited", tag: "GitHub ↗" },
+  { id: "Town Of Host PKO", name: "Town Of Host PKO (TOH-PKO)", color: "#ff7a00", url: "https://github.com/PKO1610/TownOfHostPKO", tag: "GitHub ↗" },
+  { id: "Town of Us", name: "Town of Us (TOU)", color: "#e59400", url: "https://github.com/eDonnes124/Town-Of-Us-R", tag: "GitHub ↗" },
+  { id: "Uchu addon", name: "Uchu addon", color: "#0066ff", url: "https://github.com/codyphobe/UchuAddon", tag: "GitHub ↗" },
+  { id: "Sheriff Mod", name: "Sheriff Mod", color: "#f3ba42", url: "https://github.com/WoodgamerHD/Sheriff-Mod", tag: "GitHub ↗" }
+];
 
-const defaultCreditsHtml = `
-<!-- ① Among Us (公式) -->
-<div class="credit-item-block">
-  <div class="credit-mod-header">
-    <div class="credit-mod-name">
-      🐾 <a href="https://innersloth.com/gameAmongUs.php" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ffffff;">Among Us (公式 / Innersloth)</a>
-    </div>
-    <span class="credit-link-hint">Official Game</span>
-  </div>
-  <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
-  </ul>
-</div>
-
-<!-- ② au.libhalt.net (au.) -->
-<div class="credit-item-block">
-  <div class="credit-mod-header">
-    <div class="credit-mod-name">
-      🐾 <a href="https://au.libhalt.net" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ffffff;">au.libhalt.net (au.)</a>
-    </div>
-    <span class="credit-link-hint">Link ↗</span>
-  </div>
-  <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
-  </ul>
-</div>
-
-<!-- ③ Nebula on the Ship (Nos) -->
-<div class="credit-item-block">
-  <div class="credit-mod-header">
-    <div class="credit-mod-name">
-      🐾 <a href="https://github.com/Dolly1016/Nebula" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ffffff;">Nebula on the Ship (Nos)</a>
-    </div>
-    <span class="credit-link-hint">GitHub ↗</span>
-  </div>
-  <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
-  </ul>
-</div>
-
-<!-- ④ Extreme Roles (EXR) -->
-<div class="credit-item-block">
-  <div class="credit-mod-header">
-    <div class="credit-mod-name">
-      🐾 <a href="https://github.com/yukieiji/ExtremeRoles" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ffffff;">Extreme Roles (EXR)</a>
-    </div>
-    <span class="credit-link-hint">GitHub ↗</span>
-  </div>
-  <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
-  </ul>
-</div>
-
-<!-- ⑤ SuperNewRoles (SNR: 3色) -->
-<div class="credit-item-block">
-  <div class="credit-mod-header">
-    <div class="credit-mod-name">
-      🐾 <a href="https://github.com/ykundesu/SuperNewRoles" target="_blank" rel="noopener noreferrer" class="credit-mod-link"><span style="color:#ff8800;">Super</span><span style="color:#ff2222;">New</span><span style="color:#00e600;">Roles</span></a>
-    </div>
-    <span class="credit-link-hint">GitHub ↗</span>
-  </div>
-  <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
-  </ul>
-</div>
-
-<!-- ⑥ The Other Roles (TOR) -->
-<div class="credit-item-block">
-  <div class="credit-mod-header">
-    <div class="credit-mod-name">
-      🐾 <a href="https://github.com/Eisbison/TheOtherRoles" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ff1111;">The Other Roles (TOR)</a>
-    </div>
-    <span class="credit-link-hint">GitHub ↗</span>
-  </div>
-  <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
-  </ul>
-</div>
-
-<!-- ⑦ The Other Roles: GM Edition (TOR-GM) -->
-<div class="credit-item-block">
-  <div class="credit-mod-header">
-    <div class="credit-mod-name">
-      🐾 <a href="https://github.com/Alchyr/TheOtherRoles-GMEdition" target="_blank" rel="noopener noreferrer" class="credit-mod-link"><span style="color:#ff1111;">The Other Roles: </span><span style="color:#ffffff;">GM Edition</span></a>
-    </div>
-    <span class="credit-link-hint">GitHub ↗</span>
-  </div>
-  <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
-  </ul>
-</div>
-
-<!-- ⑧ Town of Host (TOH) -->
-<div class="credit-item-block">
-  <div class="credit-mod-header">
-    <div class="credit-mod-name">
-      🐾 <a href="https://github.com/tukasa0001/TownOfHost" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #00f0ff;">Town of Host (TOH)</a>
-    </div>
-    <span class="credit-link-hint">GitHub ↗</span>
-  </div>
-  <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
-  </ul>
-</div>
-
-<!-- ⑨ Town Of Host K (TOHK) -->
-<div class="credit-item-block">
-  <div class="credit-mod-header">
-    <div class="credit-mod-name">
-      🐾 <a href="https://github.com/tukasa0001/TownOfHost" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #00f0ff;">Town Of Host K (TOHK)</a>
-    </div>
-    <span class="credit-link-hint">GitHub ↗</span>
-  </div>
-  <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
-  </ul>
-</div>
-
-<!-- ⑩ Town Of Host Y (TOHY: Yが黄色) -->
-<div class="credit-item-block">
-  <div class="credit-mod-header">
-    <div class="credit-mod-name">
-      🐾 <a href="https://github.com/Yumenopon/TownOfHostEdited" target="_blank" rel="noopener noreferrer" class="credit-mod-link"><span style="color:#00f0ff;">Town Of Host </span><span style="color:#ffee00;">Y</span></a>
-    </div>
-    <span class="credit-link-hint">GitHub ↗</span>
-  </div>
-  <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
-  </ul>
-</div>
-
-<!-- ⑪ Town Of Host PKO (TOH-PKO) -->
-<div class="credit-item-block">
-  <div class="credit-mod-header">
-    <div class="credit-mod-name">
-      🐾 <a href="https://github.com/PKO1610/TownOfHostPKO" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #ff7a00;">Town Of Host PKO (TOH-PKO)</a>
-    </div>
-    <span class="credit-link-hint">GitHub ↗</span>
-  </div>
-  <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
-  </ul>
-</div>
-
-<!-- ⑫ Town of Us (TOU) -->
-<div class="credit-item-block">
-  <div class="credit-mod-header">
-    <div class="credit-mod-name">
-      🐾 <a href="https://github.com/eDonnes124/Town-Of-Us-R" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #e59400;">Town of Us (TOU)</a>
-    </div>
-    <span class="credit-link-hint">GitHub ↗</span>
-  </div>
-  <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
-  </ul>
-</div>
-
-<!-- ⑬ Uchu addon -->
-<div class="credit-item-block">
-  <div class="credit-mod-header">
-    <div class="credit-mod-name">
-      🐾 <a href="https://github.com/codyphobe/UchuAddon" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #0066ff;">Uchu addon</a>
-    </div>
-    <span class="credit-link-hint">GitHub ↗</span>
-  </div>
-  <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
-  </ul>
-</div>
-
-<!-- ⑭ Sheriff Mod (SheriffMOD) -->
-<div class="credit-item-block">
-  <div class="credit-mod-header">
-    <div class="credit-mod-name">
-      🐾 <a href="https://github.com/WoodgamerHD/Sheriff-Mod" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: #f3ba42;">Sheriff Mod</a>
-    </div>
-    <span class="credit-link-hint">GitHub ↗</span>
-  </div>
-  <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
-  </ul>
-</div>
-`;
-
-/* 🐾 コードで役職を追加した際にキャッシュで消えないよう、コード更新を自動検知して優先適用する仕組み */
-let creditsContent = defaultCreditsHtml;
+let extraCreditsRoles = {};
 try {
-  // コード側 HTML のチェックサム（簡易ハッシュ）
-  let hash = 0;
-  for (let i = 0; i < defaultCreditsHtml.length; i++) {
-    hash = ((hash << 5) - hash) + defaultCreditsHtml.charCodeAt(i);
-    hash |= 0;
-  }
-  const currentCodeChecksum = "code_" + hash;
-  const savedChecksum = store.get("tora-credits-code-hash");
-
-  if (savedChecksum !== currentCodeChecksum) {
-    // コードが編集・更新されたので、古いキャッシュを破棄してコードの内容を最優先で反映
-    creditsContent = defaultCreditsHtml;
-    store.set("tora-credits-cache", creditsContent);
-    store.set("tora-credits-code-hash", currentCodeChecksum);
-  } else {
-    // コードが変わっていない場合のみ、以前保存されたキャッシュを使用
-    const cachedCredits = store.get("tora-credits-cache");
-    if (cachedCredits) creditsContent = cachedCredits;
-  }
-} catch (e) {
-  creditsContent = defaultCreditsHtml;
-}
+  const cachedExtra = JSON.parse(store.get("tora-extra-credits") || "null");
+  if (cachedExtra && typeof cachedExtra === "object") extraCreditsRoles = cachedExtra;
+} catch (e) {}
 
 function renderCreditsDisplay() {
   const container = document.getElementById("creditsContentDisplay");
-  if (container) container.innerHTML = creditsContent;
-  const input = document.getElementById("adminCreditsInput");
-  if (input) input.value = creditsContent;
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  CREDIT_MODS.forEach(mod => {
+    const block = document.createElement("div");
+    block.className = "credit-item-block";
+
+    const header = document.createElement("div");
+    header.className = "credit-mod-header";
+
+    const titleDiv = document.createElement("div");
+    titleDiv.className = "credit-mod-name";
+    titleDiv.innerHTML = `🐾 <a href="${mod.url}" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: ${mod.color};">${mod.name}</a>`;
+
+    const rightWrap = document.createElement("div");
+    rightWrap.style.cssText = "display: flex; align-items: center; gap: 8px;";
+
+    if (isAdmin) {
+      const addBtn = document.createElement("button");
+      addBtn.type = "button";
+      addBtn.className = "credit-add-role-btn";
+      addBtn.textContent = currentLang === 'en' ? "+ Add Role" : "＋ 役職を追加";
+      addBtn.onclick = () => handleAddCreditRolePrompt(mod.id);
+      rightWrap.appendChild(addBtn);
+    }
+
+    const hint = document.createElement("span");
+    hint.className = "credit-link-hint";
+    hint.textContent = mod.tag;
+    rightWrap.appendChild(hint);
+
+    header.append(titleDiv, rightWrap);
+    block.appendChild(header);
+
+    // 役職リストの生成
+    // 1. 役職一覧（customRolesList）に登録されている該当MODの役職を自動抽出
+    const linkedRoles = customRolesList
+      .filter(r => (r.from || "").toLowerCase().includes(mod.id.toLowerCase()))
+      .map(r => ({ name: r.name, isLinked: true, raw: r }));
+
+    // 2. クレジット画面から直接追加された役職
+    const manualRoles = (extraCreditsRoles[mod.id] || [])
+      .map((name, idx) => ({ name, isLinked: false, index: idx }));
+
+    const allRoles = [...linkedRoles, ...manualRoles];
+
+    const ul = document.createElement("ul");
+    ul.className = "credit-role-ul";
+
+    allRoles.forEach(item => {
+      const li = document.createElement("li");
+      const row = document.createElement("div");
+      row.className = "credit-role-item-row";
+
+      const span = document.createElement("span");
+      span.className = "credit-role-text";
+
+      if (item.isLinked) {
+        span.textContent = item.name;
+        span.title = "役職詳細を表示";
+        span.style.cssText = "cursor: pointer; color: #38bdf8; text-decoration: underline;";
+        span.onclick = () => showRoleDetail(item.raw);
+      } else {
+        span.textContent = item.name;
+      }
+      row.appendChild(span);
+
+      // 管理者かつ手動追加された役職の場合は削除「×」ボタンを表示
+      if (isAdmin && !item.isLinked) {
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "credit-role-del-btn";
+        delBtn.textContent = "×";
+        delBtn.title = "この役職をクレジットから削除";
+        delBtn.onclick = () => handleDeleteCreditRole(mod.id, item.index);
+        row.appendChild(delBtn);
+      }
+
+      li.appendChild(row);
+      ul.appendChild(li);
+    });
+
+    block.appendChild(ul);
+    container.appendChild(block);
+  });
 }
 
-async function saveCreditsByAdmin() {
+async function handleAddCreditRolePrompt(modId) {
   if (!isAdmin) return;
-  const input = document.getElementById("adminCreditsInput");
-  const val = input.value.trim();
-  if (!val) {
-    alert(currentLang === 'en' ? "Please enter credits content." : "クレジット内容を入力してください。");
-    return;
+  const roleName = prompt(currentLang === 'en' ? `Enter role name to add to [${modId}]:` : `【${modId}】に追加する役職名を入力してください:`);
+  if (!roleName || !roleName.trim()) return;
+
+  if (!extraCreditsRoles[modId]) extraCreditsRoles[modId] = [];
+  extraCreditsRoles[modId].push(roleName.trim());
+
+  store.set("tora-extra-credits", JSON.stringify(extraCreditsRoles));
+  renderCreditsDisplay();
+
+  // サーバーへも安全に保存
+  try { await api("PUT", "api/settings", { creditsExtra: extraCreditsRoles }); } catch (e) {}
+  alert(currentLang === 'en' ? "Role added to credits!" : "クレジットに役職を追加しました！");
+}
+
+async function handleDeleteCreditRole(modId, index) {
+  if (!isAdmin) return;
+  if (!confirm(currentLang === 'en' ? "Delete this role from credits?" : "この役職をクレジットから削除しますか？")) return;
+
+  if (extraCreditsRoles[modId]) {
+    extraCreditsRoles[modId].splice(index, 1);
+    store.set("tora-extra-credits", JSON.stringify(extraCreditsRoles));
+    renderCreditsDisplay();
+    try { await api("PUT", "api/settings", { creditsExtra: extraCreditsRoles }); } catch (e) {}
   }
-  creditsContent = val;
-  store.set("tora-credits-cache", creditsContent);
-  renderCreditsDisplay();
-
-  let r = null;
-  try { r = await api("PUT", "api/settings", { credits: creditsContent }); } catch (e) {}
-  alert(currentLang === 'en' ? "Credits updated successfully!" : "クレジットの内容を更新しました！");
-}
-
-function resetCreditsToDefault() {
-  if (!isAdmin) return;
-  if (!confirm(currentLang === 'en' ? "Reload credits content directly from HTML code?" : "コード内に書かれた初期クレジット内容を再読み込みしますか？")) return;
-  creditsContent = defaultCreditsHtml;
-  store.set("tora-credits-cache", creditsContent);
-  renderCreditsDisplay();
-  alert(currentLang === 'en' ? "Reloaded from code!" : "コードの内容を読み込みました！");
 }
 
 let currentProposalType = 'role';
