@@ -384,11 +384,14 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 .credit-mod-link:hover { opacity: 0.8; }
 .credit-link-hint { font-size: 12px; color: var(--sub); }
 
-/* 🐾 各MOD下の役職リスト */
+/* 🐾 各MOD下の役職リスト（空のときは自動で非表示） */
 .credit-role-ul {
   list-style-type: circle; padding-left: 28px; margin: 10px 0 2px 0;
   display: flex; flex-direction: column; gap: 6px; border-top: 1px dashed var(--border);
   padding-top: 10px;
+}
+.credit-role-ul:empty {
+  display: none;
 }
 .credit-role-ul li {
   font-size: 14px; color: var(--text); line-height: 1.6;
@@ -2038,29 +2041,7 @@ function handleAdminCampChange(camp) {
 
 /* ==========================================================================
    🐾【役職データの登録・追加エリア】
-   ==========================================================================
-   ■ 新しい役職をコードで直接追加したい場合は、以下の【役職テンプレート】を
-     コピーして defaultRoles 配列の中に追加してください！
-     
-   【役職テンプレート（コピー用）】
-   {
-     id: "role-unique-id-1",            // 役職の一意なID（重複しない文字列）
-     name: "役職名",                    // 役職名（例: シェリフ）
-     from: "Tora MOD",                  // 移植元（例: Among Us, SuperNewRoles, Town Of Host Y など）
-     intro: "一覧に表示される短い要約",    // 役職名の下に表示される概要
-     camp: "インポスター",              // 陣営（インポスター / マッドメイト / クルーメイト / 第三陣営 / コンビネーション / 属性 / 幽霊役職）
-     mode: "両方",                      // 対応モード（両方 / ホストMOD / クライアントMOD）
-     color: "#ff4d4d",                  // 丸印などのシンボルカラー（#カラーコード）
-     descLines: [                       // 詳しい能力説明文（改行ごとにカンマ区切り）
-       "説明文の1行目です。",
-       "説明文の2行目です。"
-     ],
-     settingsList: [                    // ゲーム設定の表（不要なら [] 空配列でOK）
-       { name: "設定項目名", type: "text", text: "設定の詳細内容" }
-     ]
-   },
    ========================================================================== */
-
 const defaultRoles = [
   {
     id: "default-1",
@@ -2080,7 +2061,6 @@ const defaultRoles = [
       { name: "成功確率", type: "text", text: "キル成功の判定確率を設定します (例: 50%)" }
     ]
   }
-  // 🐾 新しい役職はここに追加できます！
 ];
 
 let customRolesList = defaultRoles;
@@ -2337,7 +2317,7 @@ async function moveRoleOrder(roleId, direction, event) {
 let activeRoleFilter = "all";
 let activeModeFilter = "all";
 let activeFromFilter = "all";
-let currentRoleSort = "custom"; // "custom", "name-asc", "name-desc"
+let currentRoleSort = "custom";
 
 function selectModeFilter(btn, modeName) {
   document.querySelectorAll(".mode-tab-btn").forEach(b => b.classList.remove("active"));
@@ -2391,7 +2371,6 @@ function campLabel(camp) {
   return camp;
 }
 
-// 役職一覧の表示（役職名の下にイントロ・fromバッジを表示）
 function renderRolesDisplay() {
   const container = document.getElementById("rolesListDisplay");
   if (!container) return;
@@ -2411,7 +2390,6 @@ function renderRolesDisplay() {
     return matchCamp && matchMode && matchFrom && matchSearch;
   });
 
-  // 🐾 50音順 (漢字含む) ソートの適用
   if (currentRoleSort === "name-asc") {
     filtered = filtered.slice().sort((a, b) => (a.name || "").localeCompare(b.name || "", 'ja'));
   } else if (currentRoleSort === "name-desc") {
@@ -2458,7 +2436,6 @@ function renderRolesDisplay() {
       fromBadge.className = "role-from-badge";
       fromBadge.innerHTML = formatFromBadgeHtml(r.from);
       
-      // 🐾 Fromごとの個別カラー適用
       const fColor = getFromColor(r.from);
       fromBadge.style.borderColor = fColor === '#ffffff' ? 'rgba(255, 255, 255, 0.4)' : `${fColor}55`;
       fromBadge.style.background = fColor === '#ffffff' ? 'rgba(255, 255, 255, 0.12)' : `${fColor}1a`;
@@ -2471,7 +2448,6 @@ function renderRolesDisplay() {
 
     infoWrap.appendChild(titleRow);
 
-    // イントロ文
     const introText = r.intro || (r.descLines && r.descLines[0]) || "";
     if (introText) {
       const introEl = document.createElement("div");
@@ -2485,7 +2461,6 @@ function renderRolesDisplay() {
     const right = document.createElement("div");
     right.style.cssText = "display: flex; align-items: center; gap: 6px;";
     
-    // 管理者モード中かつカスタム順の場合、上下移動ボタンを表示
     if (isAdmin) {
       if (currentRoleSort === "custom") {
         const upBtn = document.createElement("button");
@@ -2534,7 +2509,6 @@ function showRoleDetail(role) {
   const fromBadge = document.getElementById("detailRoleFromBadge");
   fromBadge.innerHTML = formatFromBadgeHtml(role.from || "Tora MOD");
   
-  // 🐾 詳細画面のバッジにもカラー適用
   const fColor = getFromColor(role.from);
   fromBadge.style.borderColor = fColor === '#ffffff' ? 'rgba(255, 255, 255, 0.4)' : `${fColor}55`;
   fromBadge.style.background = fColor === '#ffffff' ? 'rgba(255, 255, 255, 0.12)' : `${fColor}1a`;
@@ -2599,13 +2573,13 @@ function showRoleDetail(role) {
    📜【クレジット（移植したMOD＆役職一覧）の初期コード】
    ==========================================================================
    ■ 役職の追加・編集方法:
-     各MODブロックの下部にある:
+     各MODブロックの中にある:
        <ul class="credit-role-ul">
-         <li>役職名1</li>
-         <li>役職名2</li>
+         <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
+         <li>役職名</li>
        </ul>
      の中に <li>役職名</li> を自由に追加してください！
-     （役職がまだないMODは空欄で大丈夫です）
+     （役職を書いていないMODは自動で非表示になります）
    ========================================================================== */
 
 const defaultCreditsHtml = `
@@ -2618,11 +2592,7 @@ const defaultCreditsHtml = `
     <span class="credit-link-hint">Official Game</span>
   </div>
   <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
-    <li>エンジニア (公式)</li>
-    <li>科学者 (公式)</li>
-    <li>守護天使 (公式)</li>
-    <li>変身者 (公式)</li>
+    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
   </ul>
 </div>
 
@@ -2635,11 +2605,7 @@ const defaultCreditsHtml = `
     <span class="credit-link-hint">Link ↗</span>
   </div>
   <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
-    <li>ナイス猫又</li>
-    <li>イビル猫又</li>
-    <li>てるてる</li>
-    <li>マッドてるてる (名前は此方由来です)</li>
+    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
   </ul>
 </div>
 
@@ -2652,8 +2618,7 @@ const defaultCreditsHtml = `
     <span class="credit-link-hint">GitHub ↗</span>
   </div>
   <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
-    <!-- <li>役職名を追加</li> -->
+    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
   </ul>
 </div>
 
@@ -2666,8 +2631,7 @@ const defaultCreditsHtml = `
     <span class="credit-link-hint">GitHub ↗</span>
   </div>
   <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
-    <li>アサシンとマーリン</li>
+    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
   </ul>
 </div>
 
@@ -2680,8 +2644,7 @@ const defaultCreditsHtml = `
     <span class="credit-link-hint">GitHub ↗</span>
   </div>
   <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
-    <!-- <li>役職名を追加</li> -->
+    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
   </ul>
 </div>
 
@@ -2694,9 +2657,7 @@ const defaultCreditsHtml = `
     <span class="credit-link-hint">GitHub ↗</span>
   </div>
   <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
-    <li>ジャッカル (Dhalucard原案)</li>
-    <li>サイドキック (Dhalucard原案)</li>
+    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
   </ul>
 </div>
 
@@ -2709,8 +2670,7 @@ const defaultCreditsHtml = `
     <span class="credit-link-hint">GitHub ↗</span>
   </div>
   <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
-    <!-- <li>役職名を追加</li> -->
+    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
   </ul>
 </div>
 
@@ -2723,8 +2683,7 @@ const defaultCreditsHtml = `
     <span class="credit-link-hint">GitHub ↗</span>
   </div>
   <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
-    <!-- <li>役職名を追加</li> -->
+    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
   </ul>
 </div>
 
@@ -2737,8 +2696,7 @@ const defaultCreditsHtml = `
     <span class="credit-link-hint">GitHub ↗</span>
   </div>
   <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
-    <!-- <li>役職名を追加</li> -->
+    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
   </ul>
 </div>
 
@@ -2751,8 +2709,7 @@ const defaultCreditsHtml = `
     <span class="credit-link-hint">GitHub ↗</span>
   </div>
   <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
-    <!-- <li>役職名を追加</li> -->
+    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
   </ul>
 </div>
 
@@ -2765,8 +2722,7 @@ const defaultCreditsHtml = `
     <span class="credit-link-hint">GitHub ↗</span>
   </div>
   <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
-    <!-- <li>役職名を追加</li> -->
+    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
   </ul>
 </div>
 
@@ -2779,8 +2735,7 @@ const defaultCreditsHtml = `
     <span class="credit-link-hint">GitHub ↗</span>
   </div>
   <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
-    <!-- <li>役職名を追加</li> -->
+    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
   </ul>
 </div>
 
@@ -2793,8 +2748,7 @@ const defaultCreditsHtml = `
     <span class="credit-link-hint">GitHub ↗</span>
   </div>
   <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
-    <!-- <li>役職名を追加</li> -->
+    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
   </ul>
 </div>
 
@@ -2807,8 +2761,7 @@ const defaultCreditsHtml = `
     <span class="credit-link-hint">GitHub ↗</span>
   </div>
   <ul class="credit-role-ul">
-    <!-- ▼ 【役職を書く場所】ここに追加 ▼ -->
-    <li>シェリフ</li>
+    <!-- ▼ 【役職を書く場所】ここに <li>役職名</li> を追加 ▼ -->
   </ul>
 </div>
 `;
