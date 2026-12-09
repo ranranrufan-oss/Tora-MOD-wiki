@@ -142,7 +142,19 @@ h1 { font-size: 32px; margin: 0 0 6px 0; }
 .role-info-wrap { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
 .role-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .role-name-text { font-size: 16px; font-weight: bold; line-height: 1.3; }
-.role-intro-text { font-size: 13px; color: var(--sub); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 95%; }
+
+/* イントロの文字色を白色（#ffffff）に設定 */
+.role-intro-text {
+  font-size: 13px; color: #ffffff !important; line-height: 1.4;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 95%;
+}
+body.light .role-intro-text { color: #2a2621 !important; }
+
+#detailRoleIntro {
+  font-weight: bold; color: #ffffff !important;
+}
+body.light #detailRoleIntro { color: #2a2621 !important; }
+
 .role-from-badge { font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 8px; border: 1px solid rgba(221,187,153,0.35); background: rgba(221,187,153,0.16); color: #DDBB99; display: inline-flex; align-items: center; gap: 3px; }
 .role-order-btn, .credit-order-btn { background: var(--card-inner); border: 1px solid var(--border); color: var(--text); font-size: 11px; font-weight: bold; cursor: pointer; padding: 3px 6px; border-radius: 6px; }
 .role-order-btn:hover, .credit-order-btn:hover { color: #38bdf8; }
@@ -156,6 +168,15 @@ h1 { font-size: 32px; margin: 0 0 6px 0; }
 .settings-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
 .settings-table th, .settings-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); }
 .settings-table th { background: var(--card); width: 45%; }
+
+/* FAQ アコーディオン */
+.faq-item { background: var(--card-inner); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 12px; }
+.faq-question { padding: 16px; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; font-size: 15px; transition: background .15s; }
+.faq-question:hover { background: var(--hover); }
+.faq-arrow { color: var(--sub); transition: transform .2s ease; font-size: 12px; }
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+.faq-answer { display: none; padding: 0 16px 16px 16px; color: var(--sub); line-height: 1.7; font-size: 14px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.faq-item.open .faq-answer { display: block; }
 
 /* フォーム・UI共通 */
 .form-group { margin-bottom: 18px; }
@@ -204,7 +225,6 @@ h1 { font-size: 32px; margin: 0 0 6px 0; }
 .social-login-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; border-radius: 14px; font-size: 15px; font-weight: bold; cursor: pointer; border: 1px solid var(--border); }
 .social-login-btn.google { background: #ffffff; color: #3c4043; }
 .social-login-btn.github { background: #24292e; color: #ffffff; margin-top: 10px; }
-.social-icon { width: 18px; height: 18px; }
 .auth-divider { display: flex; align-items: center; margin: 16px 0; color: var(--sub); font-size: 13px; }
 .auth-divider::before, .auth-divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--border); }
 .auth-divider::before { margin-right: 12px; } .auth-divider::after { margin-left: 12px; }
@@ -402,12 +422,17 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
     <h1 data-ja="役職一覧" data-en="Role List">役職一覧</h1>
     <div class="subtitle"><span class="tora-text">Tora</span> MOD Roles</div>
 
-    <!-- 管理者枠 -->
+    <!-- 管理者枠 (隠し役職スイッチ追加) -->
     <div id="adminRoleAddBox" class="admin-custom-box" style="display: none;">
       <label class="form-label" id="adminRoleBoxTitle" style="color: #fbbf24;">[ADMIN] 役職の直接追加 / 編集</label>
       <input type="hidden" id="editingRoleId">
       <div class="form-row">
-        <input type="text" id="adminRoleName" class="form-input" placeholder="役職名">
+        <div>
+          <input type="text" id="adminRoleName" class="form-input" placeholder="役職名">
+          <label class="tag-check-label" style="font-size: 13px; color: #fbbf24; margin-top: 6px;">
+            <input type="checkbox" id="adminRoleSecret"> 隠し役職にする (検索された時のみ表示)
+          </label>
+        </div>
         <select id="adminRoleCamp" class="form-select" onchange="handleAdminCampChange(this.value)">
           <option value="インポスター">インポスター</option><option value="マッドメイト">マッドメイト</option><option value="クルーメイト">クルーメイト</option>
           <option value="第三陣営">第三陣営</option><option value="コンビネーション">コンビネーション</option><option value="属性">属性</option><option value="幽霊役職">幽霊役職</option>
@@ -448,7 +473,7 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
     <section class="search-container">
       <div class="search-box-wrapper">
         <svg class="search-icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="text" id="roleSearchInput" class="search-input" placeholder="役職名、能力、または「トラ」「泰然」で検索..." oninput="renderRolesDisplay()">
+        <input type="text" id="roleSearchInput" class="search-input" placeholder="役職名や能力で検索..." oninput="renderRolesDisplay()">
       </div>
       <div class="mode-tabs">
         <button type="button" class="mode-tab-btn active" onclick="selectModeFilter(this, 'all')">すべて</button>
@@ -494,7 +519,7 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
       <div id="detailRoleFromBadgesWrap" style="display: inline-flex; gap: 6px; flex-wrap: wrap;"></div>
       <div id="detailRoleTagsWrap" style="display: inline-flex; gap: 6px; flex-wrap: wrap;"></div>
     </div>
-    <div id="detailIntroSection"><div class="detail-section-title">概要 (Intro)</div><div class="detail-plain-text" id="detailRoleIntro" style="font-weight: bold; color: #DDBB99;"></div></div>
+    <div id="detailIntroSection"><div class="detail-section-title">概要 (Intro)</div><div class="detail-plain-text" id="detailRoleIntro"></div></div>
     <div class="detail-section-title">陣営</div><div class="detail-plain-text" id="detailRoleCamp"></div>
     <div class="detail-section-title">タグ</div><div class="detail-plain-text" id="detailRoleTagsText"></div>
     <div class="detail-section-title">移植元 (From)</div><div class="detail-plain-text" id="detailRoleFrom"></div>
@@ -650,18 +675,38 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
     </section>
   </div>
 
-  <!-- ⑦ FAQ -->
+  <!-- ⑦ FAQ (回答完全復元) -->
   <div id="page-faq" class="page-view">
     <h1 data-ja="よくある質問 (FAQ)" data-en="FAQ">よくある質問 (FAQ)</h1><div class="subtitle">FAQ</div>
     <section class="info-card">
+      <p style="margin-bottom: 20px;">よくある質問やトラブルの対処法です。タップすると回答が開きます。</p>
       <div class="faq-list">
-        <div class="custom-card" style="border-left-color: #38bdf8; cursor: pointer;" onclick="this.querySelector('.faq-ans').classList.toggle('show')">
-          <div style="font-weight: bold;">🐾 Q. MOD未導入のフレンドも参加できますか？</div>
-          <div class="faq-ans" style="display:none; color: var(--sub); margin-top: 8px; line-height: 1.6;">ホストMODモードであれば、ホスト1人だけがPCでMODを入れていればスマホ・Switch勢もそのまま参加可能です！</div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>🐾 Q. MODを入れていないフレンドも参加できますか？</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            ホストMODモードで部屋が立てられている場合は、部屋主（ホスト）だけがPCでMODを入れていれば、他の参加者はMODなし（スマホやSwitchなど）でも参加可能です！クライアント専用機能を使う場合は全員の導入が必要です。
+          </div>
         </div>
-        <div class="custom-card" style="border-left-color: #38bdf8; cursor: pointer;" onclick="this.querySelector('.faq-ans').classList.toggle('show')">
-          <div style="font-weight: bold;">🐾 Q. 画面が真っ暗になる・起動しない</div>
-          <div class="faq-ans" style="display:none; color: var(--sub); margin-top: 8px; line-height: 1.6;">Among Us本体とMODの対応バージョンを確認してください。初回起動時は1〜2分黒画面が続くことがあります。</div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>🐾 Q. 起動時に画面が真っ暗になる・クラッシュします</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            Among Us本体のバージョンとMODの対応バージョンが合っていない可能性があります。初回の起動時は1〜2分黒画面が続くことがあるため少しお待ちください。
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>🐾 Q. 公式サーバーでBANされる心配はありますか？</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            プライベートマッチ（非公開部屋）で遊ぶ分には問題ありません。必ず身内やカスタムマッチで遊んでください。
+          </div>
         </div>
       </div>
     </section>
@@ -776,7 +821,7 @@ const CREDIT_MODS = [
 let extraCreditsRoles = {};
 try { const c = JSON.parse(store.get("tora-extra-credits") || "null"); if (c) extraCreditsRoles = c; } catch(e){}
 
-/* 隠し役職 & 初期役職 */
+/* 隠し役職（トラくんと泰然） */
 const SECRET_ROLE = {
   id: "secret-tora-taizen", name: "トラくんと泰然 (トラくん、泰然)", camp: "コンビネーション", from: "Tora MOD",
   intro: "いつも一緒の茶白猫トラくんと相棒の泰然。二人で協力して生き残る秘密のコンビネーション役職🐾",
@@ -793,10 +838,11 @@ let customRolesList = [
   {
     id: "default-1", name: "イビルギャンブラー", from: "Tora MOD",
     intro: "キルするたびに成功判定を行い、成功・失敗に応じたキルクールへ変動する。",
-    camp: "インポスター", mode: "両方", color: "#ff4d4d", tags: ["キル", "単独"],
+    camp: "インポスター", mode: "両方", color: "#ff4d4d", tags: ["キル", "単独"], secret: false,
     descLines: ["キルするたびに成功判定を行い、キルクールが変動します。"],
     settingsList: [{ name: "成功時のキルクール", type: "text", text: "10秒" }, { name: "失敗時のキルクール", type: "text", text: "45秒" }]
-  }
+  },
+  SECRET_ROLE
 ];
 try { const c = JSON.parse(store.get("tora-roles-cache") || "null"); if (Array.isArray(c)) customRolesList = c; } catch(e){}
 
@@ -947,17 +993,18 @@ function unpackRole(r) {
     try { meta = JSON.parse(lines[0].slice(ROLE_META.length)) || {}; } catch(e){}
     lines.shift();
   }
-  return { ...r, from: r.from || meta.from, intro: r.intro || meta.intro, color: r.color || meta.color, tags: r.tags || meta.tags || [], descLines: lines };
+  return { ...r, from: r.from || meta.from, intro: r.intro || meta.intro, color: r.color || meta.color, tags: r.tags || meta.tags || [], secret: (r.secret !== undefined ? r.secret : meta.secret) || false, descLines: lines };
 }
 function packRole(r) {
   const lines = (r.descLines||[]).filter(l => !(typeof l === 'string' && l.startsWith(ROLE_META)));
-  return { ...r, descLines: [ROLE_META + JSON.stringify({ from: r.from, intro: r.intro, color: r.color, tags: r.tags }), ...lines] };
+  return { ...r, descLines: [ROLE_META + JSON.stringify({ from: r.from, intro: r.intro, color: r.color, tags: r.tags, secret: r.secret }), ...lines] };
 }
 
 async function fetchServerRoles() {
   const r = await api("GET", "api/roles");
   if (r.ok && Array.isArray(r.data)) {
     customRolesList = r.data.map(unpackRole);
+    if (!customRolesList.some(x => x.id === SECRET_ROLE.id)) customRolesList.push(SECRET_ROLE);
     store.set("tora-roles-cache", JSON.stringify(customRolesList));
     renderRolesDisplay(); renderCreditsDisplay(); handleRouteHash();
   }
@@ -975,6 +1022,7 @@ async function saveRoleDirectlyByAdmin() {
   const fromList = [$("adminRoleFrom1").value, $("adminRoleFrom2").value].filter(Boolean);
   const from = fromList.join(", ") || "Tora MOD";
   const tags = Array.from($$("#adminRoleTagsGroup input:checked")).map(c => c.value);
+  const secret = $("adminRoleSecret").checked;
   const intro = $("adminRoleIntro").value.trim(), mode = $("adminRoleMode").value;
   const color = $("adminRoleColor").value, desc = $("adminRoleDesc").value.trim();
   if (!name || !desc) return alert("役職名と説明を入力してください");
@@ -983,9 +1031,9 @@ async function saveRoleDirectlyByAdmin() {
   const descLines = desc.split("\n").filter(l => l.trim() !== "");
   let next = customRolesList.slice();
   if (editId) {
-    next = next.map(r => r.id === editId ? { ...r, name, camp, from, intro, mode, color, tags, descLines, settingsList } : r);
+    next = next.map(r => r.id === editId ? { ...r, name, camp, from, intro, mode, color, tags, secret, descLines, settingsList } : r);
   } else {
-    next.push({ id: `role-${Date.now()}`, name, camp, from, intro, mode, color, tags, descLines, settingsList });
+    next.push({ id: `role-${Date.now()}`, name, camp, from, intro, mode, color, tags, secret, descLines, settingsList });
   }
   await saveRolesToServer(next);
   cancelRoleEdit();
@@ -996,6 +1044,7 @@ function editRoleByAdmin(id) {
   const r = customRolesList.find(x => x.id === id); if (!r) return;
   $("editingRoleId").value = r.id;
   $("adminRoleName").value = r.name;
+  $("adminRoleSecret").checked = !!r.secret;
   $("adminRoleCamp").value = r.camp;
   const froms = (r.from || "Tora MOD").split(",").map(s => s.trim());
   $("adminRoleFrom1").value = froms[0] || "Tora MOD";
@@ -1015,7 +1064,8 @@ function editRoleByAdmin(id) {
 
 function cancelRoleEdit() {
   $("editingRoleId").value = ""; $("adminRoleName").value = ""; $("adminRoleIntro").value = "";
-  $("adminRoleDesc").value = ""; $("adminSettingItemsContainer").innerHTML = "";
+  $("adminRoleDesc").value = ""; $("adminRoleSecret").checked = false;
+  $("adminSettingItemsContainer").innerHTML = "";
   $$("#adminRoleTagsGroup input").forEach(c => c.checked = false);
   $("adminRoleBoxTitle").textContent = "[ADMIN] 役職の直接追加 / 編集";
   $("adminRoleCancelBtn").style.display = "none";
@@ -1212,18 +1262,17 @@ function createTagBadges(tags) {
   });
 }
 
-/* 役職一覧描画 */
+/* 役職一覧描画 (隠し役職は検索時のみ表示) */
 let activeRoleFilter = "all", activeTagFilter = "all", activeModeFilter = "all", activeFromFilter = "all", currentRoleSort = "custom";
 
 function renderRolesDisplay() {
   const container = $("rolesListDisplay"); if (!container) return;
   const q = $("roleSearchInput").value.toLowerCase().trim();
-  const isSecret = (q.includes("トラ") || q.includes("泰然") || q.includes("tora") || q.includes("taizen"));
-  
-  let list = customRolesList.slice();
-  if (isSecret && !list.some(r => r.id === SECRET_ROLE.id)) list.unshift(SECRET_ROLE);
 
-  let filtered = list.filter(r => {
+  let filtered = customRolesList.filter(r => {
+    // 隠し役職は検索ワードがない場合は絶対に表示しない
+    if (r.secret && !q) return false;
+
     return (activeRoleFilter === "all" || (r.camp||"").includes(activeRoleFilter)) &&
            (activeModeFilter === "all" || r.mode === activeModeFilter || r.mode === "両方") &&
            (activeFromFilter === "all" || (r.from||"").toLowerCase().includes(activeFromFilter.toLowerCase())) &&
@@ -1302,7 +1351,7 @@ function handleRouteHash() {
   const [route, param] = hash.split("/");
   if (route === 'role' && param) {
     const val = decodeURIComponent(param);
-    const r = customRolesList.find(x => x.id === val || x.name === val) || (val.includes("トラ") || val.includes("泰然") ? SECRET_ROLE : null);
+    const r = customRolesList.find(x => x.id === val || x.name === val);
     if (r) return showRoleDetailInternal(r);
     return showPageInternal('roles');
   }
@@ -1335,6 +1384,11 @@ function selectFromFilter(val) { activeFromFilter = val; renderRolesDisplay(); }
 function changeRoleSort(val) { currentRoleSort = val; renderRolesDisplay(); }
 function handleAdminCampChange(c) { $("adminRoleColor").value = defaultCampColors[c] || "#ff4d4d"; $("adminColorPreviewDot").style.background = $("adminRoleColor").value; }
 function updateAdminColorPreview(v) { $("adminColorPreviewDot").style.background = v; }
+
+/* FAQ 開閉 */
+function toggleFaq(item) {
+  item.classList.toggle("open");
+}
 
 /* 放置茶白猫 */
 let idleTimer = null, idleCatState = 'idle', catAnimReq = null;
@@ -1415,16 +1469,14 @@ function handleGlobalSearch(q) {
   q = (q||"").toLowerCase().trim();
   const c = $("globalSearchResults"); if (!q) return c.innerHTML = '<p style="text-align:center;color:var(--sub);font-size:13px;">キーワードを入力してください</p>';
   let res = [];
-  let list = customRolesList.slice();
-  if (q.includes("トラ") || q.includes("泰然") || q.includes("tora") || q.includes("taizen")) list.unshift(SECRET_ROLE);
-  list.forEach(r => {
+  customRolesList.forEach(r => {
     if (r.name.toLowerCase().includes(q) || (r.intro||"").toLowerCase().includes(q) || (r.tags||[]).some(t=>t.includes(q))) {
       res.push({ title: r.name, desc: `${r.camp} | ${r.from||"Tora MOD"} - ${r.intro||""}`, role: r });
     }
   });
   if (!res.length) return c.innerHTML = '<p style="text-align:center;color:var(--sub);font-size:13px;">見つかりませんでした</p>';
   c.innerHTML = res.slice(0, 8).map(item => `
-    <div class="search-result-item" onclick="closeModal('globalSearchModal'); showRoleDetail(customRolesList.find(x=>x.id==='${item.role.id}')||SECRET_ROLE)">
+    <div class="search-result-item" onclick="closeModal('globalSearchModal'); showRoleDetail(customRolesList.find(x=>x.id==='${item.role.id}'))">
       <div><div style="font-weight:bold; font-size:14px;">${item.title}</div><div style="font-size:12px; color:var(--sub);">${item.desc}</div></div>
       <span style="font-size:11px; padding:2px 6px; border-radius:6px; background:var(--card); color:var(--sub);">役職</span>
     </div>`).join("");
