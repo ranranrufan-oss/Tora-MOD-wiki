@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tora MOD Wiki 🐾</title>
 
-<!-- Firebase SDK (compat版) -->
+<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics-compat.js"></script>
@@ -231,7 +231,7 @@ h1 { font-size: 32px; margin: 0 0 6px 0; }
 .search-results-list { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .search-result-item { padding: 10px 12px; border-radius: 12px; background: var(--card-inner); border: 1px solid var(--border); cursor: pointer; text-decoration: none; color: var(--text); display: flex; justify-content: space-between; align-items: center; }
 
-/* クレジットブロック */
+/* クレジット */
 .credit-accent-box { border-left: 5px solid var(--c-tora); padding-left: 14px; margin-bottom: 20px; }
 .credit-item-block { margin-bottom: 16px; padding: 14px 18px; background: var(--card-inner); border: 1px solid var(--border); border-radius: 14px; }
 .credit-mod-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -756,35 +756,25 @@ const FROM_COLORS = {
   "The Other Roles": "#ff1111", "Tora MOD": "#DDBB99"
 };
 
-/* Firebase設定 */
-const firebaseConfig = {
-  apiKey: "AIzaSyDiThg32o02F9nxHl6lmDpc8SUCUQlhqms",
-  authDomain: "tora-mod-wiki.firebaseapp.com",
-  projectId: "tora-mod-wiki",
-  storageBucket: "tora-mod-wiki.firebasestorage.app",
-  messagingSenderId: "1000832406147", appId: "1:1000832406147:web:fcadb28a2debea115041b6"
-};
-let authInstance = null, currentUser = null;
-try {
-  firebase.initializeApp(firebaseConfig);
-  authInstance = firebase.auth();
-  authInstance.onAuthStateChanged(u => { currentUser = u; updateAuthUI(u); });
-} catch(e) {}
-
-/* Bot 連携 */
-const BOT_SERVER_URL = (store.get("tora-bot-url-override") || "https://discord-bot-z6cl.onrender.com/").replace(/\/+$/, "") + "/";
-let adminKey = store.get("tora-admin-key") || "", isAdmin = !!adminKey, isPaused = false, announcementText = "";
-
-async function api(method, p, body) {
-  const headers = body !== undefined ? { "Content-Type": "application/json" } : {};
-  if (adminKey) headers["x-admin-key"] = adminKey;
-  try {
-    const res = await fetch(BOT_SERVER_URL + p.replace(/^\/+/, ""), { method, headers, body: body && JSON.stringify(body) });
-    let data = null; try { data = await res.json(); } catch(e){}
-    if (res.status === 401 && adminKey) { adminKey = ""; isAdmin = false; store.remove("tora-admin-key"); updateAdminUI(); }
-    return { ok: res.ok, status: res.status, data };
-  } catch(e) { return { ok: false }; }
-}
+/* クレジット初期マスタ */
+const CREDIT_MODS = [
+  { id: "Among Us", name: "Among Us (公式 / Innersloth)", color: "#ffffff", url: "https://innersloth.com/gameAmongUs.php" },
+  { id: "au.libhalt.net", name: "au.libhalt.net (au.)", color: "#ffffff", url: "" },
+  { id: "Nebula on the Ship", name: "Nebula on the Ship (Nos)", color: "#ffffff", url: "https://github.com/Dolly1016/Nebula" },
+  { id: "Extreme Roles", name: "Extreme Roles (EXR)", color: "#ffffff", url: "https://github.com/yukieiji/ExtremeRoles" },
+  { id: "SuperNewRoles", name: '<span style="color:#ff8800;">Super</span><span style="color:#ff2222;">New</span><span style="color:#00e600;">Roles</span>', color: "#ff2020", url: "https://github.com/ykundesu/SuperNewRoles" },
+  { id: "The Other Roles", name: "The Other Roles (TOR)", color: "#ff1111", url: "https://github.com/Eisbison/TheOtherRoles" },
+  { id: "The Other Roles: GM Edition", name: "The Other Roles: GM Edition", color: "#ff1111", url: "https://github.com/GMIA-Nexus/TheOtherRolesGMIA" },
+  { id: "Town of Host", name: "Town of Host (TOH)", color: "#00f0ff", url: "https://github.com/tukasa0001/TownOfHost" },
+  { id: "Town Of Host K", name: "Town Of Host K (TOHK)", color: "#00f0ff", url: "https://github.com/KYMario/TownOfHost-K" },
+  { id: "Town Of Host Y", name: "Town Of Host Y", color: "#00f0ff", url: "https://github.com/Yumenopai/TownOfHost_Y" },
+  { id: "Town Of Host PKO", name: "Town Of Host PKO (TOH-PKO)", color: "#ff7a00", url: "https://github.com/satokazoku/TownOfHost-Pko" },
+  { id: "Town of Us", name: "Town of Us (TOU)", color: "#e59400", url: "https://github.com/eDonnes124/Town-Of-Us-R" },
+  { id: "Uchu addon", name: "Uchu addon", color: "#0066ff", url: "https://github.com/TeamUchuaddon/UchuAddon" },
+  { id: "Sheriff Mod", name: "Sheriff Mod", color: "#f3ba42", url: "https://github.com/Woodi-dev/Among-Us-Sheriff-Mod" }
+];
+let extraCreditsRoles = {};
+try { const c = JSON.parse(store.get("tora-extra-credits") || "null"); if (c) extraCreditsRoles = c; } catch(e){}
 
 /* 隠し役職 & 初期役職 */
 const SECRET_ROLE = {
@@ -810,7 +800,395 @@ let customRolesList = [
 ];
 try { const c = JSON.parse(store.get("tora-roles-cache") || "null"); if (Array.isArray(c)) customRolesList = c; } catch(e){}
 
-/* 役職バッジ生成 */
+/* Firebase設定 & ログイン */
+let authInstance = null, currentUser = null, authCurrentTab = 'login';
+try {
+  firebase.initializeApp({
+    apiKey: "AIzaSyDiThg32o02F9nxHl6lmDpc8SUCUQlhqms", authDomain: "tora-mod-wiki.firebaseapp.com",
+    projectId: "tora-mod-wiki", storageBucket: "tora-mod-wiki.firebasestorage.app",
+    messagingSenderId: "1000832406147", appId: "1:1000832406147:web:fcadb28a2debea115041b6"
+  });
+  authInstance = firebase.auth();
+  authInstance.onAuthStateChanged(u => { currentUser = u; updateAuthUI(u); });
+} catch(e) {}
+
+function openAuthModal() { $("authModal").classList.add("show"); $("authStatusMsg").style.display = "none"; }
+function switchAuthTab(tab) {
+  authCurrentTab = tab;
+  $("authTabLogin").classList.toggle("active", tab === 'login');
+  $("authTabSignup").classList.toggle("active", tab === 'signup');
+  $("signupNameGroup").style.display = tab === 'signup' ? 'block' : 'none';
+  $("authModalTitle").textContent = tab === 'signup' ? "新規登録" : "ログイン";
+  $("emailAuthSubmitBtn").textContent = tab === 'signup' ? "アカウントを作成 🐾" : "ログイン 🐾";
+}
+function updateAuthUI(user) {
+  $("sidebarGuestBox").style.display = user ? "none" : "block";
+  $("sidebarUserBox").style.display = user ? "flex" : "none";
+  if (user) {
+    $("sidebarUserName").textContent = user.displayName || user.email.split("@")[0];
+    $("sidebarUserEmail").textContent = user.email || "";
+    $("sidebarUserAvatar").innerHTML = user.photoURL ? `<img src="${user.photoURL}" style="width:100%;height:100%;">` : "U";
+  }
+}
+async function handleGoogleSignIn() {
+  try { await authInstance.signInWithPopup(new firebase.auth.GoogleAuthProvider()); closeModal('authModal'); }
+  catch(e) { showAuthStatus(e.message); }
+}
+async function handleGitHubSignIn() {
+  try { await authInstance.signInWithPopup(new firebase.auth.GithubAuthProvider()); closeModal('authModal'); }
+  catch(e) { showAuthStatus(e.message); }
+}
+async function handleEmailAuthSubmit(e) {
+  e.preventDefault();
+  const email = $("authEmail").value.trim(), pass = $("authPassword").value, name = $("authDisplayName").value.trim();
+  try {
+    if (authCurrentTab === 'signup') {
+      const res = await authInstance.createUserWithEmailAndPassword(email, pass);
+      if (name && res.user) await res.user.updateProfile({ displayName: name });
+    } else {
+      await authInstance.signInWithEmailAndPassword(email, pass);
+    }
+    closeModal('authModal');
+  } catch(err) { showAuthStatus(err.message); }
+}
+async function handlePasswordReset() {
+  const email = $("authEmail").value.trim();
+  if (!email) return alert("メールアドレスを入力してください");
+  try { await authInstance.sendPasswordResetEmail(email); alert("再設定メールを送信しました！"); } catch(e) { alert(e.message); }
+}
+async function handleUserSignOut() {
+  if (confirm("ログアウトしますか？")) { await authInstance.signOut(); updateAuthUI(null); }
+}
+function showAuthStatus(msg) {
+  const el = $("authStatusMsg"); el.textContent = msg; el.className = "form-status error"; el.style.display = "block";
+}
+
+/* Bot 連携 & 管理機能 */
+const BOT_SERVER_URL = (store.get("tora-bot-url-override") || "https://discord-bot-z6cl.onrender.com/").replace(/\/+$/, "") + "/";
+let adminKey = store.get("tora-admin-key") || "", isAdmin = !!adminKey, isPaused = false, announcementText = "";
+let menuSecretTapCount = 0, menuSecretTimeout;
+
+async function api(method, p, body) {
+  const headers = body !== undefined ? { "Content-Type": "application/json" } : {};
+  if (adminKey) headers["x-admin-key"] = adminKey;
+  try {
+    const res = await fetch(BOT_SERVER_URL + p.replace(/^\/+/, ""), { method, headers, body: body && JSON.stringify(body) });
+    let data = null; try { data = await res.json(); } catch(e){}
+    if (res.status === 401 && adminKey) { adminKey = ""; isAdmin = false; store.remove("tora-admin-key"); updateAdminUI(); }
+    return { ok: res.ok, status: res.status, data };
+  } catch(e) { return { ok: false }; }
+}
+
+function updateAdminUI() {
+  $("adminBadge").style.display = isAdmin ? "inline-block" : "none";
+  $("adminBugAddSection").style.display = isAdmin ? "block" : "none";
+  $("adminAnnouncementBox").style.display = isAdmin ? "block" : "none";
+  $("adminRoleAddBox").style.display = isAdmin ? "block" : "none";
+  $("adminRemoveBannerBtn").style.display = isAdmin ? "block" : "none";
+  
+  $("adminPauseStatusText").textContent = isPaused ? "受付状態: 一時停止中 ⚠️" : "受付状態: 受付中";
+  $("adminPauseToggleBtn").textContent = isPaused ? "受付を再開する" : "受付を一時停止する";
+  $("adminPauseToggleBtn").className = isPaused ? "submit-btn admin" : "submit-btn danger";
+
+  $("suggestPauseAlert").style.display = (isPaused && !isAdmin) ? "block" : "none";
+  $("bugPauseAlert").style.display = (isPaused && !isAdmin) ? "block" : "none";
+  $("submitBtn").disabled = (isPaused && !isAdmin);
+  $("bugSubmitBtn").disabled = (isPaused && !isAdmin);
+
+  renderRolesDisplay();
+  renderCreditsDisplay();
+}
+
+async function handleMenuSecretTap() {
+  menuSecretTapCount++; clearTimeout(menuSecretTimeout);
+  menuSecretTimeout = setTimeout(() => { menuSecretTapCount = 0; }, 3500);
+  if (menuSecretTapCount < 10) return;
+  menuSecretTapCount = 0;
+  if (isAdmin) {
+    if (confirm("管理者モードを解除しますか？")) {
+      isAdmin = false; adminKey = ""; store.remove("tora-admin-key"); updateAdminUI();
+    }
+    return;
+  }
+  const k = prompt("管理者キーを入力してください:"); if (!k) return;
+  const res = await api("POST", "api/admin/verify", { key: k });
+  if (res.ok) {
+    adminKey = k; isAdmin = true; store.set("tora-admin-key", k); updateAdminUI();
+    alert("🎉 管理者モードを有効化しました！");
+  } else alert("管理者キーが正しくありません。");
+}
+
+async function setAnnouncement() {
+  const text = $("adminNoticeInput").value.trim(); if (!text) return;
+  const r = await api("PUT", "api/settings", { announcement: text });
+  if (r.ok) { announcementText = text; loadAnnouncement(); alert("掲載しました！"); }
+}
+async function removeAnnouncement() {
+  if (!confirm("お知らせを削除しますか？")) return;
+  const r = await api("PUT", "api/settings", { announcement: "" });
+  if (r.ok) { announcementText = ""; loadAnnouncement(); $("adminNoticeInput").value = ""; }
+}
+function loadAnnouncement() {
+  $("announcementText").textContent = announcementText;
+  $("announcementBanner").style.display = announcementText ? "flex" : "none";
+}
+async function toggleSubmissionPause() {
+  const next = !isPaused;
+  const r = await api("PUT", "api/settings", { paused: next });
+  if (r.ok) { isPaused = next; updateAdminUI(); alert(isPaused ? "一時停止しました" : "再開しました"); }
+}
+
+/* 役職管理・追加・編集 */
+const ROLE_META = "[[tora-meta]]";
+function unpackRole(r) {
+  const lines = Array.isArray(r.descLines) ? r.descLines.slice() : [];
+  let meta = {};
+  if (lines[0] && typeof lines[0] === "string" && lines[0].startsWith(ROLE_META)) {
+    try { meta = JSON.parse(lines[0].slice(ROLE_META.length)) || {}; } catch(e){}
+    lines.shift();
+  }
+  return { ...r, from: r.from || meta.from, intro: r.intro || meta.intro, color: r.color || meta.color, tags: r.tags || meta.tags || [], descLines: lines };
+}
+function packRole(r) {
+  const lines = (r.descLines||[]).filter(l => !(typeof l === 'string' && l.startsWith(ROLE_META)));
+  return { ...r, descLines: [ROLE_META + JSON.stringify({ from: r.from, intro: r.intro, color: r.color, tags: r.tags }), ...lines] };
+}
+
+async function fetchServerRoles() {
+  const r = await api("GET", "api/roles");
+  if (r.ok && Array.isArray(r.data)) {
+    customRolesList = r.data.map(unpackRole);
+    store.set("tora-roles-cache", JSON.stringify(customRolesList));
+    renderRolesDisplay(); renderCreditsDisplay(); handleRouteHash();
+  }
+}
+async function saveRolesToServer(next) {
+  customRolesList = next;
+  store.set("tora-roles-cache", JSON.stringify(next));
+  renderRolesDisplay(); renderCreditsDisplay();
+  await api("PUT", "api/roles", next.map(packRole));
+}
+
+async function saveRoleDirectlyByAdmin() {
+  if (!isAdmin) return;
+  const editId = $("editingRoleId").value, name = $("adminRoleName").value.trim(), camp = $("adminRoleCamp").value;
+  const fromList = [$("adminRoleFrom1").value, $("adminRoleFrom2").value].filter(Boolean);
+  const from = fromList.join(", ") || "Tora MOD";
+  const tags = Array.from($$("#adminRoleTagsGroup input:checked")).map(c => c.value);
+  const intro = $("adminRoleIntro").value.trim(), mode = $("adminRoleMode").value;
+  const color = $("adminRoleColor").value, desc = $("adminRoleDesc").value.trim();
+  if (!name || !desc) return alert("役職名と説明を入力してください");
+
+  const settingsList = collectSettings("adminSettingItemsContainer");
+  const descLines = desc.split("\n").filter(l => l.trim() !== "");
+  let next = customRolesList.slice();
+  if (editId) {
+    next = next.map(r => r.id === editId ? { ...r, name, camp, from, intro, mode, color, tags, descLines, settingsList } : r);
+  } else {
+    next.push({ id: `role-${Date.now()}`, name, camp, from, intro, mode, color, tags, descLines, settingsList });
+  }
+  await saveRolesToServer(next);
+  cancelRoleEdit();
+  alert("保存しました！");
+}
+
+function editRoleByAdmin(id) {
+  const r = customRolesList.find(x => x.id === id); if (!r) return;
+  $("editingRoleId").value = r.id;
+  $("adminRoleName").value = r.name;
+  $("adminRoleCamp").value = r.camp;
+  const froms = (r.from || "Tora MOD").split(",").map(s => s.trim());
+  $("adminRoleFrom1").value = froms[0] || "Tora MOD";
+  $("adminRoleFrom2").value = froms[1] || "";
+  $$("#adminRoleTagsGroup input").forEach(c => c.checked = (r.tags||[]).includes(c.value));
+  $("adminRoleIntro").value = r.intro || "";
+  $("adminRoleMode").value = r.mode || "両方";
+  $("adminRoleColor").value = r.color || "#ff4d4d";
+  $("adminColorPreviewDot").style.background = $("adminRoleColor").value;
+  $("adminRoleDesc").value = (r.descLines||[]).join("\n");
+  $("adminSettingItemsContainer").innerHTML = "";
+  (r.settingsList||[]).forEach(s => createSettingCard("adminSettingItemsContainer", s));
+  $("adminRoleBoxTitle").textContent = `[ADMIN] 編集: ${r.name}`;
+  $("adminRoleCancelBtn").style.display = "inline-block";
+  $("adminRoleAddBox").scrollIntoView({ behavior: 'smooth' });
+}
+
+function cancelRoleEdit() {
+  $("editingRoleId").value = ""; $("adminRoleName").value = ""; $("adminRoleIntro").value = "";
+  $("adminRoleDesc").value = ""; $("adminSettingItemsContainer").innerHTML = "";
+  $$("#adminRoleTagsGroup input").forEach(c => c.checked = false);
+  $("adminRoleBoxTitle").textContent = "[ADMIN] 役職の直接追加 / 編集";
+  $("adminRoleCancelBtn").style.display = "none";
+}
+
+async function deleteRoleDirectly(id) {
+  if (!confirm("削除しますか？")) return;
+  await saveRolesToServer(customRolesList.filter(r => r.id !== id));
+}
+
+/* 役職提案 */
+let currentProposalType = 'role';
+function switchProposalType(t) {
+  currentProposalType = t;
+  $("btnTypeRole").classList.toggle("active", t === 'role');
+  $("btnTypePort").classList.toggle("active", t === 'port');
+  $("originModGroup").style.display = t === 'port' ? 'block' : 'none';
+}
+function toggleCustomOriginInput(idx) {
+  const s = $(`originModSelect${idx}`), inp = $(`originModName${idx}`);
+  inp.style.display = s.value === "その他" ? "block" : "none";
+}
+function handleCampChange(camp) {
+  $("suggestRoleColor").value = defaultCampColors[camp] || "#ff4d4d";
+  const isCombi = camp === "コンビネーション";
+  $("normalRoleGroup").style.display = isCombi ? "none" : "block";
+  $("combiRole1Group").style.display = isCombi ? "block" : "none";
+  $("combiRole2Group").style.display = isCombi ? "block" : "none";
+  $("winConditionGroup").style.display = camp === "第三陣営" ? "block" : "none";
+  if (isCombi) handleCombiCampChange();
+}
+function handleCombiCampChange() {
+  $("combiWin1Group").style.display = $("combiCamp1").value === "第三陣営" ? "block" : "none";
+  $("combiWin2Group").style.display = $("combiCamp2").value === "第三陣営" ? "block" : "none";
+}
+
+async function handleSuggestSubmit(e) {
+  e.preventDefault();
+  if (isPaused && !isAdmin) return alert("現在受付を一時停止しています");
+  const btn = $("submitBtn"); btn.disabled = true; btn.textContent = "送信中...";
+  const camp = $("roleCamp").value;
+  let origin = "";
+  if (currentProposalType === 'port') {
+    const s1 = $("originModSelect1").value, o1 = s1 === "その他" ? $("originModName1").value : s1;
+    const s2 = $("originModSelect2").value, o2 = s2 && s2 !== "その他" ? s2 : $("originModName2").value;
+    origin = [o1, o2].filter(Boolean).join(", ");
+  }
+  const payload = {
+    type: currentProposalType, mode: $("modMode").value, camp, color: $("suggestRoleColor").value,
+    origin, tags: Array.from($$("#suggestRoleTagsGroup input:checked")).map(c => c.value),
+    intro: $("roleIntro").value.trim(), desc: $("roleDesc").value.trim(),
+    settings: collectSettings("settingItemsContainer")
+  };
+  if (camp === "コンビネーション") {
+    payload.combi = [
+      { camp: $("combiCamp1").value, name: $("combiRoleName1").value, nameEn: $("combiRoleNameEn1").value, win: $("combiWin1").value },
+      { camp: $("combiCamp2").value, name: $("combiRoleName2").value, nameEn: $("combiRoleNameEn2").value, win: $("combiWin2").value }
+    ];
+  } else {
+    payload.name = $("roleName").value; payload.nameEn = $("roleNameEn").value;
+    if (camp === "第三陣営") payload.win = $("winCondition").value;
+  }
+  const r = await api("POST", "api/suggest", payload);
+  if (r.ok) {
+    $("formStatus").style.display = "block"; $("formStatus").className = "form-status success";
+    $("roleSuggestForm").reset(); $("settingItemsContainer").innerHTML = "";
+  } else alert("送信に失敗しました");
+  btn.disabled = false; btn.textContent = "提案する 🐾";
+}
+
+/* バグ報告 & 一覧 */
+let loadedBugs = [];
+function handleFileSelected(input) {
+  const f = input.files && input.files[0];
+  $("selectedFileName").textContent = f ? `選択中: ${f.name}` : "";
+  $("selectedFileName").style.display = f ? "block" : "none";
+}
+async function handleBugSubmit(e) {
+  e.preventDefault();
+  if (isPaused && !isAdmin) return alert("現在受付を一時停止しています");
+  const btn = $("bugSubmitBtn"); btn.disabled = true; btn.textContent = "送信中...";
+  const file = $("bugLogFile").files[0];
+  let log = ""; if (file) try { log = await file.text(); } catch(e){}
+  const r = await api("POST", "api/bug", {
+    match: $("bugMatch").value, turn: $("bugTurn").value, desc: $("bugDesc").value, log, logName: file ? file.name : ""
+  });
+  if (r.ok) {
+    $("bugFormStatus").style.display = "block"; $("bugFormStatus").className = "form-status success";
+    $("bugReportForm").reset(); $("selectedFileName").style.display = "none";
+  } else alert("送信に失敗しました");
+  btn.disabled = false; btn.textContent = "バグを報告する 🐾";
+}
+async function fetchBugList() {
+  const container = $("bugListDisplay"); if (!container) return;
+  const res = await api("GET", "api/bugs");
+  if (res.ok && Array.isArray(res.data)) {
+    loadedBugs = res.data; renderBugList();
+  } else container.innerHTML = '<p style="text-align:center;color:var(--sub);">取得できませんでした。</p>';
+}
+function renderBugList() {
+  const container = $("bugListDisplay"); if (!container) return;
+  if (!loadedBugs.length) return container.innerHTML = '<p style="text-align:center;color:var(--sub);">対応中のバグはありません！✨</p>';
+  container.innerHTML = "";
+  loadedBugs.forEach(b => {
+    const d = document.createElement("div"); d.className = "custom-card";
+    d.innerHTML = `<div style="display:flex; justify-content:space-between;"><span>${b.desc||""}</span>${isAdmin ? `<button class="bug-card-del-btn" onclick="deleteBugDirectly('${b.id}')">×</button>` : ""}</div>`;
+    container.appendChild(d);
+  });
+}
+async function addAdminBugDirectly() {
+  const desc = $("adminBugInput").value.trim(); if (!desc) return;
+  const r = await api("POST", "api/bugs", { desc });
+  if (r.ok) { $("adminBugInput").value = ""; fetchBugList(); }
+}
+async function deleteBugDirectly(id) {
+  if (!confirm("削除しますか？")) return;
+  const r = await api("DELETE", `api/bugs/${id}`);
+  if (r.ok) fetchBugList();
+}
+
+/* クレジット一覧描画 */
+function renderCreditsDisplay() {
+  const container = $("creditsContentDisplay"); if (!container) return;
+  container.innerHTML = "";
+  CREDIT_MODS.forEach(mod => {
+    const list = extraCreditsRoles[mod.id] || [];
+    customRolesList.filter(r => (r.from||"").toLowerCase().includes(mod.id.toLowerCase())).forEach(r => {
+      if (!list.includes(r.name)) list.push(r.name);
+    });
+    const block = document.createElement("div"); block.className = "credit-item-block";
+    block.innerHTML = `
+      <div class="credit-mod-header">
+        <div class="credit-mod-name">🐾 ${mod.url ? `<a href="${mod.url}" target="_blank" class="credit-mod-link" style="color:${mod.color}">${mod.name}</a>` : `<span style="color:${mod.color}">${mod.name}</span>`}</div>
+        ${isAdmin ? `<button class="credit-add-role-btn" onclick="handleAddCreditRolePrompt('${mod.id}')">＋ 役職追加</button>` : ""}
+      </div>
+      <ul class="credit-role-ul">
+        ${list.map((rn, idx) => {
+          const match = customRolesList.find(x => x.name.toLowerCase() === rn.toLowerCase());
+          return `
+            <li class="credit-role-item-row">
+              <span style="${match ? "cursor:pointer; color:#38bdf8; text-decoration:underline; font-weight:bold;" : ""}" onclick="${match ? `showRoleDetail(customRolesList.find(x=>x.id==='${match.id}'))` : ""}">${rn}</span>
+              ${isAdmin ? `<div><button class="credit-order-btn" onclick="moveCreditRole('${mod.id}', ${idx}, -1)">▲</button><button class="credit-order-btn" onclick="moveCreditRole('${mod.id}', ${idx}, 1)">▼</button><button class="credit-role-del-btn" onclick="deleteCreditRole('${mod.id}', ${idx})">×</button></div>` : ""}
+            </li>`;
+        }).join("")}
+      </ul>`;
+    container.appendChild(block);
+  });
+}
+function handleAddCreditRolePrompt(mid) {
+  const name = prompt("役職名:"); if (!name) return;
+  if (!extraCreditsRoles[mid]) extraCreditsRoles[mid] = [];
+  extraCreditsRoles[mid].push(name.trim());
+  store.set("tora-extra-credits", JSON.stringify(extraCreditsRoles));
+  api("PUT", "api/settings", { creditsExtra: extraCreditsRoles });
+  renderCreditsDisplay();
+}
+function deleteCreditRole(mid, idx) {
+  if (!confirm("削除しますか？")) return;
+  extraCreditsRoles[mid].splice(idx, 1);
+  store.set("tora-extra-credits", JSON.stringify(extraCreditsRoles));
+  api("PUT", "api/settings", { creditsExtra: extraCreditsRoles });
+  renderCreditsDisplay();
+}
+function moveCreditRole(mid, idx, dir) {
+  const target = idx + dir, arr = extraCreditsRoles[mid];
+  if (target < 0 || target >= arr.length) return;
+  const [item] = arr.splice(idx, 1); arr.splice(target, 0, item);
+  store.set("tora-extra-credits", JSON.stringify(extraCreditsRoles));
+  api("PUT", "api/settings", { creditsExtra: extraCreditsRoles });
+  renderCreditsDisplay();
+}
+
+/* 役職バッジ・タグ表示 */
 function getFromColor(f) {
   for (const k in FROM_COLORS) if ((f||"").toLowerCase().includes(k.toLowerCase())) return FROM_COLORS[k];
   return "#DDBB99";
@@ -884,7 +1262,6 @@ function renderRolesDisplay() {
   });
 }
 
-/* 役職詳細 */
 function showRoleDetail(role) { navigateTo('role', role.id || role.name); }
 function showRoleDetailInternal(role) {
   $$("#page-role-detail .detail-section-title").forEach(el => el.style.borderLeftColor = role.color || defaultCampColors[role.camp] || "#38bdf8");
@@ -950,14 +1327,16 @@ function showPageInternal(pageName, filterCategory) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* フィルター選択 */
+/* フィルター */
 function selectFilter(btn, val) { $$(".filter-tags .filter-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); activeRoleFilter = val; renderRolesDisplay(); }
 function selectTagFilter(btn, val) { $$(".role-tag-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); activeTagFilter = val; renderRolesDisplay(); }
 function selectModeFilter(btn, val) { $$(".mode-tab-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); activeModeFilter = val; renderRolesDisplay(); }
 function selectFromFilter(val) { activeFromFilter = val; renderRolesDisplay(); }
 function changeRoleSort(val) { currentRoleSort = val; renderRolesDisplay(); }
+function handleAdminCampChange(c) { $("adminRoleColor").value = defaultCampColors[c] || "#ff4d4d"; $("adminColorPreviewDot").style.background = $("adminRoleColor").value; }
+function updateAdminColorPreview(v) { $("adminColorPreviewDot").style.background = v; }
 
-/* 放置茶白猫 (90秒放置で中央へ歩いて就寝、操作でびっくり逃亡) */
+/* 放置茶白猫 */
 let idleTimer = null, idleCatState = 'idle', catAnimReq = null;
 function resetIdleTimer() {
   if (idleCatState === 'sleeping' || idleCatState === 'walking') catWakeUpAndFlee();
@@ -1010,10 +1389,9 @@ function catWakeUpAndFlee() {
   }, 220);
 }
 
-/* UIコントロール */
+/* UI / 設定 / 検索 */
 function toggleSidebar() { $("sidebar").classList.toggle("show"); $("sidebarOverlay").classList.toggle("show"); }
 function openSettings() { $("settingsModal").classList.add("show"); }
-function openAuthModal() { $("authModal").classList.add("show"); }
 function openGlobalSearch() { $("globalSearchModal").classList.add("show"); setTimeout(() => $("globalSearchInput").focus(), 100); }
 function closeModal(id) { $(id).classList.remove("show"); }
 
@@ -1023,6 +1401,34 @@ function copyCommand(cmd, btn) {
     setTimeout(() => { btn.textContent = "コピー"; btn.classList.remove("copied"); }, 1500);
   });
 }
+function changeTheme(t) { document.body.classList.toggle("light", t === "light"); store.set("tora-theme", t); }
+function changeFontSize(s) { document.body.className = `font-${s}` + (document.body.classList.contains("light") ? " light" : ""); store.set("tora-font-size", s); }
+function changeLanguage(lang) {
+  store.set("tora-lang", lang);
+  $$("[data-ja][data-en]").forEach(el => {
+    const val = el.getAttribute(`data-${lang}`);
+    if (el.hasAttribute("data-html")) el.innerHTML = val; else el.textContent = val;
+  });
+}
+
+function handleGlobalSearch(q) {
+  q = (q||"").toLowerCase().trim();
+  const c = $("globalSearchResults"); if (!q) return c.innerHTML = '<p style="text-align:center;color:var(--sub);font-size:13px;">キーワードを入力してください</p>';
+  let res = [];
+  let list = customRolesList.slice();
+  if (q.includes("トラ") || q.includes("泰然") || q.includes("tora") || q.includes("taizen")) list.unshift(SECRET_ROLE);
+  list.forEach(r => {
+    if (r.name.toLowerCase().includes(q) || (r.intro||"").toLowerCase().includes(q) || (r.tags||[]).some(t=>t.includes(q))) {
+      res.push({ title: r.name, desc: `${r.camp} | ${r.from||"Tora MOD"} - ${r.intro||""}`, role: r });
+    }
+  });
+  if (!res.length) return c.innerHTML = '<p style="text-align:center;color:var(--sub);font-size:13px;">見つかりませんでした</p>';
+  c.innerHTML = res.slice(0, 8).map(item => `
+    <div class="search-result-item" onclick="closeModal('globalSearchModal'); showRoleDetail(customRolesList.find(x=>x.id==='${item.role.id}')||SECRET_ROLE)">
+      <div><div style="font-weight:bold; font-size:14px;">${item.title}</div><div style="font-size:12px; color:var(--sub);">${item.desc}</div></div>
+      <span style="font-size:11px; padding:2px 6px; border-radius:6px; background:var(--card); color:var(--sub);">役職</span>
+    </div>`).join("");
+}
 
 function settingDetailText(s) {
   if (s.type === "boolean") return `2択 [ ${s.c1||"ON"} / ${s.c2||"OFF"} ]`;
@@ -1031,7 +1437,6 @@ function settingDetailText(s) {
   return [s.min&&s.max ? `${s.min}〜${s.max}${unit}` : "", s.step ? `間隔:${s.step}${unit}` : ""].filter(Boolean).join(" / ") || unit;
 }
 
-/* 役職設定カード作成 */
 let settingCount = 0;
 function createSettingCard(cid, preset) {
   settingCount++;
@@ -1044,8 +1449,7 @@ function createSettingCard(cid, preset) {
     <div class="s-txt" style="display:none;"><input type="text" class="form-input s-desc" placeholder="内容"></div>`;
   $(cid).appendChild(div);
   if (preset) {
-    div.querySelector(".s-name").value = preset.name || "";
-    div.querySelector(".s-type").value = preset.type || "text";
+    div.querySelector(".s-name").value = preset.name || ""; div.querySelector(".s-type").value = preset.type || "text";
     div.querySelector(".s-min").value = preset.min || ""; div.querySelector(".s-max").value = preset.max || "";
     div.querySelector(".s-step").value = preset.step || ""; div.querySelector(".s-unit").value = preset.unit || "";
     div.querySelector(".s-c1").value = preset.c1 || ""; div.querySelector(".s-c2").value = preset.c2 || "";
@@ -1067,30 +1471,31 @@ function collectSettings(cid) {
   })).filter(s => s.name);
 }
 
-/* 初期化と動的SELECT挿入 */
-(function initSelectBoxesAndTags() {
-  // 移植元オプション
+/* 自動初期生成（MOD選択肢 & タグチェックボックス） */
+(function initOptions() {
   $$(".origin-select-box").forEach(sel => {
-    let html = "";
-    if (sel.classList.contains("with-all")) html += '<option value="all">すべての移植元</option>';
-    if (sel.classList.contains("optional")) html += '<option value="">なし (1つのみ)</option>';
-    ORIGIN_MODS.forEach(m => html += `<option value="${m}">${m}</option>`);
-    sel.innerHTML = html;
+    let h = "";
+    if (sel.classList.contains("with-all")) h += '<option value="all">すべての移植元</option>';
+    if (sel.classList.contains("optional")) h += '<option value="">なし (1つのみ)</option>';
+    ORIGIN_MODS.forEach(m => h += `<option value="${m}">${m}</option>`);
+    sel.innerHTML = h;
   });
-  // タグチェックボックス
   $$(".tag-checkbox-list").forEach(wrap => {
     wrap.innerHTML = TAG_LIST.map(t => `<label class="tag-check-label"><input type="checkbox" value="${t}"> <span style="color:${TAG_COLORS[t]};">${t}</span></label>`).join("");
   });
+  changeTheme(store.get("tora-theme") || "dark");
+  changeFontSize(store.get("tora-font-size") || "normal");
 })();
 
-/* モーダル外クリックで閉じる */
 window.addEventListener("click", e => { if (e.target.classList.contains("modal")) e.target.classList.remove("show"); });
 window.addEventListener("keydown", e => { if (e.key === "Escape") $$(".modal").forEach(m => m.classList.remove("show")); });
 
 /* 開始処理 */
+updateAdminUI();
 handleRouteHash();
 resetIdleTimer();
-renderRolesDisplay();
+fetchServerRoles();
+fetchBugList();
 </script>
 </body>
 </html>
