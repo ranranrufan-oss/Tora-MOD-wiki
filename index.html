@@ -821,7 +821,7 @@ const CREDIT_MODS = [
 let extraCreditsRoles = {};
 try { const c = JSON.parse(store.get("tora-extra-credits") || "null"); if (c) extraCreditsRoles = c; } catch(e){}
 
-/* 初期役職データ（固定のトラくんと泰然は完全消去） */
+/* 初期役職データ（固定のトラくんと泰然は完全消去済み） */
 let customRolesList = [
   {
     id: "default-1", name: "イビルギャンブラー", from: "Tora MOD",
@@ -834,7 +834,6 @@ let customRolesList = [
 try {
   const c = JSON.parse(store.get("tora-roles-cache") || "null");
   if (Array.isArray(c)) {
-    // キャッシュ内にトラくんと泰然が残っていれば削除
     customRolesList = c.filter(r => r.id !== "secret-tora-taizen");
   }
 } catch(e){}
@@ -1200,13 +1199,13 @@ async function deleteBugDirectly(id) {
   if (r.ok) fetchBugList();
 }
 
-/* クレジット一覧描画 */
+/* クレジット一覧描画 (隠し役職は一般には非表示) */
 function renderCreditsDisplay() {
   const container = $("creditsContentDisplay"); if (!container) return;
   container.innerHTML = "";
   CREDIT_MODS.forEach(mod => {
     const list = extraCreditsRoles[mod.id] || [];
-    customRolesList.filter(r => (r.from||"").toLowerCase().includes(mod.id.toLowerCase())).forEach(r => {
+    customRolesList.filter(r => !r.secret || isAdmin).filter(r => (r.from||"").toLowerCase().includes(mod.id.toLowerCase())).forEach(r => {
       if (!list.includes(r.name)) list.push(r.name);
     });
     const block = document.createElement("div"); block.className = "credit-item-block";
@@ -1277,8 +1276,8 @@ function createTagBadges(tags) {
 }
 
 /* 役職一覧描画
-   ・一般ユーザーの場合：隠し役職（r.secret）は名前を打っても絶対に表示されない
-   ・管理者の場合：隠し役職も常に一覧に表示（「🔒 隠し」バッジ付き）
+   ・一般ユーザーの場合：隠し役職（r.secret）は名前を打っても絶対に一覧に出ない
+   ・管理者の場合：隠し役職も常に一覧に表示（「🔒 隠し」バッジ付きで編集可能）
 */
 let activeRoleFilter = "all", activeTagFilter = "all", activeModeFilter = "all", activeFromFilter = "all", currentRoleSort = "custom";
 
@@ -1287,7 +1286,7 @@ function renderRolesDisplay() {
   const q = $("roleSearchInput").value.toLowerCase().trim();
 
   let filtered = customRolesList.filter(r => {
-    // 一般ユーザーは隠し役職を役職一覧からは絶対に見つけられない
+    // 一般ユーザーは役職一覧からは隠し役職を絶対に閲覧・検索できない
     if (r.secret && !isAdmin) return false;
 
     return (activeRoleFilter === "all" || (r.camp||"").includes(activeRoleFilter)) &&
@@ -1313,7 +1312,6 @@ function renderRolesDisplay() {
     const name = document.createElement("span"); name.className = "role-name-text"; name.textContent = r.name;
     titleRow.appendChild(name);
 
-    // 管理者用に隠し役職バッジを表示
     if (r.secret && isAdmin) {
       const secBadge = document.createElement("span");
       secBadge.className = "role-from-badge";
@@ -1470,7 +1468,10 @@ function catWakeUpAndFlee() {
   }, 220);
 }
 
-/* UI / 設定 / 検索（サイト内検索からは隠し役職もヒット） */
+/* UI / 設定 / 検索
+   ★隠し役職は「正式名称（役職名）」と完全一致した場合のみヒットする仕様
+   （説明文やイントロ、タグなどに含まれていても出ない）
+*/
 function toggleSidebar() { $("sidebar").classList.toggle("show"); $("sidebarOverlay").classList.toggle("show"); }
 function openSettings() { $("settingsModal").classList.add("show"); }
 function openGlobalSearch() { $("globalSearchModal").classList.add("show"); setTimeout(() => $("globalSearchInput").focus(), 100); }
@@ -1496,17 +1497,27 @@ function handleGlobalSearch(q) {
   q = (q||"").toLowerCase().trim();
   const c = $("globalSearchResults"); if (!q) return c.innerHTML = '<p style="text-align:center;color:var(--sub);font-size:13px;">キーワードを入力してください</p>';
   let res = [];
-  // サイト内検索では隠し役職もキーワードが一致すればヒット！
+  
   customRolesList.forEach(r => {
-    if (r.name.toLowerCase().includes(q) || (r.intro||"").toLowerCase().includes(q) || (r.tags||[]).some(t=>t.includes(q))) {
-      res.push({ title: r.name, desc: `${r.camp} | ${r.from||"Tora MOD"} - ${r.intro||""}`, role: r });
+    if (r.secret) {
+      // 隠し役職：説明文や部分一致では絶対に出ず、正式名称（完全一致）のみ出現！
+      const exactName = (r.name || "").toLowerCase().trim();
+      if (q === exactName) {
+        res.push({ title: r.name, desc: `${r.camp} | ${r.from||"Tora MOD"} - ${r.intro||""}`, role: r, isSecret: true });
+      }
+    } else {
+      // 通常役職：名前・イントロ・タグの部分一致でヒット
+      if ((r.name||"").toLowerCase().includes(q) || (r.intro||"").toLowerCase().includes(q) || (r.tags||[]).some(t=>t.toLowerCase().includes(q))) {
+        res.push({ title: r.name, desc: `${r.camp} | ${r.from||"Tora MOD"} - ${r.intro||""}`, role: r, isSecret: false });
+      }
     }
   });
+
   if (!res.length) return c.innerHTML = '<p style="text-align:center;color:var(--sub);font-size:13px;">見つかりませんでした</p>';
   c.innerHTML = res.slice(0, 8).map(item => `
     <div class="search-result-item" onclick="closeModal('globalSearchModal'); showRoleDetail(customRolesList.find(x=>x.id==='${item.role.id}'))">
       <div><div style="font-weight:bold; font-size:14px;">${item.title}</div><div style="font-size:12px; color:var(--sub);">${item.desc}</div></div>
-      <span style="font-size:11px; padding:2px 6px; border-radius:6px; background:var(--card); color:var(--sub);">役職</span>
+      <span style="font-size:11px; padding:2px 6px; border-radius:6px; background:${item.isSecret ? "rgba(239, 68, 68, 0.2)" : "var(--card)"}; color:${item.isSecret ? "#f87171" : "var(--sub)"};">${item.isSecret ? "🔒 隠し" : "役職"}</span>
     </div>`).join("");
 }
 
