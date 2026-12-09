@@ -57,7 +57,6 @@ header {
 .menu-bar { display: block; width: 22px; height: 2.5px; background-color: var(--text); border-radius: 2px; }
 
 .header-title { font-size: 20px; font-weight: bold; display: flex; align-items: center; gap: 6px; }
-.cat-badge { font-size: 18px; line-height: 1; }
 
 .settings-button {
   background: var(--card); border: 1px solid var(--border); color: var(--text);
@@ -154,7 +153,7 @@ body.light .announcement-banner { background: #faede0; color: #a46a36; border-co
 }
 .sidebar-logout-btn:hover { background: var(--hover); }
 
-/* サイドバーメニューリンク (絵文字なし) */
+/* サイドバーメニューリンク */
 .menu-section { margin-bottom: 22px; }
 .menu-section-title { font-size: 12px; color: var(--sub); font-weight: bold; margin-bottom: 8px; padding-left: 8px; letter-spacing: 0.5px; }
 .menu-link {
@@ -212,7 +211,6 @@ h1 { font-size: 32px; margin: 0 0 6px 0; display: flex; align-items: center; gap
 }
 
 .info-card h2 { padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-
 .info-card {
   margin-bottom: 24px; padding: 24px; background: var(--card);
   border: 1px solid var(--border); border-radius: 20px; position: relative;
@@ -252,7 +250,7 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
   font-size: 15px; outline: none;
 }
 .search-input:focus { border-color: #DDBB99; }
-.filter-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.filter-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .filter-btn {
   background: var(--card-inner); border: 1px solid var(--border); color: var(--text);
   padding: 7px 15px; border-radius: 20px; font-size: 13px; cursor: pointer; user-select: none;
@@ -268,6 +266,40 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 .filter-btn.modifier { color: var(--c-modifier); border-color: rgba(34, 197, 94, 0.35); }
 .filter-btn.ghost { color: var(--c-ghost); border-color: rgba(255, 255, 255, 0.35); }
 .filter-btn.active:not(.all) { background: rgba(255, 255, 255, 0.1); font-weight: bold; }
+
+/* 役職タグフィルター行 */
+.role-tag-filters {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;
+  padding: 8px 12px; background: var(--card-inner); border-radius: 14px; border: 1px solid var(--border);
+}
+.tag-filter-label { font-size: 12px; font-weight: bold; color: var(--sub); white-space: nowrap; margin-right: 4px; }
+.role-tag-btn {
+  background: transparent; border: 1px solid var(--border); color: var(--sub);
+  padding: 4px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; transition: all .15s;
+}
+.role-tag-btn:hover { background: var(--hover); color: var(--text); }
+.role-tag-btn.active {
+  background: rgba(221, 187, 153, 0.2); color: #DDBB99; border-color: #DDBB99; font-weight: bold;
+}
+
+/* 役職カード内タグバッジ */
+.role-tag-badge {
+  font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 6px;
+  line-height: 1.2; white-space: nowrap; border: 1px solid transparent;
+}
+.role-tag-badge.tag-キル { background: rgba(239, 68, 68, 0.15); color: #f87171; border-color: rgba(239, 68, 68, 0.3); }
+.role-tag-badge.tag-ベント { background: rgba(168, 85, 247, 0.15); color: #c084fc; border-color: rgba(168, 85, 247, 0.3); }
+.role-tag-badge.tag-単独 { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.3); }
+.role-tag-badge.tag-共存 { background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3); }
+.role-tag-badge.tag-タスク { background: rgba(6, 182, 212, 0.15); color: #38bdf8; border-color: rgba(6, 182, 212, 0.3); }
+
+.tag-checkbox-group {
+  display: flex; gap: 10px; flex-wrap: wrap; background: var(--card-inner);
+  border: 1px solid var(--border); padding: 10px 14px; border-radius: 14px; margin-top: 6px;
+}
+.tag-check-label {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: bold; cursor: pointer;
+}
 
 .mode-tabs {
   display: flex; gap: 6px; background: var(--card-inner); padding: 4px;
@@ -307,7 +339,7 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
 .role-item-btn:hover { background: var(--hover); transform: translateY(-2px); }
 .role-item-left { display: flex; align-items: flex-start; gap: 14px; flex: 1; min-width: 0; }
 .role-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex-shrink: 0; box-shadow: 0 0 8px rgba(0,0,0,0.4); margin-top: 4px; }
-.role-info-wrap { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.role-info-wrap { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
 .role-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .role-name-text { font-size: 16px; font-weight: bold; color: var(--text) !important; line-height: 1.3; }
 
@@ -330,7 +362,6 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
   line-height: 1; transition: background .15s, color .15s;
 }
 .role-order-btn:hover, .credit-order-btn:hover { background: var(--hover); color: #38bdf8; }
-
 .role-arrow { color: var(--sub); font-size: 18px; margin-left: 6px; }
 
 /* 役職詳細画面 */
@@ -625,10 +656,89 @@ select {
   background: var(--bg); color: var(--text); border: 1px solid var(--border);
   padding: 8px 12px; border-radius: 12px; font-size: 14px; outline: none;
 }
+
+/* =========================================================
+   🐾 放置時に出現する茶白猫アニメーション用スタイル
+   ========================================================= */
+#idleCatContainer {
+  position: fixed; bottom: 25px; left: -140px; z-index: 9999;
+  pointer-events: none; transition: transform 0.2s ease;
+}
+.idle-cat-bubble {
+  position: absolute; top: -30px; left: 24px; background: rgba(0,0,0,0.75);
+  color: #fff; font-size: 14px; font-weight: bold; padding: 3px 10px;
+  border-radius: 12px; border: 1px solid #DDBB99; opacity: 0;
+  transition: opacity 0.3s; pointer-events: none; white-space: nowrap;
+}
+body.light .idle-cat-bubble { background: #ffffff; color: #2a2621; }
+.cat-surprise-mark {
+  position: absolute; top: -36px; left: 34px; font-size: 24px;
+  font-weight: bold; color: #ef4444; opacity: 0; transform: scale(0.5);
+  transition: all 0.15s ease-out; text-shadow: 0 0 6px rgba(0,0,0,0.5);
+}
+@keyframes catWalkBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes catSleepBreathe {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.04, 0.96) translateY(2px); }
+}
+.cat-anim-walk { animation: catWalkBob 0.35s infinite ease-in-out; }
+.cat-anim-sleep { animation: catSleepBreathe 2.4s infinite ease-in-out; }
 </style>
 </head>
 
 <body class="font-normal">
+
+<!-- 放置時の茶白猫コンテナ -->
+<div id="idleCatContainer">
+  <div id="catBubble" class="idle-cat-bubble">Zzz...🐾</div>
+  <div id="catSurprise" class="cat-surprise-mark">！</div>
+  <svg id="catSvg" width="90" height="75" viewBox="0 0 100 80" class="cat-anim-walk">
+    <!-- しっぽ -->
+    <path id="catTail" d="M 18 42 Q 4 30 10 18" stroke="#DDBB99" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M 10 24 Q 7 20 10 18" stroke="#ffffff" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <!-- 後ろ足 -->
+    <ellipse cx="28" cy="62" rx="9" ry="6" fill="#DDBB99"/>
+    <ellipse cx="28" cy="62" rx="6" ry="4" fill="#ffffff"/>
+    <!-- 胴体（茶白猫） -->
+    <ellipse cx="48" cy="46" rx="28" ry="19" fill="#DDBB99"/>
+    <path d="M 38 35 Q 48 30 58 35 L 56 60 Q 48 64 40 60 Z" fill="#ffffff"/>
+    <path d="M 30 42 Q 35 34 38 38" stroke="#b88652" stroke-width="2.5" fill="none"/>
+    <path d="M 58 38 Q 62 34 66 42" stroke="#b88652" stroke-width="2.5" fill="none"/>
+    <!-- 前足 -->
+    <ellipse cx="64" cy="62" rx="7" ry="5" fill="#ffffff"/>
+    <!-- 耳 -->
+    <polygon points="68,16 78,32 62,30" fill="#DDBB99"/>
+    <polygon points="70,19 76,30 65,29" fill="#fca5a5"/>
+    <polygon points="84,18 94,33 80,32" fill="#DDBB99"/>
+    <polygon points="85,21 92,31 82,30" fill="#fca5a5"/>
+    <!-- 頭 -->
+    <circle cx="78" cy="38" r="16" fill="#DDBB99"/>
+    <!-- ハチワレ（白い部分） -->
+    <path d="M 78 30 L 73 50 L 83 50 Z" fill="#ffffff"/>
+    <!-- 顔のパーツ -->
+    <g id="catEyesOpen">
+      <ellipse cx="73" cy="38" rx="2.5" ry="3" fill="#2a2621"/>
+      <circle cx="74" cy="37" r="1" fill="#ffffff"/>
+      <ellipse cx="83" cy="38" rx="2.5" ry="3" fill="#2a2621"/>
+      <circle cx="84" cy="37" r="1" fill="#ffffff"/>
+    </g>
+    <g id="catEyesClosed" style="display: none;">
+      <path d="M 71 39 Q 73 42 75 39" stroke="#2a2621" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M 81 39 Q 83 42 85 39" stroke="#2a2621" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- 鼻＆口 -->
+    <polygon points="77,43 79,43 78,45" fill="#f87171"/>
+    <path d="M 76 46 Q 78 48 80 46" stroke="#b88652" stroke-width="1.5" fill="none"/>
+    <!-- ひげ -->
+    <line x1="68" y1="42" x2="60" y2="40" stroke="#f4f4f7" stroke-width="1.5"/>
+    <line x1="68" y1="44" x2="61" y2="46" stroke="#f4f4f7" stroke-width="1.5"/>
+    <line x1="88" y1="42" x2="96" y2="40" stroke="#f4f4f7" stroke-width="1.5"/>
+    <line x1="88" y1="44" x2="95" y2="46" stroke="#f4f4f7" stroke-width="1.5"/>
+  </svg>
+</div>
 
 <!-- ヘッダー -->
 <header>
@@ -638,7 +748,7 @@ select {
       <span class="menu-bar"></span>
       <span class="menu-bar"></span>
     </button>
-    <a href="#" class="header-logo" onclick="showPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); return false;" aria-label="Tora MOD トップページへ戻る">
+    <a href="#" class="header-logo" onclick="navigateTo('home'); return false;" aria-label="Tora MOD トップページへ戻る">
       <img src="logo.png" alt="Tora MOD" width="400" height="326">
     </a>
   </div>
@@ -688,34 +798,34 @@ select {
 
   <div class="menu-section">
     <div class="menu-section-title" data-ja="メイン" data-en="MAIN">メイン</div>
-    <a class="menu-link" onclick="showPage('home')" data-ja="トップページ" data-en="Home">トップページ</a>
-    <a class="menu-link suggest" onclick="showPage('suggest')" data-ja="役職を提案する" data-en="Suggest Role">役職を提案する</a>
-    <a class="menu-link bug" onclick="showPage('bug')" data-ja="バグ報告" data-en="Report Bug">バグ報告</a>
-    <a class="menu-link bug-list" onclick="showPage('bug-list')" data-ja="バグ一覧（対応中）" data-en="Known Bugs">バグ一覧（対応中）</a>
+    <a class="menu-link" onclick="navigateTo('home')" data-ja="トップページ" data-en="Home">トップページ</a>
+    <a class="menu-link suggest" onclick="navigateTo('suggest')" data-ja="役職を提案する" data-en="Suggest Role">役職を提案する</a>
+    <a class="menu-link bug" onclick="navigateTo('bug')" data-ja="バグ報告" data-en="Report Bug">バグ報告</a>
+    <a class="menu-link bug-list" onclick="navigateTo('bug-list')" data-ja="バグ一覧（対応中）" data-en="Known Bugs">バグ一覧（対応中）</a>
   </div>
 
   <div class="menu-section">
     <div class="menu-section-title" data-ja="ガイド・サポート" data-en="GUIDE & SUPPORT">ガイド・サポート</div>
-    <a class="menu-link" onclick="showPage('install')" data-ja="MOD導入ガイド" data-en="Installation Guide">MOD導入ガイド</a>
-    <a class="menu-link" onclick="showPage('faq')" data-ja="よくある質問 (FAQ)" data-en="FAQ">よくある質問 (FAQ)</a>
-    <a class="menu-link" onclick="showPage('commands')" data-ja="コマンド一覧" data-en="Commands">コマンド一覧</a>
+    <a class="menu-link" onclick="navigateTo('install')" data-ja="MOD導入ガイド" data-en="Installation Guide">MOD導入ガイド</a>
+    <a class="menu-link" onclick="navigateTo('faq')" data-ja="よくある質問 (FAQ)" data-en="FAQ">よくある質問 (FAQ)</a>
+    <a class="menu-link" onclick="navigateTo('commands')" data-ja="コマンド一覧" data-en="Commands">コマンド一覧</a>
   </div>
 
   <div class="menu-section">
     <div class="menu-section-title" data-ja="役職一覧" data-en="ROLES">役職一覧</div>
-    <a class="menu-link all"         onclick="showPage('roles'); selectFilter(document.querySelector('.filter-btn.all'), 'all');" data-ja="すべての役職" data-en="All Roles">すべての役職</a>
-    <a class="menu-link impostor"    onclick="showPage('roles'); selectFilter(document.querySelector('.filter-btn.impostor'), 'インポスター');" data-ja="インポスター" data-en="Impostor">インポスター</a>
-    <a class="menu-link madmate"     onclick="showPage('roles'); selectFilter(document.querySelector('.filter-btn.madmate'), 'マッドメイト');" data-ja="マッドメイト" data-en="Madmate">マッドメイト</a>
-    <a class="menu-link crewmate"    onclick="showPage('roles'); selectFilter(document.querySelector('.filter-btn.crewmate'), 'クルーメイト');" data-ja="クルーメイト" data-en="Crewmate">クルーメイト</a>
-    <a class="menu-link neutral"     onclick="showPage('roles'); selectFilter(document.querySelector('.filter-btn.neutral'), '第三陣営');" data-ja="第三陣営" data-en="Neutral">第三陣営</a>
-    <a class="menu-link combination" onclick="showPage('roles'); selectFilter(document.querySelector('.filter-btn.combination'), 'コンビネーション');" data-ja="コンビネーション" data-en="Combination">コンビネーション</a>
-    <a class="menu-link modifier"    onclick="showPage('roles'); selectFilter(document.querySelector('.filter-btn.modifier'), '属性');" data-ja="属性" data-en="Modifier">属性</a>
-    <a class="menu-link ghost"       onclick="showPage('roles'); selectFilter(document.querySelector('.filter-btn.ghost'), '幽霊役職');" data-ja="幽霊役職" data-en="Ghost Role">幽霊役職</a>
+    <a class="menu-link all"         onclick="navigateTo('roles', 'all')" data-ja="すべての役職" data-en="All Roles">すべての役職</a>
+    <a class="menu-link impostor"    onclick="navigateTo('roles', 'インポスター')" data-ja="インポスター" data-en="Impostor">インポスター</a>
+    <a class="menu-link madmate"     onclick="navigateTo('roles', 'マッドメイト')" data-ja="マッドメイト" data-en="Madmate">マッドメイト</a>
+    <a class="menu-link crewmate"    onclick="navigateTo('roles', 'クルーメイト')" data-ja="クルーメイト" data-en="Crewmate">クルーメイト</a>
+    <a class="menu-link neutral"     onclick="navigateTo('roles', '第三陣営')" data-ja="第三陣営" data-en="Neutral">第三陣営</a>
+    <a class="menu-link combination" onclick="navigateTo('roles', 'コンビネーション')" data-ja="コンビネーション" data-en="Combination">コンビネーション</a>
+    <a class="menu-link modifier"    onclick="navigateTo('roles', '属性')" data-ja="属性" data-en="Modifier">属性</a>
+    <a class="menu-link ghost"       onclick="navigateTo('roles', '幽霊役職')" data-ja="幽霊役職" data-en="Ghost Role">幽霊役職</a>
   </div>
 
   <div class="menu-section">
     <div class="menu-section-title" data-ja="その他" data-en="OTHER">その他</div>
-    <a class="menu-link credits" onclick="showPage('credits')" data-ja="クレジット" data-en="Credits">クレジット</a>
+    <a class="menu-link credits" onclick="navigateTo('credits')" data-ja="クレジット" data-en="Credits">クレジット</a>
     <a class="menu-link" onclick="toggleSidebar(); openSettings();" data-ja="システム設定" data-en="System Settings">システム設定</a>
   </div>
 </nav>
@@ -794,56 +904,56 @@ select {
     </section>
 
     <nav class="wiki-nav" aria-label="Wiki pages">
-      <a class="wiki-nav-card" href="#" onclick="showPage('roles'); selectFilter(document.querySelector('.filter-btn.all'), 'all'); return false;">
+      <a class="wiki-nav-card" href="#roles" onclick="navigateTo('roles', 'all'); return false;">
         <span class="wiki-nav-body">
           <span class="wiki-nav-title" data-ja="役職一覧" data-en="Role List">役職一覧</span>
           <span class="wiki-nav-desc" data-ja="全役職の説明と陣営ごとの一覧" data-en="Descriptions of every role, grouped by team">全役職の説明と陣営ごとの一覧</span>
         </span>
         <span class="wiki-nav-arrow" aria-hidden="true">›</span>
       </a>
-      <a class="wiki-nav-card" href="#" onclick="showPage('credits'); return false;">
+      <a class="wiki-nav-card" href="#credits" onclick="navigateTo('credits'); return false;">
         <span class="wiki-nav-body">
           <span class="wiki-nav-title" data-ja="クレジット (移植したMOD)" data-en="Credits (Ported Mods)">クレジット (移植したMOD)</span>
           <span class="wiki-nav-desc" data-ja="役職を移植させていただいたMOD一覧" data-en="List of all ported mods">役職を移植させていただいたMOD一覧</span>
         </span>
         <span class="wiki-nav-arrow" aria-hidden="true">›</span>
       </a>
-      <a class="wiki-nav-card" href="#" onclick="showPage('install'); return false;">
+      <a class="wiki-nav-card" href="#install" onclick="navigateTo('install'); return false;">
         <span class="wiki-nav-body">
           <span class="wiki-nav-title" data-ja="MOD導入ガイド" data-en="Installation Guide">MOD導入ガイド</span>
           <span class="wiki-nav-desc" data-ja="ダウンロードから起動までの手順" data-en="Steps from download to launch">ダウンロードから起動までの手順</span>
         </span>
         <span class="wiki-nav-arrow" aria-hidden="true">›</span>
       </a>
-      <a class="wiki-nav-card" href="#" onclick="showPage('commands'); return false;">
+      <a class="wiki-nav-card" href="#commands" onclick="navigateTo('commands'); return false;">
         <span class="wiki-nav-body">
           <span class="wiki-nav-title" data-ja="コマンド一覧" data-en="Commands">コマンド一覧</span>
           <span class="wiki-nav-desc" data-ja="ゲーム内で使えるチャットコマンド" data-en="Chat commands available in game">ゲーム内で使えるチャットコマンド</span>
         </span>
         <span class="wiki-nav-arrow" aria-hidden="true">›</span>
       </a>
-      <a class="wiki-nav-card" href="#" onclick="showPage('faq'); return false;">
+      <a class="wiki-nav-card" href="#faq" onclick="navigateTo('faq'); return false;">
         <span class="wiki-nav-body">
           <span class="wiki-nav-title" data-ja="よくある質問" data-en="FAQ">よくある質問</span>
           <span class="wiki-nav-desc" data-ja="困ったときはまずここをチェック" data-en="Check here first when you get stuck">困ったときはまずここをチェック</span>
         </span>
         <span class="wiki-nav-arrow" aria-hidden="true">›</span>
       </a>
-      <a class="wiki-nav-card" href="#" onclick="showPage('suggest'); return false;">
+      <a class="wiki-nav-card" href="#suggest" onclick="navigateTo('suggest'); return false;">
         <span class="wiki-nav-body">
           <span class="wiki-nav-title" data-ja="役職を提案する" data-en="Suggest a Role">役職を提案する</span>
           <span class="wiki-nav-desc" data-ja="新しい役職のアイデアを送れます" data-en="Send your ideas for new roles">新しい役職のアイデアを送れます</span>
         </span>
         <span class="wiki-nav-arrow" aria-hidden="true">›</span>
       </a>
-      <a class="wiki-nav-card" href="#" onclick="showPage('bug'); return false;">
+      <a class="wiki-nav-card" href="#bug" onclick="navigateTo('bug'); return false;">
         <span class="wiki-nav-body">
           <span class="wiki-nav-title" data-ja="バグ・要望の報告" data-en="Report Bugs &amp; Requests">バグ・要望の報告</span>
           <span class="wiki-nav-desc" data-ja="サイトから運営へ送れます" data-en="Send reports straight to the team">サイトから運営へ送れます</span>
         </span>
         <span class="wiki-nav-arrow" aria-hidden="true">›</span>
       </a>
-      <a class="wiki-nav-card" href="#" onclick="showPage('bug-list'); return false;">
+      <a class="wiki-nav-card" href="#bug-list" onclick="navigateTo('bug-list'); return false;">
         <span class="wiki-nav-body">
           <span class="wiki-nav-title" data-ja="バグ一覧（対応中）" data-en="Known Bugs">バグ一覧（対応中）</span>
           <span class="wiki-nav-desc" data-ja="現在確認・修正中の不具合" data-en="Issues currently being fixed">現在確認・修正中の不具合</span>
@@ -858,7 +968,7 @@ select {
     <h1 data-ja="役職一覧" data-en="Role List">役職一覧</h1>
     <div class="subtitle"><span style="color: #DDBB99 !important;">Tora</span> MOD Roles</div>
 
-    <!-- 管理者（ADMIN）役職追加・編集枠 (From最大2つ対応) -->
+    <!-- 管理者（ADMIN）役職追加・編集枠 (From最大2つ＆タグ対応) -->
     <div id="adminRoleAddBox" class="admin-custom-box" style="display: none;">
       <label class="form-label" id="adminRoleBoxTitle" style="color: #fbbf24;" data-ja="[ADMIN] 役職の直接追加 / 編集" data-en="[ADMIN] Add / Edit Custom Role">[ADMIN] 役職の直接追加 / 編集</label>
       <input type="hidden" id="editingRoleId" value="">
@@ -876,7 +986,7 @@ select {
         </select>
       </div>
 
-      <!-- 移植元 (From 1 & 2: 最大2つ) & 対応モード -->
+      <!-- 移植元 (From 1 & 2: 最大2つ) -->
       <div class="form-row" style="margin-top: 10px;">
         <div>
           <label class="form-label" style="font-size: 13px;"><span data-ja="移植元 1 (From 1)" data-en="Original Mod 1 (From 1)">移植元 1 (From 1)</span></label>
@@ -920,6 +1030,18 @@ select {
             <option value="au.libhalt.net">au.libhalt.net (au.)</option>
             <option value="その他">その他</option>
           </select>
+        </div>
+      </div>
+
+      <!-- 役職タグ選択（複数可） -->
+      <div style="margin-top: 10px;">
+        <label class="form-label" style="font-size: 13px;"><span data-ja="役職タグ（複数選択可）" data-en="Role Tags">役職タグ（複数選択可）</span></label>
+        <div class="tag-checkbox-group" id="adminRoleTagsGroup">
+          <label class="tag-check-label"><input type="checkbox" value="キル"> <span style="color:#f87171;">キル</span></label>
+          <label class="tag-check-label"><input type="checkbox" value="ベント"> <span style="color:#c084fc;">ベント</span></label>
+          <label class="tag-check-label"><input type="checkbox" value="単独"> <span style="color:#fbbf24;">単独</span></label>
+          <label class="tag-check-label"><input type="checkbox" value="共存"> <span style="color:#34d399;">共存</span></label>
+          <label class="tag-check-label"><input type="checkbox" value="タスク"> <span style="color:#38bdf8;">タスク</span></label>
         </div>
       </div>
 
@@ -968,7 +1090,7 @@ select {
     <section class="search-container">
       <div class="search-box-wrapper">
         <svg class="search-icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="text" id="roleSearchInput" class="search-input" placeholder="役職名や能力で検索..." data-placeholder-ja="役職名や能力で検索..." data-placeholder-en="Search by role name..." oninput="renderRolesDisplay()">
+        <input type="text" id="roleSearchInput" class="search-input" placeholder="役職名、能力、または「トラ」「泰然」で検索..." data-placeholder-ja="役職名、能力、または「トラ」「泰然」で検索..." data-placeholder-en="Search roles, or 'tora' / 'taizen'..." oninput="renderRolesDisplay()">
       </div>
 
       <!-- モードタブ -->
@@ -1002,6 +1124,7 @@ select {
         </select>
       </div>
 
+      <!-- 陣営フィルター -->
       <div class="filter-tags">
         <button class="filter-btn all active" type="button" onclick="selectFilter(this, 'all')" data-ja="すべての役職" data-en="All Roles">すべての役職</button>
         <button class="filter-btn impostor"    type="button" onclick="selectFilter(this, 'インポスター')" data-ja="インポスター" data-en="Impostor">インポスター</button>
@@ -1011,6 +1134,17 @@ select {
         <button class="filter-btn combination" type="button" onclick="selectFilter(this, 'コンビネーション')" data-ja="コンビネーション" data-en="Combination">コンビネーション</button>
         <button class="filter-btn modifier"    type="button" onclick="selectFilter(this, '属性')" data-ja="属性" data-en="Modifier">属性</button>
         <button class="filter-btn ghost"       type="button" onclick="selectFilter(this, '幽霊役職')" data-ja="幽霊役職" data-en="Ghost Role">幽霊役職</button>
+      </div>
+
+      <!-- タグ絞り込みボタン群 (キル、ベント、単独、共存、タスク) -->
+      <div class="role-tag-filters">
+        <span class="tag-filter-label" data-ja="タグ絞り込み:" data-en="Tag:">タグ絞り込み:</span>
+        <button type="button" class="role-tag-btn active" onclick="selectTagFilter(this, 'all')" data-ja="すべて" data-en="All">すべて</button>
+        <button type="button" class="role-tag-btn" onclick="selectTagFilter(this, 'キル')" style="color:#f87171;">キル</button>
+        <button type="button" class="role-tag-btn" onclick="selectTagFilter(this, 'ベント')" style="color:#c084fc;">ベント</button>
+        <button type="button" class="role-tag-btn" onclick="selectTagFilter(this, '単独')" style="color:#fbbf24;">単独</button>
+        <button type="button" class="role-tag-btn" onclick="selectTagFilter(this, '共存')" style="color:#34d399;">共存</button>
+        <button type="button" class="role-tag-btn" onclick="selectTagFilter(this, 'タスク')" style="color:#38bdf8;">タスク</button>
       </div>
 
       <!-- 並び順切り替え ＆ 件数表示 -->
@@ -1032,10 +1166,11 @@ select {
 
   <!-- ②-2 役職詳細画面 -->
   <div id="page-role-detail" class="page-view">
-    <button type="button" class="back-btn" onclick="showPage('roles')" data-ja="‹ 役職一覧に戻る" data-en="‹ Back to Roles">‹ 役職一覧に戻る</button>
+    <button type="button" class="back-btn" onclick="navigateTo('roles')" data-ja="‹ 役職一覧に戻る" data-en="‹ Back to Roles">‹ 役職一覧に戻る</button>
     <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap;">
       <h1 id="detailRoleName" style="margin: 0;">役職名</h1>
       <div id="detailRoleFromBadgesWrap" style="display: inline-flex; gap: 6px; flex-wrap: wrap;"></div>
+      <div id="detailRoleTagsWrap" style="display: inline-flex; gap: 6px; flex-wrap: wrap;"></div>
     </div>
     
     <div id="detailIntroSection">
@@ -1045,6 +1180,9 @@ select {
 
     <div class="detail-section-title" data-ja="陣営" data-en="Team">陣営</div>
     <div class="detail-plain-text" id="detailRoleCamp">インポスター陣営</div>
+
+    <div class="detail-section-title" data-ja="タグ" data-en="Tags">タグ</div>
+    <div class="detail-plain-text" id="detailRoleTagsText">なし</div>
 
     <div class="detail-section-title" data-ja="移植元 / 出典 (From)" data-en="From (Origin)">移植元 / 出典 (From)</div>
     <div class="detail-plain-text" id="detailRoleFrom">Tora MOD</div>
@@ -1077,13 +1215,11 @@ select {
       <p style="font-size: 13px; color: var(--sub); margin-bottom: 20px;" data-ja="各MODからアイデアを参考にさせていただいた役職一覧です。役職一覧に載っている役職はタップすると詳細が開きます。" data-en="List of roles ported or inspired by other mods. Tap linked roles to open their details.">各MODからアイデアを参考にさせていただいた役職一覧です。役職一覧に載っている役職はタップすると詳細が開きます。</p>
 
       <hr class="credit-section-divider">
-
-      <!-- クレジット本文表示エリア -->
       <div id="creditsContentDisplay"></div>
     </section>
   </div>
 
-  <!-- ③ 役職提案ページ (From最大2つ選択対応) -->
+  <!-- ③ 役職提案ページ (From最大2つ＆タグ対応) -->
   <div id="page-suggest" class="page-view">
     <h1 id="suggestPageTitle">役職の提案</h1>
     <div class="subtitle" id="suggestPageSubtitle">Role Suggestion</div>
@@ -1099,7 +1235,6 @@ select {
           <button type="button" class="type-switch-btn" id="btnTypePort" onclick="switchProposalType('port')" data-ja="移植案" data-en="Porting">移植案</button>
         </div>
 
-        <!-- 移植元選択エリア（最大2つ指定可能） -->
         <div class="form-group" id="originModGroup" style="display: none;">
           <div class="form-row">
             <div>
@@ -1146,6 +1281,18 @@ select {
               </select>
               <input type="text" id="originModName2" class="form-input" placeholder="MOD名・ゲーム名を入力" style="margin-top: 8px; display: none;">
             </div>
+          </div>
+        </div>
+
+        <!-- 提案フォーム：役職タグ選択 -->
+        <div class="form-group">
+          <label class="form-label"><span data-ja="役職タグ（当てはまるもの）" data-en="Role Tags">役職タグ（当てはまるもの）</span> <span class="opt" data-ja="任意" data-en="Optional">任意</span></label>
+          <div class="tag-checkbox-group" id="suggestRoleTagsGroup">
+            <label class="tag-check-label"><input type="checkbox" value="キル"> <span style="color:#f87171;">キル</span></label>
+            <label class="tag-check-label"><input type="checkbox" value="ベント"> <span style="color:#c084fc;">ベント</span></label>
+            <label class="tag-check-label"><input type="checkbox" value="単独"> <span style="color:#fbbf24;">単独</span></label>
+            <label class="tag-check-label"><input type="checkbox" value="共存"> <span style="color:#34d399;">共存</span></label>
+            <label class="tag-check-label"><input type="checkbox" value="タスク"> <span style="color:#38bdf8;">タスク</span></label>
           </div>
         </div>
 
@@ -1465,7 +1612,7 @@ select {
   </div>
 </footer>
 
-<!-- 🔐 本番ログイン / 新規登録モーダル -->
+<!-- 🔐 ログイン / 新規登録モーダル -->
 <div class="modal" id="authModal">
   <div class="modal-content">
     <div class="modal-header">
@@ -2010,7 +2157,6 @@ const defaultCampColors = {
   "幽霊役職": "#ffffff"
 };
 
-/* 各移植元 (From) の専用シンボルカラー設定 */
 const FROM_COLORS = {
   "Among Us": "#ffffff",
   "Extreme Roles": "#ffffff",
@@ -2051,7 +2197,6 @@ function getFromColor(from) {
   return "#DDBB99";
 }
 
-/* 移植元バッジおよび表示のカラーHTML整形 */
 function formatFromBadgeHtml(fromName) {
   if (!fromName) return "Tora MOD";
   const f = fromName.trim();
@@ -2067,7 +2212,6 @@ function formatFromBadgeHtml(fromName) {
   return f;
 }
 
-/* 移植元文字列（カンマ区切りで最大2つ）をパースしてバッジ要素の配列を生成 */
 function createFromBadges(fromStr) {
   const froms = (fromStr || "Tora MOD").split(",").map(s => s.trim()).filter(Boolean);
   const elements = [];
@@ -2087,6 +2231,16 @@ function createFromBadges(fromStr) {
   return elements;
 }
 
+function createTagBadges(tags) {
+  if (!Array.isArray(tags)) return [];
+  return tags.map(tag => {
+    const span = document.createElement("span");
+    span.className = `role-tag-badge tag-${tag}`;
+    span.textContent = `#${tag}`;
+    return span;
+  });
+}
+
 function updateAdminColorPreview(val) {
   const preview = document.getElementById("adminColorPreviewDot");
   if (preview) preview.style.background = val;
@@ -2101,8 +2255,31 @@ function handleAdminCampChange(camp) {
 }
 
 /* ==========================================================================
-   🐾【役職データの登録・追加エリア】
+   🐾【隠し役職（トラくんと泰然）＆ 初期役職データ】
    ========================================================================== */
+const SECRET_ROLE_TORA_TAIZEN = {
+  id: "secret-tora-taizen",
+  name: "トラくんと泰然 (トラくん、泰然)",
+  camp: "コンビネーション",
+  from: "Tora MOD",
+  intro: "いつも一緒の茶白猫トラくんと相棒の泰然。二人で協力して生き残る特別な隠しコンビネーション役職🐾",
+  mode: "両方",
+  color: "#DDBB99",
+  tags: ["共存", "タスク"],
+  secret: true,
+  descLines: [
+    "【トラくん】と【泰然】の二人に割り振られる秘密のコンビネーション役職です。",
+    "お互いが誰であるかを最初から知っており、専用のホットライン（テレパシー）で通じ合っています。",
+    "茶白の毛並みのようにあたたかく寄り添い、お互いを守り抜くことで二人揃っての追加勝利を目指します🐾",
+    "どちらか片方が生存したままタスクを全て完了するか、インポスターを追放して勝利を掴みましょう！"
+  ],
+  settingsList: [
+    { name: "トラくんの足の速さ", type: "number", min: "1.0", max: "2.0", step: "0.25", unit: "倍", text: "1.25倍" },
+    { name: "泰然のタスク数軽減", type: "boolean", c1: "ON (-1個)", c2: "OFF (通常)", text: "ON" },
+    { name: "互いの位置を把握", type: "boolean", c1: "常に表示", c2: "非表示", text: "常に表示" }
+  ]
+};
+
 const defaultRoles = [
   {
     id: "default-1",
@@ -2112,6 +2289,7 @@ const defaultRoles = [
     camp: "インポスター",
     mode: "両方",
     color: "#ff4d4d",
+    tags: ["キル", "単独"],
     descLines: [
       "キルするたびに成功判定を行い、成功・失敗に応じたキルクールへ変更します。",
       "ターン開始直後はインポスター共通のキルクールです。"
@@ -2144,12 +2322,13 @@ function unpackRole(raw) {
     from: raw.from || meta.from,
     intro: raw.intro || meta.intro,
     color: raw.color || meta.color,
+    tags: raw.tags || meta.tags || [],
     descLines: lines
   };
 }
 function packRole(r) {
   const lines = (r.descLines || []).filter(l => !(typeof l === "string" && l.startsWith(ROLE_META_PREFIX)));
-  const meta = { from: r.from || "", intro: r.intro || "", color: r.color || "" };
+  const meta = { from: r.from || "", intro: r.intro || "", color: r.color || "", tags: r.tags || [] };
   return { ...r, descLines: [ROLE_META_PREFIX + JSON.stringify(meta), ...lines] };
 }
 
@@ -2159,19 +2338,24 @@ async function fetchServerRoles() {
     if (!r.ok) return;
     rolesFromServer = true;
     if (Array.isArray(r.data)) {
-      const cacheMap = new Map((customRolesList || []).map(item => [item.id, item.color]));
-      customRolesList = r.data.map(unpackRole).map(item => ({
-        ...item,
-        from: item.from || "Tora MOD",
-        intro: item.intro || (item.descLines && item.descLines[0]) || "",
-        color: item.color || cacheMap.get(item.id) || defaultCampColors[item.camp] || "#38bdf8"
-      }));
+      const cacheMap = new Map((customRolesList || []).map(item => [item.id, item]));
+      customRolesList = r.data.map(unpackRole).map(item => {
+        const cached = cacheMap.get(item.id) || {};
+        return {
+          ...item,
+          from: item.from || "Tora MOD",
+          intro: item.intro || (item.descLines && item.descLines[0]) || "",
+          color: item.color || cached.color || defaultCampColors[item.camp] || "#38bdf8",
+          tags: item.tags || cached.tags || []
+        };
+      });
     } else {
       customRolesList = defaultRoles;
     }
     store.set("tora-roles-cache", JSON.stringify(customRolesList));
     renderRolesDisplay();
     renderCreditsDisplay();
+    handleRouteHash();
   } catch (e) {}
 }
 
@@ -2185,11 +2369,13 @@ async function saveRolesToServer(nextList) {
     const r = await api("PUT", "api/roles", nextList.map(packRole));
     if (r && r.ok && Array.isArray(r.data && r.data.roles)) {
       const colorMap = new Map(nextList.map(item => [item.id, item.color]));
+      const tagsMap = new Map(nextList.map(item => [item.id, item.tags]));
       customRolesList = r.data.roles.map(unpackRole).map(item => ({
         ...item,
         from: item.from || "Tora MOD",
         intro: item.intro || (item.descLines && item.descLines[0]) || "",
-        color: item.color || colorMap.get(item.id) || defaultCampColors[item.camp] || "#38bdf8"
+        color: item.color || colorMap.get(item.id) || defaultCampColors[item.camp] || "#38bdf8",
+        tags: item.tags || tagsMap.get(item.id) || []
       }));
       store.set("tora-roles-cache", JSON.stringify(customRolesList));
       renderRolesDisplay();
@@ -2198,35 +2384,6 @@ async function saveRolesToServer(nextList) {
   } catch (e) {}
 
   return true;
-}
-
-async function offerLocalRoleUpload() {
-  let local = null;
-  try { local = JSON.parse(store.get("tora-custom-roles") || "null"); } catch (e) {}
-  if (!Array.isArray(local) || local.length === 0) return;
-  await fetchServerRoles();
-  if (!rolesFromServer) return;
-  const serverEmpty = customRolesList === defaultRoles;
-  const msg = currentLang === 'en'
-    ? `This browser has ${local.length} role(s) saved only locally. Upload them to the bot so everyone can see them?`
-    : `このブラウザにだけ保存されている役職が ${local.length} 件あります。bot に保存して全員に見えるようにしますか？`;
-  if (!confirm(msg)) return;
-  const base = serverEmpty ? [] : customRolesList.slice();
-  const ids = new Set(base.map(r => r.id));
-  local.forEach(r => {
-    if (!r || ids.has(r.id)) return;
-    base.push({
-      ...r,
-      from: r.from || "Tora MOD",
-      intro: r.intro || (r.descLines && r.descLines[0]) || "",
-      color: r.color || defaultCampColors[r.camp] || "#38bdf8",
-      settingsList: (r.settingsList || []).map(s => s.type ? s : { name: s.name, type: "text", text: s.detail || "" })
-    });
-  });
-  if (await saveRolesToServer(base)) {
-    store.remove("tora-custom-roles");
-    alert(currentLang === 'en' ? "Uploaded!" : "bot に保存しました！");
-  }
 }
 
 function collectSettings(containerId) {
@@ -2272,11 +2429,13 @@ async function saveRoleDirectlyByAdmin() {
   const name = document.getElementById("adminRoleName").value.trim();
   const camp = document.getElementById("adminRoleCamp").value;
   
-  // 移植元1・2の統合（最大2つ）
   const from1 = document.getElementById("adminRoleFrom1").value;
   const from2 = document.getElementById("adminRoleFrom2").value;
   const fromList = [from1, from2].filter(Boolean);
   const from = fromList.length > 0 ? fromList.join(", ") : "Tora MOD";
+
+  // タグ取得
+  const selectedTags = Array.from(document.querySelectorAll("#adminRoleTagsGroup input:checked")).map(cb => cb.value);
 
   const intro = document.getElementById("adminRoleIntro").value.trim();
   const mode = document.getElementById("adminRoleMode").value;
@@ -2294,9 +2453,9 @@ async function saveRoleDirectlyByAdmin() {
   const base = customRolesList;
   let next;
   if (editId) {
-    next = base.map(r => r.id === editId ? { ...r, name, camp, from, intro: roleIntro, mode, color, descLines, settingsList } : r);
+    next = base.map(r => r.id === editId ? { ...r, name, camp, from, intro: roleIntro, mode, color, tags: selectedTags, descLines, settingsList } : r);
   } else {
-    next = base.concat([{ id: `role-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name, camp, from, intro: roleIntro, mode, color, descLines, settingsList }]);
+    next = base.concat([{ id: `role-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name, camp, from, intro: roleIntro, mode, color, tags: selectedTags, descLines, settingsList }]);
   }
 
   await saveRolesToServer(next);
@@ -2317,7 +2476,6 @@ function editRoleByAdmin(roleId, event) {
   document.getElementById("adminRoleName").value = target.name;
   document.getElementById("adminRoleCamp").value = target.camp;
   
-  // 移植元1・2の展開
   const fromParts = (target.from || "Tora MOD").split(",").map(s => s.trim());
   const sel1 = document.getElementById("adminRoleFrom1");
   const sel2 = document.getElementById("adminRoleFrom2");
@@ -2328,6 +2486,12 @@ function editRoleByAdmin(roleId, event) {
   } else {
     sel2.value = "";
   }
+
+  // タグ反映
+  const tags = target.tags || [];
+  document.querySelectorAll("#adminRoleTagsGroup input").forEach(cb => {
+    cb.checked = tags.includes(cb.value);
+  });
 
   document.getElementById("adminRoleIntro").value = target.intro || "";
   document.getElementById("adminRoleMode").value = target.mode || "両方";
@@ -2361,6 +2525,7 @@ function cancelRoleEdit() {
   document.getElementById("adminRoleIntro").value = "";
   document.getElementById("adminRoleFrom1").value = "Tora MOD";
   document.getElementById("adminRoleFrom2").value = "";
+  document.querySelectorAll("#adminRoleTagsGroup input").forEach(cb => { cb.checked = false; });
   document.getElementById("adminRoleDesc").value = "";
   document.getElementById("adminRoleColor").value = defaultCampColors["インポスター"];
   updateAdminColorPreview(defaultCampColors["インポスター"]);
@@ -2397,6 +2562,7 @@ async function moveRoleOrder(roleId, direction, event) {
 }
 
 let activeRoleFilter = "all";
+let activeTagFilter = "all";
 let activeModeFilter = "all";
 let activeFromFilter = "all";
 let currentRoleSort = "custom";
@@ -2417,6 +2583,13 @@ function selectFilter(btn, campName) {
   document.querySelectorAll(".filter-tags .filter-btn").forEach(b => b.classList.remove("active"));
   if (btn) btn.classList.add("active");
   activeRoleFilter = campName;
+  renderRolesDisplay();
+}
+
+function selectTagFilter(btn, tagName) {
+  document.querySelectorAll(".role-tag-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  activeTagFilter = tagName;
   renderRolesDisplay();
 }
 
@@ -2453,23 +2626,37 @@ function campLabel(camp) {
   return camp;
 }
 
+/* =========================================================
+   🐾 役職一覧描画（隠し役職トラくん・泰然 ＆ タグ対応）
+   ========================================================= */
 function renderRolesDisplay() {
   const container = document.getElementById("rolesListDisplay");
   if (!container) return;
   const searchVal = document.getElementById("roleSearchInput").value.toLowerCase().trim();
   const countEl = document.getElementById("roleSearchCount");
 
-  let filtered = customRolesList.filter(r => {
+  // 「トラ」または「泰然」で隠し役職をリストに一時追加
+  const isSecretMatch = (searchVal.includes("トラ") || searchVal.includes("泰然") || searchVal.includes("tora") || searchVal.includes("taizen"));
+  let listToSearch = customRolesList.slice();
+  if (isSecretMatch) {
+    if (!listToSearch.some(r => r.id === SECRET_ROLE_TORA_TAIZEN.id)) {
+      listToSearch.unshift(SECRET_ROLE_TORA_TAIZEN);
+    }
+  }
+
+  let filtered = listToSearch.filter(r => {
     const matchCamp = (activeRoleFilter === "all" || (r.camp || "").includes(activeRoleFilter));
     const matchMode = (activeModeFilter === "all" || r.mode === activeModeFilter || r.mode === "両方");
     const matchFrom = (activeFromFilter === "all" || (r.from || "").toLowerCase().includes(activeFromFilter.toLowerCase()));
+    const matchTag = (activeTagFilter === "all" || (r.tags && r.tags.includes(activeTagFilter)));
     const matchSearch = (!searchVal || 
       (r.name || "").toLowerCase().includes(searchVal) || 
       (r.intro || "").toLowerCase().includes(searchVal) ||
       (r.from || "").toLowerCase().includes(searchVal) ||
+      (r.tags && r.tags.some(t => t.toLowerCase().includes(searchVal))) ||
       (r.descLines && r.descLines.join(" ").toLowerCase().includes(searchVal))
     );
-    return matchCamp && matchMode && matchFrom && matchSearch;
+    return matchCamp && matchMode && matchFrom && matchTag && matchSearch;
   });
 
   if (currentRoleSort === "name-asc") {
@@ -2513,9 +2700,16 @@ function renderRolesDisplay() {
     nameEl.textContent = r.name;
     titleRow.appendChild(nameEl);
 
+    // 移植元バッジ（最大2つ）
     if (r.from) {
       const badges = createFromBadges(r.from);
       badges.forEach(b => titleRow.appendChild(b));
+    }
+
+    // タグバッジ表示（キル、ベント、単独、共存、タスク）
+    if (r.tags && r.tags.length > 0) {
+      const tagBadges = createTagBadges(r.tags);
+      tagBadges.forEach(tb => titleRow.appendChild(tb));
     }
 
     infoWrap.appendChild(titleRow);
@@ -2533,7 +2727,7 @@ function renderRolesDisplay() {
     const right = document.createElement("div");
     right.style.cssText = "display: flex; align-items: center; gap: 6px;";
     
-    if (isAdmin) {
+    if (isAdmin && !r.secret) {
       if (currentRoleSort === "custom") {
         const upBtn = document.createElement("button");
         upBtn.type = "button"; upBtn.className = "role-order-btn"; upBtn.textContent = "▲";
@@ -2568,7 +2762,55 @@ function renderRolesDisplay() {
   });
 }
 
+/* =========================================================
+   🐾 URLルーティング（リンク同期 ＆ ディープリンク）
+   ========================================================= */
+function navigateTo(page, param) {
+  if (page === 'role' && param) {
+    location.hash = `role/${encodeURIComponent(param)}`;
+  } else if (page === 'roles') {
+    location.hash = param && param !== 'all' ? `roles/${encodeURIComponent(param)}` : 'roles';
+  } else {
+    location.hash = page;
+  }
+}
+
+function handleRouteHash() {
+  const hash = location.hash.replace(/^#\/?/, "");
+  if (!hash) {
+    showPageInternal('home');
+    return;
+  }
+
+  const parts = hash.split("/");
+  const mainRoute = parts[0];
+  const subParam = parts[1] ? decodeURIComponent(parts[1]) : null;
+
+  if (mainRoute === 'role' && subParam) {
+    // 役職詳細への直リンク
+    let target = customRolesList.find(r => r.id === subParam || r.name === subParam);
+    if (!target && (subParam === SECRET_ROLE_TORA_TAIZEN.id || subParam.includes("トラ") || subParam.includes("泰然"))) {
+      target = SECRET_ROLE_TORA_TAIZEN;
+    }
+    if (target) {
+      showRoleDetailInternal(target);
+      return;
+    }
+    showPageInternal('roles');
+  } else if (mainRoute === 'roles') {
+    showPageInternal('roles', subParam || 'all');
+  } else {
+    showPageInternal(mainRoute);
+  }
+}
+
+window.addEventListener('hashchange', handleRouteHash);
+
 function showRoleDetail(role) {
+  navigateTo('role', role.id || role.name);
+}
+
+function showRoleDetailInternal(role) {
   const roleColor = getRoleColor(role);
 
   document.querySelectorAll("#page-role-detail .detail-section-title").forEach(el => {
@@ -2584,6 +2826,16 @@ function showRoleDetail(role) {
   const badges = createFromBadges(role.from || "Tora MOD");
   badges.forEach(b => badgesWrap.appendChild(b));
 
+  // タグバッジ
+  const tagsWrap = document.getElementById("detailRoleTagsWrap");
+  tagsWrap.innerHTML = "";
+  if (role.tags && role.tags.length > 0) {
+    createTagBadges(role.tags).forEach(tb => tagsWrap.appendChild(tb));
+    document.getElementById("detailRoleTagsText").textContent = role.tags.map(t => `#${t}`).join("  ");
+  } else {
+    document.getElementById("detailRoleTagsText").textContent = currentLang === 'en' ? "None" : "なし";
+  }
+
   const introEl = document.getElementById("detailRoleIntro");
   const introSec = document.getElementById("detailIntroSection");
   if (role.intro) {
@@ -2595,7 +2847,6 @@ function showRoleDetail(role) {
 
   document.getElementById("detailRoleCamp").textContent = campLabel(role.camp);
   
-  // 詳細のFrom文字列テキスト表示
   const fromParts = (role.from || "Tora MOD").split(",").map(s => s.trim()).filter(Boolean);
   document.getElementById("detailRoleFrom").innerHTML = fromParts.map(f => formatFromBadgeHtml(f)).join(" / ");
 
@@ -2638,11 +2889,41 @@ function showRoleDetail(role) {
     tableBody.appendChild(tr);
   }
 
-  showPage("role-detail");
+  showPageInternal("role-detail");
+}
+
+function showPage(pageName, filterCategory) {
+  navigateTo(pageName, filterCategory);
+}
+
+function showPageInternal(pageName, filterCategory) {
+  document.querySelectorAll(".page-view").forEach(el => el.classList.remove("active"));
+  
+  const targetPage = document.getElementById(`page-${pageName}`);
+  if (targetPage) targetPage.classList.add("active");
+
+  if (pageName === 'roles') {
+    if (filterCategory) {
+      activeRoleFilter = filterCategory;
+      document.querySelectorAll(".filter-tags .filter-btn").forEach(btn => btn.classList.remove("active"));
+      const cls = { all: "all", "インポスター": "impostor", "マッドメイト": "madmate", "クルーメイト": "crewmate", "第三陣営": "neutral", "コンビネーション": "combination", "属性": "modifier", "幽霊役職": "ghost" }[filterCategory];
+      const targetBtn = cls ? document.querySelector(`.filter-tags .filter-btn.${cls}`) : null;
+      if (targetBtn) targetBtn.classList.add("active");
+    }
+    renderRolesDisplay();
+  } else if (pageName === 'credits') {
+    renderCreditsDisplay();
+  } else if (pageName === 'bug-list') {
+    fetchBugList();
+  }
+
+  document.getElementById("sidebar").classList.remove("show");
+  document.getElementById("sidebarOverlay").classList.remove("show");
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /* ==========================================================================
-   📜 クレジット（移植元MODマスターデータ＆役職管理）
+   📜 クレジット
    ========================================================================== */
 const CREDIT_MODS = [
   { id: "Among Us", name: "Among Us (公式 / Innersloth)", color: "#ffffff", url: "https://innersloth.com/gameAmongUs.php", tag: "Official Game" },
@@ -2716,7 +2997,6 @@ function renderCreditsDisplay() {
     if (!extraCreditsRoles[mod.id]) extraCreditsRoles[mod.id] = [];
     const currentList = extraCreditsRoles[mod.id];
 
-    // 役職一覧にあって、まだリストにない役職があれば追加（2つの移植元どちらにも対応）
     const fromRoles = customRolesList.filter(r => (r.from || "").toLowerCase().includes(mod.id.toLowerCase()));
     fromRoles.forEach(r => {
       if (!currentList.some(name => name.toLowerCase() === r.name.toLowerCase())) {
@@ -2872,32 +3152,6 @@ function toggleCustomOriginInput(idx) {
 function toggleSidebar() {
   document.getElementById("sidebar").classList.toggle("show");
   document.getElementById("sidebarOverlay").classList.toggle("show");
-}
-
-function showPage(pageName, filterCategory) {
-  document.querySelectorAll(".page-view").forEach(el => el.classList.remove("active"));
-  
-  const targetPage = document.getElementById(`page-${pageName}`);
-  if (targetPage) targetPage.classList.add("active");
-
-  if (pageName === 'roles') {
-    if (filterCategory) {
-      activeRoleFilter = filterCategory;
-      document.querySelectorAll(".filter-tags .filter-btn").forEach(btn => btn.classList.remove("active"));
-      const cls = { all: "all", "インポスター": "impostor", "マッドメイト": "madmate", "クルーメイト": "crewmate", "第三陣営": "neutral", "コンビネーション": "combination", "属性": "modifier", "幽霊役職": "ghost" }[filterCategory];
-      const targetBtn = cls ? document.querySelector(`.filter-tags .filter-btn.${cls}`) : null;
-      if (targetBtn) targetBtn.classList.add("active");
-    }
-    renderRolesDisplay();
-  } else if (pageName === 'credits') {
-    renderCreditsDisplay();
-  } else if (pageName === 'bug-list') {
-    fetchBugList();
-  }
-
-  document.getElementById("sidebar").classList.remove("show");
-  document.getElementById("sidebarOverlay").classList.remove("show");
-  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function toggleFaq(item) { item.classList.toggle("open"); }
@@ -3073,12 +3327,10 @@ async function handleSuggestSubmit(event) {
   const camp = val("roleCamp");
   const color = document.getElementById("suggestRoleColor").value || defaultCampColors[camp] || "#ff4d4d";
   
-  // 移植元1・2の処理（最大2つ）
   let origin = "";
   if (currentProposalType === 'port') {
     const sel1 = val("originModSelect1");
     const origin1 = (sel1 === "その他") ? val("originModName1") : sel1;
-    
     const sel2 = val("originModSelect2");
     let origin2 = "";
     if (sel2 && sel2 !== "なし") {
@@ -3087,12 +3339,16 @@ async function handleSuggestSubmit(event) {
     origin = [origin1, origin2].filter(Boolean).join(", ");
   }
 
+  // 提案タグ取得
+  const selectedTags = Array.from(document.querySelectorAll("#suggestRoleTagsGroup input:checked")).map(cb => cb.value);
+
   const payload = {
     type: currentProposalType,
     mode: val("modMode"),
     camp,
     color,
     origin,
+    tags: selectedTags,
     intro: val("roleIntro"),
     desc: val("roleDesc"),
     settings: collectSettings("settingItemsContainer")
@@ -3306,8 +3562,17 @@ function handleGlobalSearch(keyword) {
     item.desc.toLowerCase().includes(q)
   );
 
-  customRolesList.forEach(r => {
-    if ((r.name || "").toLowerCase().includes(q) || (r.intro || "").toLowerCase().includes(q) || (r.from || "").toLowerCase().includes(q) || (r.descLines && r.descLines.join(" ").toLowerCase().includes(q))) {
+  let searchRoles = customRolesList.slice();
+  if (q.includes("トラ") || q.includes("泰然") || q.includes("tora") || q.includes("taizen")) {
+    searchRoles.unshift(SECRET_ROLE_TORA_TAIZEN);
+  }
+
+  searchRoles.forEach(r => {
+    if ((r.name || "").toLowerCase().includes(q) || 
+        (r.intro || "").toLowerCase().includes(q) || 
+        (r.from || "").toLowerCase().includes(q) || 
+        (r.tags && r.tags.some(t => t.toLowerCase().includes(q))) ||
+        (r.descLines && r.descLines.join(" ").toLowerCase().includes(q))) {
       results.push({
         type: "役職", typeEn: "Role",
         title: r.name, titleEn: r.name,
@@ -3328,7 +3593,7 @@ function handleGlobalSearch(keyword) {
     a.onclick = () => {
       closeGlobalSearch();
       if (res.role) showRoleDetail(res.role);
-      else showPage(res.page);
+      else navigateTo(res.page);
     };
     const box = document.createElement("div");
     const t = document.createElement("div");
@@ -3427,12 +3692,152 @@ window.addEventListener("keydown", function(e) {
   }
 });
 
+/* =========================================================
+   🐾 1〜2分放置で現れる茶白猫（とことこ歩く＆丸くなって眠る＆逃走）
+   ========================================================= */
+let idleTimer = null;
+let idleCatState = 'idle'; // 'walking', 'sleeping', 'running', 'none'
+let catAnimReq = null;
+const IDLE_TIME_MS = 90 * 1000; // 90秒（1分30秒）放置で出現
+
+function resetIdleTimer() {
+  if (idleCatState === 'sleeping' || idleCatState === 'walking') {
+    catWakeUpAndFlee();
+  }
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(triggerIdleCat, IDLE_TIME_MS);
+}
+
+['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll'].forEach(evt => {
+  window.addEventListener(evt, resetIdleTimer, { passive: true });
+});
+
+function triggerIdleCat() {
+  if (idleCatState !== 'none' && idleCatState !== 'idle') return;
+  idleCatState = 'walking';
+
+  const container = document.getElementById("idleCatContainer");
+  const svg = document.getElementById("catSvg");
+  const eyesOpen = document.getElementById("catEyesOpen");
+  const eyesClosed = document.getElementById("catEyesClosed");
+  const bubble = document.getElementById("catBubble");
+  const surprise = document.getElementById("catSurprise");
+
+  eyesOpen.style.display = "block";
+  eyesClosed.style.display = "none";
+  bubble.style.opacity = "0";
+  surprise.style.opacity = "0";
+  surprise.style.transform = "scale(0.5)";
+  svg.className = "cat-anim-walk";
+  svg.style.transform = "scaleX(1)";
+
+  // 左端から画面中央へ
+  const targetX = Math.max(10, (window.innerWidth / 2) - 45);
+  let currentX = -130;
+  container.style.display = "block";
+  container.style.transform = `translateX(${currentX}px)`;
+
+  const speed = 1.35; // 歩く速度
+  function stepWalk() {
+    if (idleCatState !== 'walking') return;
+    currentX += speed;
+    container.style.transform = `translateX(${currentX}px)`;
+    if (currentX < targetX) {
+      catAnimReq = requestAnimationFrame(stepWalk);
+    } else {
+      catFallAsleep();
+    }
+  }
+  catAnimReq = requestAnimationFrame(stepWalk);
+}
+
+function catFallAsleep() {
+  idleCatState = 'sleeping';
+  const svg = document.getElementById("catSvg");
+  const eyesOpen = document.getElementById("catEyesOpen");
+  const eyesClosed = document.getElementById("catEyesClosed");
+  const bubble = document.getElementById("catBubble");
+
+  eyesOpen.style.display = "none";
+  eyesClosed.style.display = "block";
+  svg.className = "cat-anim-sleep";
+  
+  // 少し待ってから Zzz... を出す
+  setTimeout(() => {
+    if (idleCatState === 'sleeping') {
+      bubble.style.opacity = "1";
+    }
+  }, 600);
+}
+
+function catWakeUpAndFlee() {
+  if (idleCatState !== 'sleeping' && idleCatState !== 'walking') return;
+  idleCatState = 'running';
+  cancelAnimationFrame(catAnimReq);
+
+  const container = document.getElementById("idleCatContainer");
+  const svg = document.getElementById("catSvg");
+  const eyesOpen = document.getElementById("catEyesOpen");
+  const eyesClosed = document.getElementById("catEyesClosed");
+  const bubble = document.getElementById("catBubble
+  function catWakeUpAndFlee() {
+  if (idleCatState !== 'sleeping' && idleCatState !== 'walking') return;
+  idleCatState = 'running';
+  cancelAnimationFrame(catAnimReq);
+
+  const container = document.getElementById("idleCatContainer");
+  const svg = document.getElementById("catSvg");
+  const eyesOpen = document.getElementById("catEyesOpen");
+  const eyesClosed = document.getElementById("catEyesClosed");
+  const bubble = document.getElementById("catBubble");
+  const surprise = document.getElementById("catSurprise");
+
+  // すやすや解除・目をパッと開く
+  bubble.style.opacity = "0";
+  eyesOpen.style.display = "block";
+  eyesClosed.style.display = "none";
+  svg.className = ""; // 寝息アニメーション停止
+
+  // 「！」を表示してびっくり
+  surprise.style.opacity = "1";
+  surprise.style.transform = "scale(1.2)";
+
+  // 0.2秒後にダッシュで右端へ逃走
+  setTimeout(() => {
+    surprise.style.opacity = "0";
+    svg.className = "cat-anim-walk";
+    
+    // 現在のX座標を取得
+    const matrix = new WebKitCSSMatrix(window.getComputedStyle(container).transform);
+    let curX = matrix.m41;
+    const fleeSpeed = 14; // 走って逃げる速度
+
+    function stepFlee() {
+      curX += fleeSpeed;
+      container.style.transform = `translateX(${curX}px)`;
+      if (curX < window.innerWidth + 120) {
+        requestAnimationFrame(stepFlee);
+      } else {
+        // 画面外に消えたらリセット
+        container.style.display = "none";
+        idleCatState = 'idle';
+      }
+    }
+    requestAnimationFrame(stepFlee);
+  }, 220);
+}
+
+/* =========================================================
+   初期化処理
+   ========================================================= */
 applyTheme(savedTheme);
 applyFontSize(savedFontSize);
 applyLanguage(currentLang);
 fetchServerSettings();
 fetchServerRoles();
 renderCreditsDisplay();
+handleRouteHash(); // URLハッシュ（リンク）の初期読み込み
+resetIdleTimer();  // 放置検知タイマースタート
 
 document.getElementById("settingsModal").addEventListener("click", function(e) {
   if (e.target === this) closeSettings();
