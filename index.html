@@ -422,7 +422,7 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
     <h1 data-ja="役職一覧" data-en="Role List">役職一覧</h1>
     <div class="subtitle"><span class="tora-text">Tora</span> MOD Roles</div>
 
-    <!-- 管理者枠 (隠し役職スイッチ追加) -->
+    <!-- 管理者枠 -->
     <div id="adminRoleAddBox" class="admin-custom-box" style="display: none;">
       <label class="form-label" id="adminRoleBoxTitle" style="color: #fbbf24;">[ADMIN] 役職の直接追加 / 編集</label>
       <input type="hidden" id="editingRoleId">
@@ -469,7 +469,7 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
       </div>
     </div>
 
-    <!-- 検索 & フィルター -->
+    <!-- 検索 & フィルター (プレースホルダー変更済み) -->
     <section class="search-container">
       <div class="search-box-wrapper">
         <svg class="search-icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -909,7 +909,7 @@ function showAuthStatus(msg) {
   const el = $("authStatusMsg"); el.textContent = msg; el.className = "form-status error"; el.style.display = "block";
 }
 
-/* Bot 連携 & 管理機能 */
+/* Bot 連携 & 管理機能（修正済み） */
 const BOT_SERVER_URL = (store.get("tora-bot-url-override") || "https://discord-bot-z6cl.onrender.com/").replace(/\/+$/, "") + "/";
 let adminKey = store.get("tora-admin-key") || "", isAdmin = !!adminKey, isPaused = false, announcementText = "";
 let menuSecretTapCount = 0, menuSecretTimeout;
@@ -945,23 +945,46 @@ function updateAdminUI() {
   renderCreditsDisplay();
 }
 
+/* 管理者キー認証 (Bot側のx-admin-keyヘッダー仕様に修正) */
 async function handleMenuSecretTap() {
   menuSecretTapCount++; clearTimeout(menuSecretTimeout);
   menuSecretTimeout = setTimeout(() => { menuSecretTapCount = 0; }, 3500);
   if (menuSecretTapCount < 10) return;
   menuSecretTapCount = 0;
   if (isAdmin) {
-    if (confirm("管理者モードを解除しますか？")) {
+    if (confirm("現在【管理者モード】です。管理者モードを解除しますか？")) {
       isAdmin = false; adminKey = ""; store.remove("tora-admin-key"); updateAdminUI();
+      alert("管理者モードを解除しました。");
     }
     return;
   }
-  const k = prompt("管理者キーを入力してください:"); if (!k) return;
-  const res = await api("POST", "api/admin/verify", { key: k });
-  if (res.ok) {
-    adminKey = k; isAdmin = true; store.set("tora-admin-key", k); updateAdminUI();
-    alert("🎉 管理者モードを有効化しました！");
-  } else alert("管理者キーが正しくありません。");
+  const key = prompt("管理者キーを入力してください:");
+  if (key === null || key === "") return;
+
+  let r = null;
+  try {
+    const res = await fetch(BOT_SERVER_URL + "api/admin/verify", {
+      method: "POST",
+      headers: { "x-admin-key": key }
+    });
+    r = { ok: res.ok, status: res.status };
+  } catch (e) {}
+
+  if (!r || r.status >= 500) {
+    alert(r && r.status === 503
+      ? "bot 側で管理者キーが設定されていません。"
+      : "現在はbotが落ちているか起動中です。しばらくお待ちください。（起動まで数分かかる場合があります）");
+    return;
+  }
+  if (!r.ok) {
+    alert("管理者キーが正しくありません。");
+    return;
+  }
+
+  adminKey = key; isAdmin = true;
+  store.set("tora-admin-key", key);
+  updateAdminUI();
+  alert("🎉 管理者モードを有効化しました！\n・役職の直接追加・編集・削除\n・隠し役職設定\n・お知らせ掲載＆受付停止スイッチが利用可能になりました。");
 }
 
 async function setAnnouncement() {
@@ -1527,7 +1550,8 @@ function collectSettings(cid) {
 (function initOptions() {
   $$(".origin-select-box").forEach(sel => {
     let h = "";
-    if (sel.classList.contains("with-all")) h += '<option value="all">すべての移植元</option>';
+    if (sel.classList.contains("with-al
+      l")) h += '<option value="all">すべての移植元</option>';
     if (sel.classList.contains("optional")) h += '<option value="">なし (1つのみ)</option>';
     ORIGIN_MODS.forEach(m => h += `<option value="${m}">${m}</option>`);
     sel.innerHTML = h;
