@@ -372,7 +372,7 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
     <div id="adminAnnouncementBox" class="admin-custom-box" style="display: none;">
       <label class="form-label" style="color: #fbbf24;">[ADMIN] サイト内お知らせ設定</label>
       <input type="text" id="adminNoticeInput" class="form-input" placeholder="例：新役職テストプレイ開催中！">
-      <div style="display: flex; gap: 8px; margin: 8px 0 16px;">
+      <div style="display: flex; gap: 8px; margin-8px 0 16px;">
         <button type="button" class="submit-btn admin" style="margin:0; flex:1;" onclick="setAnnouncement()">掲載</button>
         <button type="button" class="submit-btn danger" style="margin:0; width:auto; padding:10px 16px;" onclick="removeAnnouncement()">削除</button>
       </div>
@@ -469,7 +469,7 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
       </div>
     </div>
 
-    <!-- 検索 & フィルター (プレースホルダー変更済み) -->
+    <!-- 検索 & フィルター -->
     <section class="search-container">
       <div class="search-box-wrapper">
         <svg class="search-icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -675,7 +675,7 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
     </section>
   </div>
 
-  <!-- ⑦ FAQ (回答完全復元) -->
+  <!-- ⑦ FAQ -->
   <div id="page-faq" class="page-view">
     <h1 data-ja="よくある質問 (FAQ)" data-en="FAQ">よくある質問 (FAQ)</h1><div class="subtitle">FAQ</div>
     <section class="info-card">
@@ -801,7 +801,7 @@ const FROM_COLORS = {
   "The Other Roles": "#ff1111", "Tora MOD": "#DDBB99"
 };
 
-/* クレジット初期マスタ */
+/* クレジットマスタ */
 const CREDIT_MODS = [
   { id: "Among Us", name: "Among Us (公式 / Innersloth)", color: "#ffffff", url: "https://innersloth.com/gameAmongUs.php" },
   { id: "au.libhalt.net", name: "au.libhalt.net (au.)", color: "#ffffff", url: "" },
@@ -846,7 +846,7 @@ let customRolesList = [
 ];
 try { const c = JSON.parse(store.get("tora-roles-cache") || "null"); if (Array.isArray(c)) customRolesList = c; } catch(e){}
 
-/* Firebase設定 & ログイン */
+/* Firebase初期化 */
 let authInstance = null, currentUser = null, authCurrentTab = 'login';
 try {
   firebase.initializeApp({
@@ -909,7 +909,7 @@ function showAuthStatus(msg) {
   const el = $("authStatusMsg"); el.textContent = msg; el.className = "form-status error"; el.style.display = "block";
 }
 
-/* Bot 連携 & 管理機能（修正済み） */
+/* Bot 連携 & 管理認証（完全修正版） */
 const BOT_SERVER_URL = (store.get("tora-bot-url-override") || "https://discord-bot-z6cl.onrender.com/").replace(/\/+$/, "") + "/";
 let adminKey = store.get("tora-admin-key") || "", isAdmin = !!adminKey, isPaused = false, announcementText = "";
 let menuSecretTapCount = 0, menuSecretTimeout;
@@ -1293,7 +1293,6 @@ function renderRolesDisplay() {
   const q = $("roleSearchInput").value.toLowerCase().trim();
 
   let filtered = customRolesList.filter(r => {
-    // 隠し役職は検索ワードがない場合は絶対に表示しない
     if (r.secret && !q) return false;
 
     return (activeRoleFilter === "all" || (r.camp||"").includes(activeRoleFilter)) &&
