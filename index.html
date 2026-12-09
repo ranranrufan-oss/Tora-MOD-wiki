@@ -321,7 +321,7 @@ body.light .plan-badge { color: #a46a36; border-color: #d8bca0; }
   border: 1px solid rgba(221, 187, 153, 0.35);
   background: rgba(221, 187, 153, 0.16);
   color: #DDBB99;
-  white-space: nowrap;
+  white-space: nowrap; display: inline-flex; align-items: center; gap: 3px;
 }
 
 .role-order-btn, .credit-order-btn {
@@ -659,7 +659,7 @@ select {
 
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
-<!-- サイドバー (絵文字なし) -->
+<!-- サイドバー -->
 <nav class="sidebar" id="sidebar">
   <div class="sidebar-header">
     <h3 onclick="handleMenuSecretTap()"><span id="sidebarMenuTitle" data-ja="メニュー" data-en="Menu">メニュー</span> <span id="adminBadge" class="admin-badge" style="display: none;">ADMIN</span></h3>
@@ -858,7 +858,7 @@ select {
     <h1 data-ja="役職一覧" data-en="Role List">役職一覧</h1>
     <div class="subtitle"><span style="color: #DDBB99 !important;">Tora</span> MOD Roles</div>
 
-    <!-- 管理者（ADMIN）役職追加・編集枠 -->
+    <!-- 管理者（ADMIN）役職追加・編集枠 (From最大2つ対応) -->
     <div id="adminRoleAddBox" class="admin-custom-box" style="display: none;">
       <label class="form-label" id="adminRoleBoxTitle" style="color: #fbbf24;" data-ja="[ADMIN] 役職の直接追加 / 編集" data-en="[ADMIN] Add / Edit Custom Role">[ADMIN] 役職の直接追加 / 編集</label>
       <input type="hidden" id="editingRoleId" value="">
@@ -876,11 +876,11 @@ select {
         </select>
       </div>
 
-      <!-- 移植元 (From) & 対応モード -->
+      <!-- 移植元 (From 1 & 2: 最大2つ) & 対応モード -->
       <div class="form-row" style="margin-top: 10px;">
         <div>
-          <label class="form-label" style="font-size: 13px;"><span data-ja="移植元 (From)" data-en="Original Mod (From)">移植元 (From)</span></label>
-          <select id="adminRoleFrom" class="form-select">
+          <label class="form-label" style="font-size: 13px;"><span data-ja="移植元 1 (From 1)" data-en="Original Mod 1 (From 1)">移植元 1 (From 1)</span></label>
+          <select id="adminRoleFrom1" class="form-select">
             <option value="Tora MOD">Tora MOD (オリジナル)</option>
             <option value="Among Us">Among Us (公式)</option>
             <option value="SuperNewRoles">SuperNewRoles</option>
@@ -900,6 +900,31 @@ select {
           </select>
         </div>
         <div>
+          <label class="form-label" style="font-size: 13px;"><span data-ja="移植元 2 (From 2: 任意)" data-en="Original Mod 2 (From 2: Optional)">移植元 2 (From 2: 任意)</span></label>
+          <select id="adminRoleFrom2" class="form-select">
+            <option value="" data-ja="なし (1つのみ)" data-en="None (1 only)">なし (1つのみ)</option>
+            <option value="Tora MOD">Tora MOD (オリジナル)</option>
+            <option value="Among Us">Among Us (公式)</option>
+            <option value="SuperNewRoles">SuperNewRoles</option>
+            <option value="Nebula on the Ship">Nebula on the Ship (Nos)</option>
+            <option value="Uchu addon">Uchu addon</option>
+            <option value="The Other Roles: GM Edition">The Other Roles: GM Edition</option>
+            <option value="The Other Roles">The Other Roles (TOR)</option>
+            <option value="Extreme Roles">Extreme Roles (EXR)</option>
+            <option value="Town Of Host K">Town Of Host K (TOHK)</option>
+            <option value="Town of Us">Town of Us (TOU)</option>
+            <option value="Town of Host">Town of Host (TOH)</option>
+            <option value="Town Of Host Y">Town Of Host Y</option>
+            <option value="Town Of Host PKO">Town Of Host PKO (TOH-PKO)</option>
+            <option value="Sheriff Mod">Sheriff Mod</option>
+            <option value="au.libhalt.net">au.libhalt.net (au.)</option>
+            <option value="その他">その他</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row" style="margin-top: 10px;">
+        <div>
           <label class="form-label" style="font-size: 13px;"><span data-ja="対応モード" data-en="Mode">対応モード</span></label>
           <select id="adminRoleMode" class="form-select">
             <option value="両方" data-ja="両方 (ホスト・クライアント)" data-en="Both">両方 (ホスト・クライアント)</option>
@@ -907,25 +932,22 @@ select {
             <option value="クライアントMOD" data-ja="クライアントMODのみ" data-en="Client-only">クライアントMODのみ</option>
           </select>
         </div>
+        <div class="role-color-picker-wrap" style="margin-top: 22px;">
+          <input type="color" id="adminRoleColor" class="color-picker-input" value="#ff4d4d" oninput="updateAdminColorPreview(this.value)">
+          <div style="flex: 1;">
+            <label class="form-label" style="margin: 0; font-size: 13px;">
+              <span data-ja="シンボルカラー" data-en="Symbol Color">シンボルカラー</span>:
+              <span id="adminColorPreviewDot" class="color-preview-circle" style="background: #ff4d4d;"></span>
+            </label>
+            <span style="font-size: 11px; color: var(--sub);" data-ja="一覧の丸印等の色" data-en="Dot & border color">一覧の丸印等の色</span>
+          </div>
+        </div>
       </div>
 
       <!-- イントロ -->
       <div style="margin-top: 10px;">
         <label class="form-label" style="font-size: 13px;"><span data-ja="役職イントロ (一行紹介・概要)" data-en="Role Intro (Short summary)">役職イントロ (一行紹介・概要)</span></label>
         <input type="text" id="adminRoleIntro" class="form-input" placeholder="一覧で役職名の下に表示される短い要約 (例: キルするたびにクールダウンが変動するギャンブラー)" data-placeholder-ja="一覧で役職名の下に表示される短い要約 (例: キルするたびにクールダウンが変動するギャンブラー)" data-placeholder-en="Short intro shown below role name">
-      </div>
-
-      <div class="form-row" style="margin-top: 10px;">
-        <div class="role-color-picker-wrap">
-          <input type="color" id="adminRoleColor" class="color-picker-input" value="#ff4d4d" oninput="updateAdminColorPreview(this.value)">
-          <div style="flex: 1;">
-            <label class="form-label" style="margin: 0; font-size: 13px;">
-              <span data-ja="役職シンボルカラー" data-en="Role Color">役職シンボルカラー</span>:
-              <span id="adminColorPreviewDot" class="color-preview-circle" style="background: #ff4d4d;"></span>
-            </label>
-            <span style="font-size: 11px; color: var(--sub);" data-ja="一覧の丸印（●）や詳細線の色に反映" data-en="Applies to dot & border">一覧の丸印（●）や詳細線の色に反映</span>
-          </div>
-        </div>
       </div>
 
       <textarea id="adminRoleDesc" class="form-textarea" style="min-height: 80px; margin-top: 10px;" placeholder="役職の詳しい説明文（改行ごとに箇条書きになります）" data-placeholder-ja="役職の詳しい説明文（改行ごとに箇条書きになります）" data-placeholder-en="Role description lines"></textarea>
@@ -1011,9 +1033,9 @@ select {
   <!-- ②-2 役職詳細画面 -->
   <div id="page-role-detail" class="page-view">
     <button type="button" class="back-btn" onclick="showPage('roles')" data-ja="‹ 役職一覧に戻る" data-en="‹ Back to Roles">‹ 役職一覧に戻る</button>
-    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap;">
       <h1 id="detailRoleName" style="margin: 0;">役職名</h1>
-      <span id="detailRoleFromBadge" class="role-from-badge">Tora MOD</span>
+      <div id="detailRoleFromBadgesWrap" style="display: inline-flex; gap: 6px; flex-wrap: wrap;"></div>
     </div>
     
     <div id="detailIntroSection">
@@ -1056,12 +1078,12 @@ select {
 
       <hr class="credit-section-divider">
 
-      <!-- クレジット本文表示エリア（役職一覧との自動連動＆ワンタップ追加・並び替え対応） -->
+      <!-- クレジット本文表示エリア -->
       <div id="creditsContentDisplay"></div>
     </section>
   </div>
 
-  <!-- ③ 役職提案ページ -->
+  <!-- ③ 役職提案ページ (From最大2つ選択対応) -->
   <div id="page-suggest" class="page-view">
     <h1 id="suggestPageTitle">役職の提案</h1>
     <div class="subtitle" id="suggestPageSubtitle">Role Suggestion</div>
@@ -1077,26 +1099,54 @@ select {
           <button type="button" class="type-switch-btn" id="btnTypePort" onclick="switchProposalType('port')" data-ja="移植案" data-en="Porting">移植案</button>
         </div>
 
+        <!-- 移植元選択エリア（最大2つ指定可能） -->
         <div class="form-group" id="originModGroup" style="display: none;">
-          <label class="form-label"><span data-ja="移植元のMOD名・ゲーム名" data-en="Original Mod / Game Name">移植元のMOD名・ゲーム名</span> <span class="req" data-ja="*必須" data-en="*Required">*必須</span></label>
-          <select id="originModSelect" class="form-select">
-            <option value="Among Us">Among Us (公式)</option>
-            <option value="SuperNewRoles">SuperNewRoles</option>
-            <option value="Nebula on the Ship">Nebula on the Ship (Nos)</option>
-            <option value="Uchu addon">Uchu addon</option>
-            <option value="The Other Roles: GM Edition">The Other Roles: GM Edition</option>
-            <option value="The Other Roles">The Other Roles (TOR)</option>
-            <option value="Extreme Roles">Extreme Roles (EXR)</option>
-            <option value="Town Of Host K">Town Of Host K (TOHK)</option>
-            <option value="Town of Us">Town of Us (TOU)</option>
-            <option value="Town of Host">Town of Host (TOH)</option>
-            <option value="Town Of Host Y">Town Of Host Y</option>
-            <option value="Town Of Host PKO">Town Of Host PKO (TOH-PKO)</option>
-            <option value="Sheriff Mod">Sheriff Mod</option>
-            <option value="au.libhalt.net">au.libhalt.net (au.)</option>
-            <option value="その他">その他 (自由記述)</option>
-          </select>
-          <input type="text" id="originModName" class="form-input" placeholder="「その他」の場合はMOD名・ゲーム名を入力" style="margin-top: 8px;">
+          <div class="form-row">
+            <div>
+              <label class="form-label"><span data-ja="移植元 1（メイン）" data-en="Original Mod 1 (Main)">移植元 1（メイン）</span> <span class="req" data-ja="*必須" data-en="*Required">*必須</span></label>
+              <select id="originModSelect1" class="form-select" onchange="toggleCustomOriginInput(1)">
+                <option value="Among Us">Among Us (公式)</option>
+                <option value="SuperNewRoles">SuperNewRoles</option>
+                <option value="Nebula on the Ship">Nebula on the Ship (Nos)</option>
+                <option value="Uchu addon">Uchu addon</option>
+                <option value="The Other Roles: GM Edition">The Other Roles: GM Edition</option>
+                <option value="The Other Roles">The Other Roles (TOR)</option>
+                <option value="Extreme Roles">Extreme Roles (EXR)</option>
+                <option value="Town Of Host K">Town Of Host K (TOHK)</option>
+                <option value="Town of Us">Town of Us (TOU)</option>
+                <option value="Town of Host">Town of Host (TOH)</option>
+                <option value="Town Of Host Y">Town Of Host Y</option>
+                <option value="Town Of Host PKO">Town Of Host PKO (TOH-PKO)</option>
+                <option value="Sheriff Mod">Sheriff Mod</option>
+                <option value="au.libhalt.net">au.libhalt.net (au.)</option>
+                <option value="その他">その他 (自由記述)</option>
+              </select>
+              <input type="text" id="originModName1" class="form-input" placeholder="MOD名・ゲーム名を入力" style="margin-top: 8px; display: none;">
+            </div>
+
+            <div>
+              <label class="form-label"><span data-ja="移植元 2（サブ / 任意）" data-en="Original Mod 2 (Optional)">移植元 2（サブ / 任意）</span> <span class="opt" data-ja="任意" data-en="Optional">任意</span></label>
+              <select id="originModSelect2" class="form-select" onchange="toggleCustomOriginInput(2)">
+                <option value="" data-ja="なし (1つのみ)" data-en="None (1 only)">なし (1つのみ)</option>
+                <option value="Among Us">Among Us (公式)</option>
+                <option value="SuperNewRoles">SuperNewRoles</option>
+                <option value="Nebula on the Ship">Nebula on the Ship (Nos)</option>
+                <option value="Uchu addon">Uchu addon</option>
+                <option value="The Other Roles: GM Edition">The Other Roles: GM Edition</option>
+                <option value="The Other Roles">The Other Roles (TOR)</option>
+                <option value="Extreme Roles">Extreme Roles (EXR)</option>
+                <option value="Town Of Host K">Town Of Host K (TOHK)</option>
+                <option value="Town of Us">Town of Us (TOU)</option>
+                <option value="Town of Host">Town of Host (TOH)</option>
+                <option value="Town Of Host Y">Town Of Host Y</option>
+                <option value="Town Of Host PKO">Town Of Host PKO (TOH-PKO)</option>
+                <option value="Sheriff Mod">Sheriff Mod</option>
+                <option value="au.libhalt.net">au.libhalt.net (au.)</option>
+                <option value="その他">その他 (自由記述)</option>
+              </select>
+              <input type="text" id="originModName2" class="form-input" placeholder="MOD名・ゲーム名を入力" style="margin-top: 8px; display: none;">
+            </div>
+          </div>
         </div>
 
         <div class="form-group">
@@ -1423,7 +1473,6 @@ select {
       <button class="close" onclick="closeAuthModal()">×</button>
     </div>
 
-    <!-- Google ログインボタン -->
     <button type="button" class="social-login-btn google" onclick="handleGoogleSignIn()">
       <svg class="social-icon" viewBox="0 0 24 24">
         <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -1434,7 +1483,6 @@ select {
       <span data-ja="Googleでログイン" data-en="Continue with Google">Googleでログイン</span>
     </button>
 
-    <!-- GitHub ログインボタン -->
     <button type="button" class="social-login-btn github" style="margin-top: 10px;" onclick="handleGitHubSignIn()">
       <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
@@ -1444,13 +1492,11 @@ select {
 
     <div class="auth-divider"><span data-ja="またはメールアドレス" data-en="or with email">またはメールアドレス</span></div>
 
-    <!-- ログイン / 新規登録タブ -->
     <div class="suggest-type-switch" style="margin-bottom: 14px;">
       <button type="button" class="type-switch-btn active" id="authTabLogin" onclick="switchAuthTab('login')" data-ja="ログイン" data-en="Log In">ログイン</button>
       <button type="button" class="type-switch-btn" id="authTabSignup" onclick="switchAuthTab('signup')" data-ja="新規登録" data-en="Sign Up">新規登録</button>
     </div>
 
-    <!-- メール・パスワードフォーム -->
     <form id="emailAuthForm" onsubmit="handleEmailAuthSubmit(event)">
       <div class="form-group" id="signupNameGroup" style="display: none;">
         <label class="form-label"><span data-ja="ユーザー名 (ニックネーム)" data-en="Display Name">ユーザー名 (ニックネーム)</span></label>
@@ -2021,6 +2067,26 @@ function formatFromBadgeHtml(fromName) {
   return f;
 }
 
+/* 移植元文字列（カンマ区切りで最大2つ）をパースしてバッジ要素の配列を生成 */
+function createFromBadges(fromStr) {
+  const froms = (fromStr || "Tora MOD").split(",").map(s => s.trim()).filter(Boolean);
+  const elements = [];
+  froms.slice(0, 2).forEach(f => {
+    const badge = document.createElement("span");
+    badge.className = "role-from-badge";
+    badge.innerHTML = formatFromBadgeHtml(f);
+
+    const fColor = getFromColor(f);
+    badge.style.borderColor = fColor === '#ffffff' ? 'rgba(255, 255, 255, 0.4)' : `${fColor}55`;
+    badge.style.background = fColor === '#ffffff' ? 'rgba(255, 255, 255, 0.12)' : `${fColor}1a`;
+    if (!f.includes("SuperNewRoles") && !f.includes("GM Edition") && !f.includes("Town Of Host Y")) {
+      badge.style.color = fColor;
+    }
+    elements.push(badge);
+  });
+  return elements;
+}
+
 function updateAdminColorPreview(val) {
   const preview = document.getElementById("adminColorPreviewDot");
   if (preview) preview.style.background = val;
@@ -2205,7 +2271,13 @@ async function saveRoleDirectlyByAdmin() {
   const editId = document.getElementById("editingRoleId").value;
   const name = document.getElementById("adminRoleName").value.trim();
   const camp = document.getElementById("adminRoleCamp").value;
-  const from = document.getElementById("adminRoleFrom").value;
+  
+  // 移植元1・2の統合（最大2つ）
+  const from1 = document.getElementById("adminRoleFrom1").value;
+  const from2 = document.getElementById("adminRoleFrom2").value;
+  const fromList = [from1, from2].filter(Boolean);
+  const from = fromList.length > 0 ? fromList.join(", ") : "Tora MOD";
+
   const intro = document.getElementById("adminRoleIntro").value.trim();
   const mode = document.getElementById("adminRoleMode").value;
   const color = document.getElementById("adminRoleColor").value || defaultCampColors[camp] || "#ff4d4d";
@@ -2244,7 +2316,19 @@ function editRoleByAdmin(roleId, event) {
   document.getElementById("editingRoleId").value = target.id;
   document.getElementById("adminRoleName").value = target.name;
   document.getElementById("adminRoleCamp").value = target.camp;
-  document.getElementById("adminRoleFrom").value = target.from || "Tora MOD";
+  
+  // 移植元1・2の展開
+  const fromParts = (target.from || "Tora MOD").split(",").map(s => s.trim());
+  const sel1 = document.getElementById("adminRoleFrom1");
+  const sel2 = document.getElementById("adminRoleFrom2");
+  
+  sel1.value = Array.from(sel1.options).some(o => o.value === fromParts[0]) ? fromParts[0] : "その他";
+  if (fromParts[1]) {
+    sel2.value = Array.from(sel2.options).some(o => o.value === fromParts[1]) ? fromParts[1] : "その他";
+  } else {
+    sel2.value = "";
+  }
+
   document.getElementById("adminRoleIntro").value = target.intro || "";
   document.getElementById("adminRoleMode").value = target.mode || "両方";
   
@@ -2275,7 +2359,8 @@ function cancelRoleEdit() {
   document.getElementById("editingRoleId").value = "";
   document.getElementById("adminRoleName").value = "";
   document.getElementById("adminRoleIntro").value = "";
-  document.getElementById("adminRoleFrom").value = "Tora MOD";
+  document.getElementById("adminRoleFrom1").value = "Tora MOD";
+  document.getElementById("adminRoleFrom2").value = "";
   document.getElementById("adminRoleDesc").value = "";
   document.getElementById("adminRoleColor").value = defaultCampColors["インポスター"];
   updateAdminColorPreview(defaultCampColors["インポスター"]);
@@ -2429,18 +2514,8 @@ function renderRolesDisplay() {
     titleRow.appendChild(nameEl);
 
     if (r.from) {
-      const fromBadge = document.createElement("span");
-      fromBadge.className = "role-from-badge";
-      fromBadge.innerHTML = formatFromBadgeHtml(r.from);
-      
-      const fColor = getFromColor(r.from);
-      fromBadge.style.borderColor = fColor === '#ffffff' ? 'rgba(255, 255, 255, 0.4)' : `${fColor}55`;
-      fromBadge.style.background = fColor === '#ffffff' ? 'rgba(255, 255, 255, 0.12)' : `${fColor}1a`;
-      if (!r.from.includes("SuperNewRoles") && !r.from.includes("GM Edition") && !r.from.includes("Town Of Host Y")) {
-        fromBadge.style.color = fColor;
-      }
-      
-      titleRow.appendChild(fromBadge);
+      const badges = createFromBadges(r.from);
+      badges.forEach(b => titleRow.appendChild(b));
     }
 
     infoWrap.appendChild(titleRow);
@@ -2503,15 +2578,11 @@ function showRoleDetail(role) {
   const titleEl = document.getElementById("detailRoleName");
   titleEl.textContent = role.name;
 
-  const fromBadge = document.getElementById("detailRoleFromBadge");
-  fromBadge.innerHTML = formatFromBadgeHtml(role.from || "Tora MOD");
-  
-  const fColor = getFromColor(role.from);
-  fromBadge.style.borderColor = fColor === '#ffffff' ? 'rgba(255, 255, 255, 0.4)' : `${fColor}55`;
-  fromBadge.style.background = fColor === '#ffffff' ? 'rgba(255, 255, 255, 0.12)' : `${fColor}1a`;
-  if (!role.from.includes("SuperNewRoles") && !role.from.includes("GM Edition") && !role.from.includes("Town Of Host Y")) {
-    fromBadge.style.color = fColor;
-  }
+  // 複数バッジ対応
+  const badgesWrap = document.getElementById("detailRoleFromBadgesWrap");
+  badgesWrap.innerHTML = "";
+  const badges = createFromBadges(role.from || "Tora MOD");
+  badges.forEach(b => badgesWrap.appendChild(b));
 
   const introEl = document.getElementById("detailRoleIntro");
   const introSec = document.getElementById("detailIntroSection");
@@ -2523,7 +2594,11 @@ function showRoleDetail(role) {
   }
 
   document.getElementById("detailRoleCamp").textContent = campLabel(role.camp);
-  document.getElementById("detailRoleFrom").innerHTML = formatFromBadgeHtml(role.from || "Tora MOD");
+  
+  // 詳細のFrom文字列テキスト表示
+  const fromParts = (role.from || "Tora MOD").split(",").map(s => s.trim()).filter(Boolean);
+  document.getElementById("detailRoleFrom").innerHTML = fromParts.map(f => formatFromBadgeHtml(f)).join(" / ");
+
   const mode = MODE_LABEL[role.mode || "両方"];
   document.getElementById("detailRoleMode").textContent = mode ? mode[currentLang === 'en' ? 'en' : 'ja'] : role.mode;
 
@@ -2568,7 +2643,6 @@ function showRoleDetail(role) {
 
 /* ==========================================================================
    📜 クレジット（移植元MODマスターデータ＆役職管理）
-   ※リンク変更適用済み ＆ 初期固定役職なし ＆ 並び替え(▲/▼)・安全追加対応
    ========================================================================== */
 const CREDIT_MODS = [
   { id: "Among Us", name: "Among Us (公式 / Innersloth)", color: "#ffffff", url: "https://innersloth.com/gameAmongUs.php", tag: "Official Game" },
@@ -2587,7 +2661,6 @@ const CREDIT_MODS = [
   { id: "Sheriff Mod", name: "Sheriff Mod", color: "#f3ba42", url: "https://github.com/Woodi-dev/Among-Us-Sheriff-Mod", tag: "GitHub ↗" }
 ];
 
-/* 🐾 固定役職を排除：初期状態は完全フリー（空オブジェクト） */
 let extraCreditsRoles = {};
 try {
   const cachedExtra = JSON.parse(store.get("tora-extra-credits") || "null");
@@ -2596,7 +2669,6 @@ try {
   }
 } catch (e) {}
 
-/* 🐾 クレジット一覧の描画（役職一覧に載っていればリンク化・並び替え▲▼対応） */
 function renderCreditsDisplay() {
   const container = document.getElementById("creditsContentDisplay");
   if (!container) return;
@@ -2613,7 +2685,6 @@ function renderCreditsDisplay() {
     const titleDiv = document.createElement("div");
     titleDiv.className = "credit-mod-name";
 
-    // 🐾 au.等リンクがないものはプレーンなテキスト、あるものはaタグリンク
     if (mod.url) {
       titleDiv.innerHTML = `🐾 <a href="${mod.url}" target="_blank" rel="noopener noreferrer" class="credit-mod-link" style="color: ${mod.color};">${mod.name}</a>`;
     } else {
@@ -2642,11 +2713,10 @@ function renderCreditsDisplay() {
     header.append(titleDiv, rightWrap);
     block.appendChild(header);
 
-    // 役職リストの統合・並び順管理
     if (!extraCreditsRoles[mod.id]) extraCreditsRoles[mod.id] = [];
     const currentList = extraCreditsRoles[mod.id];
 
-    // 役職一覧（customRolesList）にあって、まだリストにない役職があれば追加
+    // 役職一覧にあって、まだリストにない役職があれば追加（2つの移植元どちらにも対応）
     const fromRoles = customRolesList.filter(r => (r.from || "").toLowerCase().includes(mod.id.toLowerCase()));
     fromRoles.forEach(r => {
       if (!currentList.some(name => name.toLowerCase() === r.name.toLowerCase())) {
@@ -2665,23 +2735,19 @@ function renderCreditsDisplay() {
       const span = document.createElement("span");
       span.className = "credit-role-text";
 
-      // 🐾 役職一覧（customRolesList）に載っているか判定！
       const matchedRole = customRolesList.find(r => r.name.toLowerCase() === roleName.toLowerCase());
 
       if (matchedRole) {
-        // 載っているなら：青文字＆下線でクリックすると詳細画面へ飛ぶ！
         span.textContent = roleName;
         span.title = currentLang === 'en' ? "View role details" : "役職詳細を表示";
         span.style.cssText = "cursor: pointer; color: #38bdf8; text-decoration: underline; text-underline-offset: 3px; font-weight: bold;";
         span.onclick = () => showRoleDetail(matchedRole);
       } else {
-        // 載っていないなら：何もない（普通の文字、クリック無効）
         span.textContent = roleName;
         span.style.cssText = "cursor: default; color: var(--text); text-decoration: none;";
       }
       row.appendChild(span);
 
-      // 管理者モードの場合、並び替え（▲ / ▼）と削除（×）ボタンを表示
       if (isAdmin) {
         const actionWrap = document.createElement("div");
         actionWrap.className = "credit-role-actions";
@@ -2720,7 +2786,6 @@ function renderCreditsDisplay() {
   });
 }
 
-/* 🐾 クレジット内役職の並び替え（▲ / ▼） */
 async function moveCreditRoleOrder(modId, index, direction, event) {
   if (event) event.stopPropagation();
   if (!isAdmin) return;
@@ -2738,7 +2803,6 @@ async function moveCreditRoleOrder(modId, index, direction, event) {
   try { await api("PUT", "api/settings", { creditsExtra: extraCreditsRoles }); } catch (e) {}
 }
 
-/* 🐾 クレジットへの役職追加 */
 async function handleAddCreditRolePrompt(modId) {
   if (!isAdmin) return;
   const roleName = prompt(currentLang === 'en' ? `Enter role name to add to [${modId}]:` : `【${modId}】に追加する役職名を入力してください:`);
@@ -2754,7 +2818,6 @@ async function handleAddCreditRolePrompt(modId) {
   alert(currentLang === 'en' ? "Role added to credits!" : "クレジットに役職を追加しました！");
 }
 
-/* 🐾 クレジットからの役職削除 */
 async function handleDeleteCreditRole(modId, index, event) {
   if (event) event.stopPropagation();
   if (!isAdmin) return;
@@ -2790,6 +2853,19 @@ function switchProposalType(type) {
     originGroup.style.display = "none";
     title.textContent = currentLang === 'en' ? "Role Suggestion" : "役職の提案";
     subtitle.textContent = "Role Suggestion";
+  }
+}
+
+function toggleCustomOriginInput(idx) {
+  const sel = document.getElementById(`originModSelect${idx}`);
+  const input = document.getElementById(`originModName${idx}`);
+  if (sel.value === "その他") {
+    input.style.display = "block";
+    input.required = (idx === 1 && !isAdmin);
+  } else {
+    input.style.display = "none";
+    input.required = false;
+    input.value = "";
   }
 }
 
@@ -2997,10 +3073,18 @@ async function handleSuggestSubmit(event) {
   const camp = val("roleCamp");
   const color = document.getElementById("suggestRoleColor").value || defaultCampColors[camp] || "#ff4d4d";
   
+  // 移植元1・2の処理（最大2つ）
   let origin = "";
   if (currentProposalType === 'port') {
-    const sel = val("originModSelect");
-    origin = (sel === "その他") ? val("originModName") : sel;
+    const sel1 = val("originModSelect1");
+    const origin1 = (sel1 === "その他") ? val("originModName1") : sel1;
+    
+    const sel2 = val("originModSelect2");
+    let origin2 = "";
+    if (sel2 && sel2 !== "なし") {
+      origin2 = (sel2 === "その他") ? val("originModName2") : sel2;
+    }
+    origin = [origin1, origin2].filter(Boolean).join(", ");
   }
 
   const payload = {
@@ -3030,6 +3114,8 @@ async function handleSuggestSubmit(event) {
     showFormStatus(formStatus, currentLang === 'en' ? "Proposal submitted! Thank you. 🐾" : "提案を送信しました！ありがとうございます🐾", true);
     document.getElementById("roleSuggestForm").reset();
     document.getElementById("settingItemsContainer").innerHTML = "";
+    document.getElementById("originModName1").style.display = "none";
+    document.getElementById("originModName2").style.display = "none";
     switchProposalType('role'); handleCampChange("インポスター");
   } else {
     alert(submitErrorMessage(r));
