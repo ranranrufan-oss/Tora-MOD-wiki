@@ -1550,8 +1550,7 @@ function collectSettings(cid) {
 (function initOptions() {
   $$(".origin-select-box").forEach(sel => {
     let h = "";
-    if (sel.classList.contains("with-al
-      l")) h += '<option value="all">すべての移植元</option>';
+    if (sel.classList.contains("with-all")) h += '<option value="all">すべての移植元</option>';
     if (sel.classList.contains("optional")) h += '<option value="">なし (1つのみ)</option>';
     ORIGIN_MODS.forEach(m => h += `<option value="${m}">${m}</option>`);
     sel.innerHTML = h;
