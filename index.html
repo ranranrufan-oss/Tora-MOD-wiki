@@ -372,7 +372,7 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
     <div id="adminAnnouncementBox" class="admin-custom-box" style="display: none;">
       <label class="form-label" style="color: #fbbf24;">[ADMIN] サイト内お知らせ設定</label>
       <input type="text" id="adminNoticeInput" class="form-input" placeholder="例：新役職テストプレイ開催中！">
-      <div style="display: flex; gap: 8px; margin-8px 0 16px;">
+      <div style="display: flex; gap: 8px; margin: 8px 0 16px;">
         <button type="button" class="submit-btn admin" style="margin:0; flex:1;" onclick="setAnnouncement()">掲載</button>
         <button type="button" class="submit-btn danger" style="margin:0; width:auto; padding:10px 16px;" onclick="removeAnnouncement()">削除</button>
       </div>
@@ -430,7 +430,7 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
         <div>
           <input type="text" id="adminRoleName" class="form-input" placeholder="役職名">
           <label class="tag-check-label" style="font-size: 13px; color: #fbbf24; margin-top: 6px;">
-            <input type="checkbox" id="adminRoleSecret"> 隠し役職にする (検索された時のみ表示)
+            <input type="checkbox" id="adminRoleSecret"> 隠し役職にする (サイト内検索以外で見つからない)
           </label>
         </div>
         <select id="adminRoleCamp" class="form-select" onchange="handleAdminCampChange(this.value)">
@@ -821,19 +821,7 @@ const CREDIT_MODS = [
 let extraCreditsRoles = {};
 try { const c = JSON.parse(store.get("tora-extra-credits") || "null"); if (c) extraCreditsRoles = c; } catch(e){}
 
-/* 隠し役職（トラくんと泰然） */
-const SECRET_ROLE = {
-  id: "secret-tora-taizen", name: "トラくんと泰然 (トラくん、泰然)", camp: "コンビネーション", from: "Tora MOD",
-  intro: "いつも一緒の茶白猫トラくんと相棒の泰然。二人で協力して生き残る秘密のコンビネーション役職🐾",
-  mode: "両方", color: "#DDBB99", tags: ["共存", "タスク"], secret: true,
-  descLines: [
-    "【トラくん】と【泰然】の二人に割り振られる秘密のコンビネーション役職です。",
-    "お互いが誰であるかを最初から知っており、専用のホットラインで通じ合っています。",
-    "どちらか片方が生存したままタスクを全て完了するか、インポスター追放で追加勝利となります！"
-  ],
-  settingsList: [{ name: "トラくんの足の速さ", type: "number", min: "1.0", max: "2.0", step: "0.25", unit: "倍" }]
-};
-
+/* 初期役職データ（固定のトラくんと泰然は完全消去） */
 let customRolesList = [
   {
     id: "default-1", name: "イビルギャンブラー", from: "Tora MOD",
@@ -841,10 +829,15 @@ let customRolesList = [
     camp: "インポスター", mode: "両方", color: "#ff4d4d", tags: ["キル", "単独"], secret: false,
     descLines: ["キルするたびに成功判定を行い、キルクールが変動します。"],
     settingsList: [{ name: "成功時のキルクール", type: "text", text: "10秒" }, { name: "失敗時のキルクール", type: "text", text: "45秒" }]
-  },
-  SECRET_ROLE
+  }
 ];
-try { const c = JSON.parse(store.get("tora-roles-cache") || "null"); if (Array.isArray(c)) customRolesList = c; } catch(e){}
+try {
+  const c = JSON.parse(store.get("tora-roles-cache") || "null");
+  if (Array.isArray(c)) {
+    // キャッシュ内にトラくんと泰然が残っていれば削除
+    customRolesList = c.filter(r => r.id !== "secret-tora-taizen");
+  }
+} catch(e){}
 
 /* Firebase初期化 */
 let authInstance = null, currentUser = null, authCurrentTab = 'login';
@@ -909,7 +902,7 @@ function showAuthStatus(msg) {
   const el = $("authStatusMsg"); el.textContent = msg; el.className = "form-status error"; el.style.display = "block";
 }
 
-/* Bot 連携 & 管理認証（完全修正版） */
+/* Bot 連携 & 管理認証（x-admin-keyヘッダー仕様） */
 const BOT_SERVER_URL = (store.get("tora-bot-url-override") || "https://discord-bot-z6cl.onrender.com/").replace(/\/+$/, "") + "/";
 let adminKey = store.get("tora-admin-key") || "", isAdmin = !!adminKey, isPaused = false, announcementText = "";
 let menuSecretTapCount = 0, menuSecretTimeout;
@@ -945,7 +938,6 @@ function updateAdminUI() {
   renderCreditsDisplay();
 }
 
-/* 管理者キー認証 (Bot側のx-admin-keyヘッダー仕様に修正) */
 async function handleMenuSecretTap() {
   menuSecretTapCount++; clearTimeout(menuSecretTimeout);
   menuSecretTimeout = setTimeout(() => { menuSecretTapCount = 0; }, 3500);
@@ -1026,8 +1018,7 @@ function packRole(r) {
 async function fetchServerRoles() {
   const r = await api("GET", "api/roles");
   if (r.ok && Array.isArray(r.data)) {
-    customRolesList = r.data.map(unpackRole);
-    if (!customRolesList.some(x => x.id === SECRET_ROLE.id)) customRolesList.push(SECRET_ROLE);
+    customRolesList = r.data.map(unpackRole).filter(x => x.id !== "secret-tora-taizen");
     store.set("tora-roles-cache", JSON.stringify(customRolesList));
     renderRolesDisplay(); renderCreditsDisplay(); handleRouteHash();
   }
@@ -1285,7 +1276,10 @@ function createTagBadges(tags) {
   });
 }
 
-/* 役職一覧描画 (隠し役職は検索時のみ表示) */
+/* 役職一覧描画
+   ・一般ユーザーの場合：隠し役職（r.secret）は名前を打っても絶対に表示されない
+   ・管理者の場合：隠し役職も常に一覧に表示（「🔒 隠し」バッジ付き）
+*/
 let activeRoleFilter = "all", activeTagFilter = "all", activeModeFilter = "all", activeFromFilter = "all", currentRoleSort = "custom";
 
 function renderRolesDisplay() {
@@ -1293,7 +1287,8 @@ function renderRolesDisplay() {
   const q = $("roleSearchInput").value.toLowerCase().trim();
 
   let filtered = customRolesList.filter(r => {
-    if (r.secret && !q) return false;
+    // 一般ユーザーは隠し役職を役職一覧からは絶対に見つけられない
+    if (r.secret && !isAdmin) return false;
 
     return (activeRoleFilter === "all" || (r.camp||"").includes(activeRoleFilter)) &&
            (activeModeFilter === "all" || r.mode === activeModeFilter || r.mode === "両方") &&
@@ -1317,6 +1312,16 @@ function renderRolesDisplay() {
     const titleRow = document.createElement("div"); titleRow.className = "role-title-row";
     const name = document.createElement("span"); name.className = "role-name-text"; name.textContent = r.name;
     titleRow.appendChild(name);
+
+    // 管理者用に隠し役職バッジを表示
+    if (r.secret && isAdmin) {
+      const secBadge = document.createElement("span");
+      secBadge.className = "role-from-badge";
+      secBadge.style.cssText = "background: rgba(239, 68, 68, 0.2); color: #f87171; border-color: #ef4444;";
+      secBadge.textContent = "🔒 隠し";
+      titleRow.appendChild(secBadge);
+    }
+
     createFromBadges(r.from).forEach(b => titleRow.appendChild(b));
     createTagBadges(r.tags).forEach(t => titleRow.appendChild(t));
     info.appendChild(titleRow);
@@ -1325,7 +1330,7 @@ function renderRolesDisplay() {
     left.append(dot, info);
 
     const right = document.createElement("div"); right.style.display = "flex"; right.style.alignItems = "center"; right.style.gap = "6px";
-    if (isAdmin && !r.secret) {
+    if (isAdmin) {
       right.innerHTML = `<button class="bug-card-del-btn" style="color:#38bdf8;" onclick="event.stopPropagation(); editRoleByAdmin('${r.id}')">✏️</button><button class="bug-card-del-btn" onclick="event.stopPropagation(); deleteRoleDirectly('${r.id}')">×</button>`;
     }
     right.innerHTML += '<span style="color:var(--sub); font-size:18px;">›</span>';
@@ -1465,7 +1470,7 @@ function catWakeUpAndFlee() {
   }, 220);
 }
 
-/* UI / 設定 / 検索 */
+/* UI / 設定 / 検索（サイト内検索からは隠し役職もヒット） */
 function toggleSidebar() { $("sidebar").classList.toggle("show"); $("sidebarOverlay").classList.toggle("show"); }
 function openSettings() { $("settingsModal").classList.add("show"); }
 function openGlobalSearch() { $("globalSearchModal").classList.add("show"); setTimeout(() => $("globalSearchInput").focus(), 100); }
@@ -1491,6 +1496,7 @@ function handleGlobalSearch(q) {
   q = (q||"").toLowerCase().trim();
   const c = $("globalSearchResults"); if (!q) return c.innerHTML = '<p style="text-align:center;color:var(--sub);font-size:13px;">キーワードを入力してください</p>';
   let res = [];
+  // サイト内検索では隠し役職もキーワードが一致すればヒット！
   customRolesList.forEach(r => {
     if (r.name.toLowerCase().includes(q) || (r.intro||"").toLowerCase().includes(q) || (r.tags||[]).some(t=>t.includes(q))) {
       res.push({ title: r.name, desc: `${r.camp} | ${r.from||"Tora MOD"} - ${r.intro||""}`, role: r });
