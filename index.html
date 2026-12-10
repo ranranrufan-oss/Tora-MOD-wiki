@@ -253,8 +253,9 @@ body.light #detailRoleIntro { color: #2a2621 !important; }
   content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
   border-width: 8px 8px 0; border-style: solid; border-color: var(--card-inner) transparent; display: block; width: 0;
 }
-.tora-friendship-bar-wrap { width: 100%; max-width: 280px; height: 12px; background: var(--card-inner); border-radius: 6px; margin: 0 auto 16px; overflow: hidden; border: 1px solid var(--border); }
-.tora-friendship-fill { height: 100%; width: 10%; background: linear-gradient(90deg, #f87171, #DDBB99); transition: width 0.3s; }
+.tora-friendship-bar-wrap { width: 100%; max-width: 280px; height: 12px; background: var(--card-inner); border-radius: 6px; margin: 0 auto 8px; overflow: hidden; border: 1px solid var(--border); }
+.tora-friendship-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f87171, #DDBB99); transition: width 0.3s; }
+.tora-hunger-timer { font-size: 11px; color: var(--sub); margin-bottom: 14px; min-height: 16px; }
 .feed-fish-btn {
   background: #38bdf8; color: #0b1120; border: none; padding: 10px 22px;
   border-radius: 14px; font-size: 15px; font-weight: bold; cursor: pointer;
@@ -531,7 +532,7 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
 
     <nav class="wiki-nav">
       <a class="wiki-nav-card" href="#roles" onclick="navigateTo('roles', 'all'); return false;"><div class="wiki-nav-body"><span class="wiki-nav-title">役職一覧</span><span class="wiki-nav-desc">全役職の説明と陣営一覧</span></div><span>›</span></a>
-      <a class="wiki-nav-card" href="#tora-room" onclick="navigateTo('tora-room'); return false;"><div class="wiki-nav-body"><span class="wiki-nav-title" style="color: #DDBB99;">🐾 トラくんのお部屋</span><span class="wiki-nav-desc">トラくんとふれあい＆きせかえ・実績</span></div><span>›</span></a>
+      <a class="wiki-nav-card" href="#tora-room" onclick="navigateTo('tora-room'); return false;"><div class="wiki-nav-body"><span class="wiki-nav-title" style="color: #DDBB99;">🐾 トラくんのお部屋</span><span class="wiki-nav-desc">トラくんにお魚あげ＆きせかえ・実績</span></div><span>›</span></a>
       <a class="wiki-nav-card" href="#credits" onclick="navigateTo('credits'); return false;"><div class="wiki-nav-body"><span class="wiki-nav-title">クレジット</span><span class="wiki-nav-desc">役職を移植したMOD一覧</span></div><span>›</span></a>
       <a class="wiki-nav-card" href="#install" onclick="navigateTo('install'); return false;"><div class="wiki-nav-body"><span class="wiki-nav-title">導入ガイド</span><span class="wiki-nav-desc">ダウンロードから起動まで</span></div><span>›</span></a>
       <a class="wiki-nav-card" href="#commands" onclick="navigateTo('commands'); return false;"><div class="wiki-nav-body"><span class="wiki-nav-title">コマンド一覧</span><span class="wiki-nav-desc">ゲーム内チャットコマンド</span></div><span>›</span></a>
@@ -555,7 +556,7 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
 
     <div class="tora-room-box">
       <div class="fish-inventory-badge">🐟 もっているお魚: <span id="fishCountDisplay">1</span>匹</div>
-      <div style="font-size: 12px; color: var(--sub); margin-bottom: 14px;">（お魚はWiki内のいろんなページに落ちているかも…？）</div>
+      <div style="font-size: 12px; color: var(--sub); margin-bottom: 14px;">（お魚はWiki内のいろんなページに落ちているかも…？ 30分エサがないとお腹がすきます）</div>
 
       <div>
         <div class="tora-speech-bubble" id="toraSpeechBubble">にゃーん！お腹がすいたニャ…お魚をくれたら特別なヒントを教えてあげるニャ🐾</div>
@@ -610,10 +611,11 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
         </svg>
       </div>
 
-      <div style="font-size: 13px; color: var(--sub); margin-bottom: 6px;">トラくんとのなかよし度 (<span id="toraFriendshipText">10</span>%)</div>
+      <div style="font-size: 13px; color: var(--sub); margin-bottom: 6px;">トラくんの満腹度 (<span id="toraFullnessText">0</span>%)</div>
       <div class="tora-friendship-bar-wrap">
-        <div class="tora-friendship-fill" id="toraFriendshipFill"></div>
+        <div class="tora-friendship-fill" id="toraFullnessFill"></div>
       </div>
+      <div class="tora-hunger-timer" id="toraHungerTimer"></div>
 
       <button type="button" class="feed-fish-btn" id="feedFishBtn" onclick="feedFishToTora()">🐟 お魚をあげる</button>
 
@@ -1036,13 +1038,14 @@ const CREDIT_MODS = [
 let extraCreditsRoles = {};
 try { const c = JSON.parse(store.get("tora-extra-credits") || "null"); if (c) extraCreditsRoles = c; } catch(e){}
 
-/* 実績マスタ（7種類） */
+/* 実績マスタ（8種類） */
 const ACHIEVEMENTS = [
   { id: "find_secret_role", icon: "🕵️‍♂️", title: "秘密の足跡", desc: "サイト内検索で隠し役職を1つ見つける" },
   { id: "see_idle_cat", icon: "🐱", title: "すやすやトラくん", desc: "放置して画面に出てきた猫を見つける" },
   { id: "night_owl", icon: "🌙", title: "真夜中の夜行性", desc: "深夜1時〜3時の間にWikiを開く" },
+  { id: "early_bird", icon: "🌅", title: "早起きトラくん", desc: "早朝（5時〜7時）の間にWikiを開く" },
   { id: "pet_master", icon: "🐾", title: "モフモフの極み", desc: "トラくんを合計30回なでる" },
-  { id: "full_belly", icon: "🐟", title: "お魚だいすき", desc: "トラくんとのなかよし度を100%にする" },
+  { id: "full_belly", icon: "🐟", title: "お魚だいすき", desc: "トラくんの満腹度を100%にする" },
   { id: "too_bright", icon: "☀️", title: "まぶしいニャ！", desc: "設定でテーマをライトモードにする" },
   { id: "emergency_meeting", icon: "🚨", title: "緊急会議！", desc: "ヘッダーのロゴを5回連続タップする" }
 ];
@@ -1086,8 +1089,13 @@ function renderAchievementsDisplay() {
   }).join("");
 }
 
-/* トラくんのお部屋・おさかな・きせかえ機能 */
-let toraFriendship = parseInt(store.get("tora-friendship") || "10", 10);
+/* トラくんのお部屋・満腹度（30分リセット）・おさかな・きせかえ機能 */
+const HUNGER_RESET_MS = 30 * 60 * 1000; // 30分
+const FISH_GAIN_AMOUNT = 8; // 1回のお魚で増える満腹度（%）
+
+let toraFullness = parseInt(store.get("tora-fullness") ?? "0", 10);
+let toraMaxFullness = parseInt(store.get("tora-max-fullness") ?? String(toraFullness), 10);
+let toraLastFedTime = parseInt(store.get("tora-last-fed") || "0", 10);
 let toraPetCount = parseInt(store.get("tora-pet-count") || "0", 10);
 let toraFishCount = parseInt(store.get("tora-fish-count") !== null ? store.get("tora-fish-count") : "1", 10);
 let toraCurrentCostume = store.get("tora-costume") || "none";
@@ -1095,11 +1103,45 @@ let adminSavedToraHint = store.get("tora-custom-hint") || "";
 
 const COSTUMES = [
   { id: "none", label: "なし", icon: "🐱", check: () => true, reqText: "" },
-  { id: "ribbon", label: "赤いリボン", icon: "🎀", check: () => toraFriendship >= 40, reqText: "なかよし度 40%で解放" },
-  { id: "crown", label: "金の王冠", icon: "👑", check: () => toraFriendship >= 100, reqText: "なかよし度 100%で解放" },
+  { id: "ribbon", label: "赤いリボン", icon: "🎀", check: () => toraMaxFullness >= 40, reqText: "満腹度 40%達成で解放" },
+  { id: "crown", label: "金の王冠", icon: "👑", check: () => toraMaxFullness >= 100, reqText: "満腹度 100%達成で解放" },
   { id: "helmet", label: "宇宙ヘルメット", icon: "👩‍🚀", check: () => unlockedAchievements.length >= 3, reqText: "実績 3個解除で解放" },
   { id: "minicrew", label: "頭のせミニ猫", icon: "🐾", check: () => unlockedAchievements.length >= 5, reqText: "実績 5個解除で解放" }
 ];
+
+function checkHungerReset(silent = false) {
+  if (toraFullness > 0 && toraLastFedTime > 0) {
+    const elapsed = Date.now() - toraLastFedTime;
+    if (elapsed >= HUNGER_RESET_MS) {
+      toraFullness = 0;
+      toraLastFedTime = 0;
+      store.set("tora-fullness", "0");
+      store.remove("tora-last-fed");
+      if (!silent && $("toraSpeechBubble")) {
+        $("toraSpeechBubble").textContent = "30分経ってお腹がペコペコになっちゃったニャ…（満腹度がリセットされました）😿";
+      }
+      updateToraRoomUI();
+      return true;
+    }
+  }
+  return false;
+}
+
+function updateHungerTimerText() {
+  const timerEl = $("toraHungerTimer");
+  if (!timerEl) return;
+  if (checkHungerReset(false)) return;
+
+  if (toraFullness > 0 && toraLastFedTime > 0) {
+    const remainMs = Math.max(0, HUNGER_RESET_MS - (Date.now() - toraLastFedTime));
+    const totalSec = Math.ceil(remainMs / 1000);
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    timerEl.textContent = `お腹がすくまであと ${mins}分${String(secs).padStart(2, '0')}秒`;
+  } else {
+    timerEl.textContent = "お腹がぺこぺこだニャ…";
+  }
+}
 
 function applyToraCostume(costumeId) {
   ["ribbon", "crown", "helmet", "minicrew"].forEach(id => {
@@ -1140,34 +1182,31 @@ function renderCostumeSelector() {
 }
 
 function updateToraRoomUI() {
-  const pct = Math.min(100, Math.max(10, toraFriendship));
-  $("toraFriendshipFill").style.width = `${pct}%`;
-  $("toraFriendshipText").textContent = pct;
+  const pct = Math.min(100, Math.max(0, toraFullness));
+  $("toraFullnessFill").style.width = `${pct}%`;
+  $("toraFullnessText").textContent = pct;
   $("fishCountDisplay").textContent = toraFishCount;
 
   const btn = $("feedFishBtn");
   if (toraFishCount > 0) {
     btn.classList.remove("empty");
-    btn.textContent = `🐟 お魚をあげる (残り${toraFishCount}匹)`;
+    btn.textContent = `🐟 お魚をあげる (+${FISH_GAIN_AMOUNT}% / 残り${toraFishCount}匹)`;
   } else {
     btn.classList.add("empty");
     btn.textContent = "🐟 お魚を探してきてニャ";
   }
 
-  // 現在のコスチュームがまだ解放されていない場合はnoneに戻す
   const curObj = COSTUMES.find(c => c.id === toraCurrentCostume);
   if (!curObj || !curObj.check()) toraCurrentCostume = "none";
   applyToraCostume(toraCurrentCostume);
   renderCostumeSelector();
+  updateHungerTimerText();
 }
 
 function petToraCat() {
+  checkHungerReset(false);
   toraPetCount++;
   store.set("tora-pet-count", toraPetCount);
-
-  toraFriendship = Math.min(100, toraFriendship + 2);
-  store.set("tora-friendship", toraFriendship);
-  updateToraRoomUI();
 
   const lines = [
     "ゴロゴロ…にゃ〜ん🐾（なでてくれて嬉しいニャ！）",
@@ -1180,12 +1219,10 @@ function petToraCat() {
   if (toraPetCount >= 30) {
     unlockAchievement("pet_master");
   }
-  if (toraFriendship >= 100) {
-    unlockAchievement("full_belly");
-  }
 }
 
 function feedFishToTora() {
+  checkHungerReset(true);
   if (toraFishCount <= 0) {
     $("toraSpeechBubble").textContent = "お魚がもうないニャ…Wikiの他のページに「🐟」が落ちてないか探してきてニャ！";
     return;
@@ -1194,16 +1231,24 @@ function feedFishToTora() {
   toraFishCount--;
   store.set("tora-fish-count", toraFishCount);
 
-  toraFriendship = Math.min(100, toraFriendship + 15);
-  store.set("tora-friendship", toraFriendship);
+  toraFullness = Math.min(100, toraFullness + FISH_GAIN_AMOUNT);
+  toraLastFedTime = Date.now();
+  store.set("tora-fullness", String(toraFullness));
+  store.set("tora-last-fed", String(toraLastFedTime));
+
+  if (toraFullness > toraMaxFullness) {
+    toraMaxFullness = toraFullness;
+    store.set("tora-max-fullness", String(toraMaxFullness));
+  }
+
   updateToraRoomUI();
 
-  if (toraFriendship >= 100) {
+  if (toraFullness >= 100) {
     unlockAchievement("full_belly");
   }
 
   const bubble = $("toraSpeechBubble");
-  if (toraFriendship >= 40) {
+  if (toraFullness >= 40) {
     if (adminSavedToraHint) {
       bubble.innerHTML = `お魚ありがとうニャ！とっておきのヒントを教えてあげるニャ：<br><strong style="color:#DDBB99;"></strong>`;
       bubble.querySelector("strong").textContent = `「${adminSavedToraHint}」`;
@@ -1211,7 +1256,7 @@ function feedFishToTora() {
       bubble.textContent = "お魚ありがとうニャ！でも、今はヒントがないにゃん🐾";
     }
   } else {
-    bubble.textContent = "モグモグ…美味しいニャ！もっと仲良くなったらヒントを教えるニャ🐟";
+    bubble.textContent = "モグモグ…美味しいニャ！もっと満腹になったらヒントを教えるニャ🐟";
   }
 }
 
@@ -1224,7 +1269,6 @@ function maybeSpawnStrayFish(pageName) {
     btn.classList.remove("show");
     return;
   }
-  // 画面端のランダムな位置（下端の放置猫と被らない高さ）に配置
   const bottomPx = Math.floor(Math.random() * 140) + 100;
   const isRight = Math.random() > 0.35;
   btn.style.bottom = `${bottomPx}px`;
@@ -1858,6 +1902,7 @@ function showPageInternal(pageName, filterCategory) {
   } else if (pageName === 'credits') renderCreditsDisplay();
   else if (pageName === 'bug-list') fetchBugList();
   else if (pageName === 'tora-room') {
+    checkHungerReset(false);
     updateToraRoomUI();
     renderAchievementsDisplay();
   }
@@ -2040,7 +2085,7 @@ function collectSettings(cid) {
   })).filter(s => s.name);
 }
 
-/* 自動初期生成（MOD選択肢 & タグチェックボックス & 実績チェック） */
+/* 自動初期生成（MOD選択肢 & タグチェックボックス & 時間帯実績チェック） */
 (function initOptions() {
   $$(".origin-select-box").forEach(sel => {
     let h = "";
@@ -2055,10 +2100,13 @@ function collectSettings(cid) {
   changeTheme(store.get("tora-theme") || "dark", false);
   changeFontSize(store.get("tora-font-size") || "normal");
 
-  // 実績判定：深夜1時〜3時の間にWikiを開いたか
+  // 実績判定：深夜1時〜3時、または早朝5時〜7時
   const nowH = new Date().getHours();
   if (nowH >= 1 && nowH <= 3) {
     unlockAchievement("night_owl");
+  }
+  if (nowH >= 5 && nowH <= 7) {
+    unlockAchievement("early_bird");
   }
 })();
 
@@ -2066,6 +2114,8 @@ window.addEventListener("click", e => { if (e.target.classList.contains("modal")
 window.addEventListener("keydown", e => { if (e.key === "Escape") $$(".modal").forEach(m => m.classList.remove("show")); });
 
 /* 開始処理 */
+checkHungerReset(true);
+setInterval(updateHungerTimerText, 1000);
 updateAdminUI();
 handleRouteHash();
 resetIdleTimer();
