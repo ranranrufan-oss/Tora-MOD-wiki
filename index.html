@@ -50,6 +50,20 @@ body.light .announcement-banner { background: #faede0; color: #a46a36; border-co
 .announcement-close { background: none; border: none; color: inherit; font-size: 20px; cursor: pointer; }
 .maintenance-alert { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #ef4444; padding: 14px; border-radius: 16px; font-weight: bold; margin-bottom: 20px; text-align: center; font-size: 14px; }
 
+/* 実績解除トースト通知 */
+#achievementToast {
+  position: fixed; top: -80px; left: 50%; transform: translateX(-50%);
+  background: var(--card); border: 2px solid #DDBB99; color: var(--text);
+  padding: 12px 24px; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  display: flex; align-items: center; gap: 12px; z-index: 99999;
+  transition: top 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+  opacity: 0; pointer-events: none;
+}
+#achievementToast.show { top: 20px; opacity: 1; }
+.toast-icon { font-size: 24px; }
+.toast-title { font-weight: bold; font-size: 14px; color: #DDBB99; }
+.toast-desc { font-size: 12px; color: var(--sub); }
+
 /* サイドバー */
 .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(2px); z-index: 200; }
 .sidebar-overlay.show { display: block; }
@@ -73,6 +87,7 @@ body.light .announcement-banner { background: #faede0; color: #a46a36; border-co
 .menu-link.suggest, .menu-link.credits { color: #38bdf8 !important; font-weight: bold; }
 .menu-link.bug { color: #f87171 !important; font-weight: bold; }
 .menu-link.bug-list { color: #fbbf24 !important; font-weight: bold; }
+.menu-link.tora-room-link { color: #DDBB99 !important; font-weight: bold; }
 
 /* ページ基本 */
 .page-view { display: none; }
@@ -143,16 +158,14 @@ h1 { font-size: 32px; margin: 0 0 6px 0; }
 .role-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .role-name-text { font-size: 16px; font-weight: bold; line-height: 1.3; }
 
-/* イントロの文字色を白色（#ffffff）に設定 */
+/* イントロの文字色（白） */
 .role-intro-text {
   font-size: 13px; color: #ffffff !important; line-height: 1.4;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 95%;
 }
 body.light .role-intro-text { color: #2a2621 !important; }
 
-#detailRoleIntro {
-  font-weight: bold; color: #ffffff !important;
-}
+#detailRoleIntro { font-weight: bold; color: #ffffff !important; }
 body.light #detailRoleIntro { color: #2a2621 !important; }
 
 .role-from-badge { font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 8px; border: 1px solid rgba(221,187,153,0.35); background: rgba(221,187,153,0.16); color: #DDBB99; display: inline-flex; align-items: center; gap: 3px; }
@@ -177,6 +190,49 @@ body.light #detailRoleIntro { color: #2a2621 !important; }
 .faq-item.open .faq-arrow { transform: rotate(180deg); }
 .faq-answer { display: none; padding: 0 16px 16px 16px; color: var(--sub); line-height: 1.7; font-size: 14px; border-top: 1px dashed var(--border); padding-top: 12px; }
 .faq-item.open .faq-answer { display: block; }
+
+/* トラくんのお部屋スタイル */
+.tora-room-box {
+  background: var(--card); border: 2px solid #DDBB99; border-radius: 24px;
+  padding: 30px; text-align: center; margin-bottom: 24px; position: relative;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+.tora-pet-display {
+  width: 140px; height: 140px; margin: 0 auto 16px; cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex; align-items: center; justify-content: center;
+}
+.tora-pet-display:hover { transform: scale(1.08); }
+.tora-pet-display:active { transform: scale(0.95); }
+.tora-speech-bubble {
+  background: var(--card-inner); border: 1px solid var(--border); border-radius: 18px;
+  padding: 14px 20px; display: inline-block; max-width: 90%; font-size: 15px;
+  line-height: 1.6; margin-bottom: 16px; position: relative; color: var(--text);
+}
+.tora-speech-bubble::after {
+  content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+  border-width: 8px 8px 0; border-style: solid; border-color: var(--card-inner) transparent; display: block; width: 0;
+}
+.tora-friendship-bar-wrap { width: 100%; max-width: 280px; height: 12px; background: var(--card-inner); border-radius: 6px; margin: 0 auto 16px; overflow: hidden; border: 1px solid var(--border); }
+.tora-friendship-fill { height: 100%; width: 10%; background: linear-gradient(90deg, #f87171, #DDBB99); transition: width 0.3s; }
+.feed-fish-btn {
+  background: #38bdf8; color: #0b1120; border: none; padding: 10px 22px;
+  border-radius: 14px; font-size: 15px; font-weight: bold; cursor: pointer;
+  transition: transform 0.1s, opacity 0.15s; display: inline-flex; align-items: center; gap: 8px;
+}
+.feed-fish-btn:active { transform: scale(0.95); }
+
+/* 実績カード一覧 */
+.achievement-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+.achievement-card {
+  background: var(--card-inner); border: 1px solid var(--border); border-radius: 16px;
+  padding: 16px; display: flex; align-items: center; gap: 14px; transition: border-color .15s;
+}
+.achievement-card.unlocked { border-color: #DDBB99; background: rgba(221, 187, 153, 0.08); }
+.ach-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.achievement-card.locked .ach-icon { filter: grayscale(1); opacity: 0.4; }
+.ach-info h4 { margin: 0 0 4px; font-size: 15px; }
+.ach-info p { margin: 0; font-size: 12px; color: var(--sub); }
 
 /* フォーム・UI共通 */
 .form-group { margin-bottom: 18px; }
@@ -279,6 +335,15 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
 
 <body class="font-normal">
 
+<!-- 実績解除通知トースト -->
+<div id="achievementToast">
+  <div class="toast-icon" id="toastIcon">🏆</div>
+  <div>
+    <div class="toast-title" id="toastTitle">実績解除！</div>
+    <div class="toast-desc" id="toastDesc"></div>
+  </div>
+</div>
+
 <!-- 放置猫 -->
 <div id="idleCatContainer">
   <div id="catBubble" class="idle-cat-bubble">Zzz...🐾</div>
@@ -338,6 +403,7 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
   <div class="menu-section">
     <div class="menu-section-title" data-ja="メイン" data-en="MAIN">メイン</div>
     <a class="menu-link" onclick="navigateTo('home')" data-ja="トップページ" data-en="Home">トップページ</a>
+    <a class="menu-link tora-room-link" onclick="navigateTo('tora-room')">🐾 トラくんのお部屋</a>
     <a class="menu-link suggest" onclick="navigateTo('suggest')" data-ja="役職を提案する" data-en="Suggest Role">役職を提案する</a>
     <a class="menu-link bug" onclick="navigateTo('bug')" data-ja="バグ報告" data-en="Report Bug">バグ報告</a>
     <a class="menu-link bug-list" onclick="navigateTo('bug-list')" data-ja="バグ一覧（対応中）" data-en="Known Bugs">バグ一覧（対応中）</a>
@@ -398,23 +464,63 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
       </p>
     </section>
 
-    <section class="info-card">
-      <h2><span class="tora-text">Tora</span> <span data-ja="MODとは？" data-en="MOD Overview">MODとは？</span></h2>
-      <p id="homeWhatIsDesc" data-html data-ja="Among Usをさらに深く、スリリングに遊ぶために開発を進めている拡張MODです。&lt;br&gt;（名前の「Tora」は、茶白の猫がモチーフになっています🐱🐾）&lt;br&gt;&lt;br&gt;通常プレイにはない独自の役職や特殊ルールを多数追加し、より奥深い駆け引きや戦略性を楽しめるMODを目指しています。" data-en="An expansion mod currently in development to bring deeper and more thrilling gameplay to Among Us. (Named after a sweet red tabby &amp; white cat! 🐱🐾)">
-        Among Usをさらに深く、スリリングに遊ぶために開発を進めている拡張MODです。<br>（名前の「Tora」は、茶白の猫がモチーフになっています🐱🐾）<br><br>通常プレイにはない独自の役職や特殊ルールを多数追加し、より奥深い駆け引きや戦略性を楽しめるMODを目指しています。
-      </p>
-    </section>
-
     <nav class="wiki-nav">
       <a class="wiki-nav-card" href="#roles" onclick="navigateTo('roles', 'all'); return false;"><div class="wiki-nav-body"><span class="wiki-nav-title">役職一覧</span><span class="wiki-nav-desc">全役職の説明と陣営一覧</span></div><span>›</span></a>
+      <a class="wiki-nav-card" href="#tora-room" onclick="navigateTo('tora-room'); return false;"><div class="wiki-nav-body"><span class="wiki-nav-title" style="color: #DDBB99;">🐾 トラくんのお部屋</span><span class="wiki-nav-desc">トラくんとふれあい＆ヒント・実績</span></div><span>›</span></a>
       <a class="wiki-nav-card" href="#credits" onclick="navigateTo('credits'); return false;"><div class="wiki-nav-body"><span class="wiki-nav-title">クレジット</span><span class="wiki-nav-desc">役職を移植したMOD一覧</span></div><span>›</span></a>
       <a class="wiki-nav-card" href="#install" onclick="navigateTo('install'); return false;"><div class="wiki-nav-body"><span class="wiki-nav-title">導入ガイド</span><span class="wiki-nav-desc">ダウンロードから起動まで</span></div><span>›</span></a>
       <a class="wiki-nav-card" href="#commands" onclick="navigateTo('commands'); return false;"><div class="wiki-nav-body"><span class="wiki-nav-title">コマンド一覧</span><span class="wiki-nav-desc">ゲーム内チャットコマンド</span></div><span>›</span></a>
       <a class="wiki-nav-card" href="#faq" onclick="navigateTo('faq'); return false;"><div class="wiki-nav-body"><span class="wiki-nav-title">よくある質問</span><span class="wiki-nav-desc">困ったときはまずここ</span></div><span>›</span></a>
       <a class="wiki-nav-card" href="#suggest" onclick="navigateTo('suggest'); return false;"><div class="wiki-nav-body"><span class="wiki-nav-title">役職の提案</span><span class="wiki-nav-desc">新しい役職アイデアを送る</span></div><span>›</span></a>
       <a class="wiki-nav-card" href="#bug" onclick="navigateTo('bug'); return false;"><div class="wiki-nav-body"><span class="wiki-nav-title">バグ報告</span><span class="wiki-nav-desc">運営へ不具合を報告</span></div><span>›</span></a>
-      <a class="wiki-nav-card" href="#bug-list" onclick="navigateTo('bug-list'); return false;"><div class="wiki-nav-body"><span class="wiki-nav-title">バグ一覧（対応中）</span><span class="wiki-nav-desc">確認中の不具合</span></div><span>›</span></a>
     </nav>
+  </div>
+
+  <!-- ①-2 トラくんのお部屋 (新機能) -->
+  <div id="page-tora-room" class="page-view">
+    <h1 style="color: #DDBB99;">🐾 トラくんのお部屋</h1>
+    <div class="subtitle">Tora's Room &amp; Achievements</div>
+
+    <!-- 管理者用ヒント設定 -->
+    <div id="adminToraHintBox" class="admin-custom-box" style="display: none;">
+      <label class="form-label" style="color: #fbbf24;">[ADMIN] トラくんが教えてくれるヒント設定</label>
+      <textarea id="adminToraHintInput" class="form-textarea" style="min-height: 80px;" placeholder="トラくんがお魚をもらった時に話すヒントを入力してください（例：秘密の役職は検索で見つかるニャ…）"></textarea>
+      <button type="button" class="submit-btn admin" style="margin-top: 8px;" onclick="saveAdminToraHint()">ヒント内容を保存</button>
+    </div>
+
+    <div class="tora-room-box">
+      <div class="tora-speech-bubble" id="toraSpeechBubble">にゃーん！お腹がすいたニャ…お魚をくれたら特別なヒントを教えてあげるニャ🐾</div>
+      
+      <div class="tora-pet-display" onclick="petToraCat()">
+        <svg width="120" height="100" viewBox="0 0 100 80">
+          <path d="M 18 42 Q 4 30 10 18" stroke="#DDBB99" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <ellipse cx="28" cy="62" rx="9" ry="6" fill="#DDBB99"/><ellipse cx="28" cy="62" rx="6" ry="4" fill="#ffffff"/>
+          <ellipse cx="48" cy="46" rx="28" ry="19" fill="#DDBB99"/>
+          <path d="M 38 35 Q 48 30 58 35 L 56 60 Q 48 64 40 60 Z" fill="#ffffff"/>
+          <ellipse cx="64" cy="62" rx="7" ry="5" fill="#ffffff"/>
+          <polygon points="68,16 78,32 62,30" fill="#DDBB99"/><polygon points="70,19 76,30 65,29" fill="#fca5a5"/>
+          <polygon points="84,18 94,33 80,32" fill="#DDBB99"/><polygon points="85,21 92,31 82,30" fill="#fca5a5"/>
+          <circle cx="78" cy="38" r="16" fill="#DDBB99"/>
+          <path d="M 78 30 L 73 50 L 83 50 Z" fill="#ffffff"/>
+          <ellipse cx="73" cy="38" rx="2.5" ry="3" fill="#2a2621"/><ellipse cx="83" cy="38" rx="2.5" ry="3" fill="#2a2621"/>
+          <polygon points="77,43 79,43 78,45" fill="#f87171"/>
+        </svg>
+      </div>
+
+      <div style="font-size: 13px; color: var(--sub); margin-bottom: 6px;">トラくんとのなかよし度</div>
+      <div class="tora-friendship-bar-wrap">
+        <div class="tora-friendship-fill" id="toraFriendshipFill"></div>
+      </div>
+
+      <button type="button" class="feed-fish-btn" onclick="feedFishToTora()">🐟 お魚をあげる</button>
+    </div>
+
+    <!-- 実績コレクション -->
+    <section class="info-card">
+      <h2>🏆 実績コレクション</h2>
+      <p>Wiki内を探索して解除した実績の一覧です。隠された条件を見つけ出しましょう！</p>
+      <div class="achievement-grid" id="achievementListDisplay"></div>
+    </section>
   </div>
 
   <!-- ② 役職一覧 -->
@@ -821,7 +927,83 @@ const CREDIT_MODS = [
 let extraCreditsRoles = {};
 try { const c = JSON.parse(store.get("tora-extra-credits") || "null"); if (c) extraCreditsRoles = c; } catch(e){}
 
-/* 初期役職データ（固定のトラくんと泰然は完全消去済み） */
+/* 実績マスタ */
+const ACHIEVEMENTS = [
+  { id: "find_secret_role", icon: "🕵️‍♂️", title: "秘密の足跡", desc: "サイト内検索で隠し役職を1つ見つける" },
+  { id: "see_idle_cat", icon: "🐱", title: "すやすやトラくん", desc: "放置して画面に出てきた猫を見つける" },
+  { id: "night_owl", icon: "🌙", title: "真夜中の夜行性", desc: "深夜1時〜3時の間にWikiを開く" }
+];
+let unlockedAchievements = [];
+try { const a = JSON.parse(store.get("tora-achievements") || "[]"); if (Array.isArray(a)) unlockedAchievements = a; } catch(e){}
+
+function unlockAchievement(id) {
+  if (unlockedAchievements.includes(id)) return;
+  const target = ACHIEVEMENTS.find(x => x.id === id);
+  if (!target) return;
+  unlockedAchievements.push(id);
+  store.set("tora-achievements", JSON.stringify(unlockedAchievements));
+  showAchievementToast(target);
+  renderAchievementsDisplay();
+}
+
+function showAchievementToast(ach) {
+  const toast = $("achievementToast");
+  $("toastIcon").textContent = ach.icon;
+  $("toastTitle").textContent = `実績解除！【${ach.title}】`;
+  $("toastDesc").textContent = ach.desc;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 3500);
+}
+
+function renderAchievementsDisplay() {
+  const c = $("achievementListDisplay"); if (!c) return;
+  c.innerHTML = ACHIEVEMENTS.map(ach => {
+    const isUnlocked = unlockedAchievements.includes(ach.id);
+    return `
+      <div class="achievement-card ${isUnlocked ? "unlocked" : "locked"}">
+        <div class="ach-icon">${isUnlocked ? ach.icon : "🔒"}</div>
+        <div class="ach-info">
+          <h4>${isUnlocked ? ach.title : "？？？"}</h4>
+          <p>${ach.desc}</p>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+/* トラくんのお部屋機能 */
+let toraFriendship = parseInt(store.get("tora-friendship") || "10", 10);
+let adminSavedToraHint = store.get("tora-custom-hint") || "隠し役職は、虫眼鏡の検索から正式名称をぴったり打ち込むと出現するらしいニャ…🐾";
+
+function updateToraRoomUI() {
+  $("toraFriendshipFill").style.width = `${Math.min(100, Math.max(10, toraFriendship))}%`;
+}
+function petToraCat() {
+  toraFriendship = Math.min(100, toraFriendship + 2);
+  store.set("tora-friendship", toraFriendship);
+  updateToraRoomUI();
+  $("toraSpeechBubble").textContent = "ゴロゴロ…にゃ〜ん🐾（なでてくれて嬉しいニャ！）";
+}
+function feedFishToTora() {
+  toraFriendship = Math.min(100, toraFriendship + 15);
+  store.set("tora-friendship", toraFriendship);
+  updateToraRoomUI();
+  
+  if (toraFriendship >= 40) {
+    $("toraSpeechBubble").innerHTML = `お魚ありがとうニャ！とっておきのヒントを教えてあげるニャ：<br><strong style="color:#DDBB99;">「${adminSavedToraHint}」</strong>`;
+  } else {
+    $("toraSpeechBubble").textContent = "モグモグ…美味しいニャ！もっと仲良くなったらヒントを教えるニャ🐟";
+  }
+}
+function saveAdminToraHint() {
+  const text = $("adminToraHintInput").value.trim();
+  if (!text) return alert("ヒントを入力してください");
+  adminSavedToraHint = text;
+  store.set("tora-custom-hint", text);
+  api("PUT", "api/settings", { toraHint: text });
+  alert("トラくんのヒント内容を保存しました！");
+}
+
+/* 初期役職データ */
 let customRolesList = [
   {
     id: "default-1", name: "イビルギャンブラー", from: "Tora MOD",
@@ -833,9 +1015,7 @@ let customRolesList = [
 ];
 try {
   const c = JSON.parse(store.get("tora-roles-cache") || "null");
-  if (Array.isArray(c)) {
-    customRolesList = c.filter(r => r.id !== "secret-tora-taizen");
-  }
+  if (Array.isArray(c)) customRolesList = c.filter(r => r.id !== "secret-tora-taizen");
 } catch(e){}
 
 /* Firebase初期化 */
@@ -901,7 +1081,7 @@ function showAuthStatus(msg) {
   const el = $("authStatusMsg"); el.textContent = msg; el.className = "form-status error"; el.style.display = "block";
 }
 
-/* Bot 連携 & 管理認証（x-admin-keyヘッダー仕様） */
+/* Bot 連携 & 管理認証（x-admin-key仕様） */
 const BOT_SERVER_URL = (store.get("tora-bot-url-override") || "https://discord-bot-z6cl.onrender.com/").replace(/\/+$/, "") + "/";
 let adminKey = store.get("tora-admin-key") || "", isAdmin = !!adminKey, isPaused = false, announcementText = "";
 let menuSecretTapCount = 0, menuSecretTimeout;
@@ -923,6 +1103,7 @@ function updateAdminUI() {
   $("adminAnnouncementBox").style.display = isAdmin ? "block" : "none";
   $("adminRoleAddBox").style.display = isAdmin ? "block" : "none";
   $("adminRemoveBannerBtn").style.display = isAdmin ? "block" : "none";
+  $("adminToraHintBox").style.display = isAdmin ? "block" : "none";
   
   $("adminPauseStatusText").textContent = isPaused ? "受付状態: 一時停止中 ⚠️" : "受付状態: 受付中";
   $("adminPauseToggleBtn").textContent = isPaused ? "受付を再開する" : "受付を一時停止する";
@@ -962,20 +1143,15 @@ async function handleMenuSecretTap() {
   } catch (e) {}
 
   if (!r || r.status >= 500) {
-    alert(r && r.status === 503
-      ? "bot 側で管理者キーが設定されていません。"
-      : "現在はbotが落ちているか起動中です。しばらくお待ちください。（起動まで数分かかる場合があります）");
+    alert(r && r.status === 503 ? "bot 側で管理者キーが設定されていません。" : "現在はbotが落ちているか起動中です。しばらくお待ちください。");
     return;
   }
-  if (!r.ok) {
-    alert("管理者キーが正しくありません。");
-    return;
-  }
+  if (!r.ok) return alert("管理者キーが正しくありません。");
 
   adminKey = key; isAdmin = true;
   store.set("tora-admin-key", key);
   updateAdminUI();
-  alert("🎉 管理者モードを有効化しました！\n・役職の直接追加・編集・削除\n・隠し役職設定\n・お知らせ掲載＆受付停止スイッチが利用可能になりました。");
+  alert("🎉 管理者モードを有効化しました！\n・役職の直接追加・編集・削除\n・隠し役職設定\n・お知らせ掲載＆受付停止スイッチ\n・トラくんのヒント設定が利用可能になりました。");
 }
 
 async function setAnnouncement() {
@@ -1199,7 +1375,7 @@ async function deleteBugDirectly(id) {
   if (r.ok) fetchBugList();
 }
 
-/* クレジット一覧描画 (隠し役職は一般には非表示) */
+/* クレジット一覧描画 */
 function renderCreditsDisplay() {
   const container = $("creditsContentDisplay"); if (!container) return;
   container.innerHTML = "";
@@ -1275,10 +1451,7 @@ function createTagBadges(tags) {
   });
 }
 
-/* 役職一覧描画
-   ・一般ユーザーの場合：隠し役職（r.secret）は名前を打っても絶対に一覧に出ない
-   ・管理者の場合：隠し役職も常に一覧に表示（「🔒 隠し」バッジ付きで編集可能）
-*/
+/* 役職一覧描画 (隠し役職は一般には非表示) */
 let activeRoleFilter = "all", activeTagFilter = "all", activeModeFilter = "all", activeFromFilter = "all", currentRoleSort = "custom";
 
 function renderRolesDisplay() {
@@ -1286,7 +1459,6 @@ function renderRolesDisplay() {
   const q = $("roleSearchInput").value.toLowerCase().trim();
 
   let filtered = customRolesList.filter(r => {
-    // 一般ユーザーは役職一覧からは隠し役職を絶対に閲覧・検索できない
     if (r.secret && !isAdmin) return false;
 
     return (activeRoleFilter === "all" || (r.camp||"").includes(activeRoleFilter)) &&
@@ -1338,6 +1510,11 @@ function renderRolesDisplay() {
 
 function showRoleDetail(role) { navigateTo('role', role.id || role.name); }
 function showRoleDetailInternal(role) {
+  // 実績解除判定：隠し役職を見つけた！
+  if (role.secret) {
+    unlockAchievement("find_secret_role");
+  }
+
   $$("#page-role-detail .detail-section-title").forEach(el => el.style.borderLeftColor = role.color || defaultCampColors[role.camp] || "#38bdf8");
   $("detailRoleName").textContent = role.name;
   $("detailRoleFromBadgesWrap").innerHTML = ""; createFromBadges(role.from).forEach(b => $("detailRoleFromBadgesWrap").appendChild(b));
@@ -1396,6 +1573,10 @@ function showPageInternal(pageName, filterCategory) {
     renderRolesDisplay();
   } else if (pageName === 'credits') renderCreditsDisplay();
   else if (pageName === 'bug-list') fetchBugList();
+  else if (pageName === 'tora-room') {
+    updateToraRoomUI();
+    renderAchievementsDisplay();
+  }
 
   $("sidebar").classList.remove("show"); $("sidebarOverlay").classList.remove("show");
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1415,7 +1596,7 @@ function toggleFaq(item) {
   item.classList.toggle("open");
 }
 
-/* 放置茶白猫 */
+/* 放置茶白猫（実績解除判定付き） */
 let idleTimer = null, idleCatState = 'idle', catAnimReq = null;
 function resetIdleTimer() {
   if (idleCatState === 'sleeping' || idleCatState === 'walking') catWakeUpAndFlee();
@@ -1426,6 +1607,10 @@ function resetIdleTimer() {
 function triggerIdleCat() {
   if (idleCatState !== 'idle') return;
   idleCatState = 'walking';
+  
+  // 実績解除判定：放置猫を見つけた！
+  unlockAchievement("see_idle_cat");
+
   const c = $("idleCatContainer");
   $("catEyesOpen").style.display = "block"; $("catEyesClosed").style.display = "none";
   $("catBubble").style.opacity = "0"; $("catSurprise").style.opacity = "0";
@@ -1468,10 +1653,7 @@ function catWakeUpAndFlee() {
   }, 220);
 }
 
-/* UI / 設定 / 検索
-   ★隠し役職は「正式名称（役職名）」と完全一致した場合のみヒットする仕様
-   （説明文やイントロ、タグなどに含まれていても出ない）
-*/
+/* UI / 設定 / 検索（隠し役職は正式名称完全一致のみヒット） */
 function toggleSidebar() { $("sidebar").classList.toggle("show"); $("sidebarOverlay").classList.toggle("show"); }
 function openSettings() { $("settingsModal").classList.add("show"); }
 function openGlobalSearch() { $("globalSearchModal").classList.add("show"); setTimeout(() => $("globalSearchInput").focus(), 100); }
@@ -1500,13 +1682,12 @@ function handleGlobalSearch(q) {
   
   customRolesList.forEach(r => {
     if (r.secret) {
-      // 隠し役職：説明文や部分一致では絶対に出ず、正式名称（完全一致）のみ出現！
+      // 隠し役職は正式名称の完全一致のみ！説明文や部分一致では絶対に出ない
       const exactName = (r.name || "").toLowerCase().trim();
       if (q === exactName) {
         res.push({ title: r.name, desc: `${r.camp} | ${r.from||"Tora MOD"} - ${r.intro||""}`, role: r, isSecret: true });
       }
     } else {
-      // 通常役職：名前・イントロ・タグの部分一致でヒット
       if ((r.name||"").toLowerCase().includes(q) || (r.intro||"").toLowerCase().includes(q) || (r.tags||[]).some(t=>t.toLowerCase().includes(q))) {
         res.push({ title: r.name, desc: `${r.camp} | ${r.from||"Tora MOD"} - ${r.intro||""}`, role: r, isSecret: false });
       }
@@ -1562,7 +1743,7 @@ function collectSettings(cid) {
   })).filter(s => s.name);
 }
 
-/* 自動初期生成（MOD選択肢 & タグチェックボックス） */
+/* 自動初期生成（MOD選択肢 & タグチェックボックス & 実績チェック） */
 (function initOptions() {
   $$(".origin-select-box").forEach(sel => {
     let h = "";
@@ -1576,6 +1757,12 @@ function collectSettings(cid) {
   });
   changeTheme(store.get("tora-theme") || "dark");
   changeFontSize(store.get("tora-font-size") || "normal");
+
+  // 実績判定：深夜1時〜3時の間にWikiを開いたか
+  const nowH = new Date().getHours();
+  if (nowH >= 1 && nowH <= 3) {
+    unlockAchievement("night_owl");
+  }
 })();
 
 window.addEventListener("click", e => { if (e.target.classList.contains("modal")) e.target.classList.remove("show"); });
@@ -1587,6 +1774,8 @@ handleRouteHash();
 resetIdleTimer();
 fetchServerRoles();
 fetchBugList();
+renderAchievementsDisplay();
+updateToraRoomUI();
 </script>
 </body>
 </html>
