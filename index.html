@@ -476,7 +476,7 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
     </nav>
   </div>
 
-  <!-- ①-2 トラくんのお部屋 (新機能) -->
+  <!-- ①-2 トラくんのお部屋 -->
   <div id="page-tora-room" class="page-view">
     <h1 style="color: #DDBB99;">🐾 トラくんのお部屋</h1>
     <div class="subtitle">Tora's Room &amp; Achievements</div>
@@ -484,7 +484,7 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
     <!-- 管理者用ヒント設定 -->
     <div id="adminToraHintBox" class="admin-custom-box" style="display: none;">
       <label class="form-label" style="color: #fbbf24;">[ADMIN] トラくんが教えてくれるヒント設定</label>
-      <textarea id="adminToraHintInput" class="form-textarea" style="min-height: 80px;" placeholder="トラくんがお魚をもらった時に話すヒントを入力してください（例：秘密の役職は検索で見つかるニャ…）"></textarea>
+      <textarea id="adminToraHintInput" class="form-textarea" style="min-height: 80px;" placeholder="トラくんがお魚をもらった時に話すヒントを入力してください（空欄で保存するとヒントなしになります）"></textarea>
       <button type="button" class="submit-btn admin" style="margin-top: 8px;" onclick="saveAdminToraHint()">ヒント内容を保存</button>
     </div>
 
@@ -964,7 +964,7 @@ function renderAchievementsDisplay() {
         <div class="ach-icon">${isUnlocked ? ach.icon : "🔒"}</div>
         <div class="ach-info">
           <h4>${isUnlocked ? ach.title : "？？？"}</h4>
-          <p>${ach.desc}</p>
+          <p>${isUnlocked ? ach.desc : "？？？"}</p>
         </div>
       </div>`;
   }).join("");
@@ -972,7 +972,7 @@ function renderAchievementsDisplay() {
 
 /* トラくんのお部屋機能 */
 let toraFriendship = parseInt(store.get("tora-friendship") || "10", 10);
-let adminSavedToraHint = store.get("tora-custom-hint") || "隠し役職は、虫眼鏡の検索から正式名称をぴったり打ち込むと出現するらしいニャ…🐾";
+let adminSavedToraHint = store.get("tora-custom-hint") || "";
 
 function updateToraRoomUI() {
   $("toraFriendshipFill").style.width = `${Math.min(100, Math.max(10, toraFriendship))}%`;
@@ -988,19 +988,28 @@ function feedFishToTora() {
   store.set("tora-friendship", toraFriendship);
   updateToraRoomUI();
   
+  const bubble = $("toraSpeechBubble");
   if (toraFriendship >= 40) {
-    $("toraSpeechBubble").innerHTML = `お魚ありがとうニャ！とっておきのヒントを教えてあげるニャ：<br><strong style="color:#DDBB99;">「${adminSavedToraHint}」</strong>`;
+    if (adminSavedToraHint) {
+      bubble.innerHTML = `お魚ありがとうニャ！とっておきのヒントを教えてあげるニャ：<br><strong style="color:#DDBB99;"></strong>`;
+      bubble.querySelector("strong").textContent = `「${adminSavedToraHint}」`;
+    } else {
+      bubble.textContent = "お魚ありがとうニャ！でも、今はヒントがないにゃん🐾";
+    }
   } else {
-    $("toraSpeechBubble").textContent = "モグモグ…美味しいニャ！もっと仲良くなったらヒントを教えるニャ🐟";
+    bubble.textContent = "モグモグ…美味しいニャ！もっと仲良くなったらヒントを教えるニャ🐟";
   }
 }
 function saveAdminToraHint() {
   const text = $("adminToraHintInput").value.trim();
-  if (!text) return alert("ヒントを入力してください");
   adminSavedToraHint = text;
-  store.set("tora-custom-hint", text);
+  if (text) {
+    store.set("tora-custom-hint", text);
+  } else {
+    store.remove("tora-custom-hint");
+  }
   api("PUT", "api/settings", { toraHint: text });
-  alert("トラくんのヒント内容を保存しました！");
+  alert(text ? "トラくんのヒント内容を保存しました！" : "トラくんのヒントを空（ヒントなし）にしました！");
 }
 
 /* 初期役職データ */
@@ -1104,6 +1113,9 @@ function updateAdminUI() {
   $("adminRoleAddBox").style.display = isAdmin ? "block" : "none";
   $("adminRemoveBannerBtn").style.display = isAdmin ? "block" : "none";
   $("adminToraHintBox").style.display = isAdmin ? "block" : "none";
+  if (isAdmin && $("adminToraHintInput")) {
+    $("adminToraHintInput").value = adminSavedToraHint;
+  }
   
   $("adminPauseStatusText").textContent = isPaused ? "受付状態: 一時停止中 ⚠️" : "受付状態: 受付中";
   $("adminPauseToggleBtn").textContent = isPaused ? "受付を再開する" : "受付を一時停止する";
