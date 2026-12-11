@@ -203,8 +203,8 @@ body.light .role-intro-text { color: #2a2621 !important; }
 body.light #detailRoleIntro { color: #2a2621 !important; }
 
 .role-from-badge { font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 8px; border: 1px solid rgba(221,187,153,0.35); background: rgba(221,187,153,0.16); color: #DDBB99; display: inline-flex; align-items: center; gap: 3px; }
-.role-order-btn, .credit-order-btn { background: var(--card-inner); border: 1px solid var(--border); color: var(--text); font-size: 11px; font-weight: bold; cursor: pointer; padding: 3px 6px; border-radius: 6px; }
-.role-order-btn:hover, .credit-order-btn:hover { color: #38bdf8; }
+.role-order-btn, .credit-order-btn { background: var(--card-inner); border: 1px solid var(--border); color: var(--text); font-size: 11px; font-weight: bold; cursor: pointer; padding: 4px 7px; border-radius: 6px; }
+.role-order-btn:hover, .credit-order-btn:hover { color: #38bdf8; border-color: #38bdf8; }
 
 .detail-section-title { display: flex; align-items: center; font-size: 20px; font-weight: bold; margin: 24px 0 12px; border-left: 4px solid #38bdf8; padding-left: 12px; }
 .detail-plain-text { padding-left: 14px; font-size: 15px; line-height: 1.7; }
@@ -720,7 +720,7 @@ footer { margin-top: 60px; padding: 30px; text-align: center; color: var(--sub);
         <button type="button" class="role-tag-btn" onclick="selectTagFilter(this, 'タスク')" style="color:#38bdf8;">タスク</button>
       </div>
       <div class="role-sort-row">
-        <div><span>並び順: </span><select id="roleSortSelect" class="role-sort-select" onchange="changeRoleSort(this.value)"><option value="custom">カスタム順</option><option value="name-asc">50音順</option><option value="name-desc">50音順 (逆)</option></select></div>
+        <div><span>並び順: </span><select id="roleSortSelect" class="role-sort-select" onchange="changeRoleSort(this.value)"><option value="custom">カスタム順</option><option value="camp">陣営順</option><option value="name-asc">50音順</option><option value="name-desc">50音順 (逆)</option><option value="newest">新しい順</option></select></div>
         <div id="roleSearchCount">0件</div>
       </div>
     </section>
@@ -1006,6 +1006,7 @@ const ORIGIN_MODS = [
 ];
 const TAG_LIST = ["キル", "ベント", "単独", "共存", "タスク"];
 const TAG_COLORS = { "キル":"#f87171", "ベント":"#c084fc", "単独":"#fbbf24", "共存":"#34d399", "タスク":"#38bdf8" };
+const CAMP_ORDER = ["インポスター", "マッドメイト", "クルーメイト", "第三陣営", "コンビネーション", "属性", "幽霊役職"];
 
 const defaultCampColors = {
   "インポスター": "#ff4d4d", "マッドメイト": "#ff4d4d", "クルーメイト": "#38bdf8",
@@ -1479,7 +1480,7 @@ async function handleMenuSecretTap() {
   adminKey = key; isAdmin = true;
   store.set("tora-admin-key", key);
   updateAdminUI();
-  alert("🎉 管理者モードを有効化しました！\n・役職の直接追加・編集・削除\n・隠し役職設定\n・お知らせ掲載＆受付停止スイッチ\n・トラくんのヒント設定が利用可能になりました。");
+  alert("🎉 管理者モードを有効化しました！\n・役職の直接追加・編集・削除・順番入替\n・隠し役職設定\n・お知らせ掲載＆受付停止スイッチ\n・トラくんのヒント設定が利用可能になりました。");
 }
 
 async function setAnnouncement() {
@@ -1502,7 +1503,7 @@ async function toggleSubmissionPause() {
   if (r.ok) { isPaused = next; updateAdminUI(); alert(isPaused ? "一時停止しました" : "再開しました"); }
 }
 
-/* 役職管理・追加・編集 */
+/* 役職管理・追加・編集・順番入替 */
 const ROLE_META = "[[tora-meta]]";
 function unpackRole(r) {
   const lines = Array.isArray(r.descLines) ? r.descLines.slice() : [];
@@ -1531,6 +1532,31 @@ async function saveRolesToServer(next) {
   store.set("tora-roles-cache", JSON.stringify(next));
   renderRolesDisplay(); renderCreditsDisplay();
   await api("PUT", "api/roles", next.map(packRole));
+}
+
+async function moveRoleOrder(id, dir) {
+  if (!isAdmin || currentRoleSort !== "custom") return;
+  const q = $("roleSearchInput").value.toLowerCase().trim();
+  const filtered = customRolesList.filter(r => {
+    if (r.secret && !isAdmin) return false;
+    return (activeRoleFilter === "all" || (r.camp||"").includes(activeRoleFilter)) &&
+           (activeModeFilter === "all" || r.mode === activeModeFilter || r.mode === "両方") &&
+           (activeFromFilter === "all" || (r.from||"").toLowerCase().includes(activeFromFilter.toLowerCase())) &&
+           (activeTagFilter === "all" || (r.tags && r.tags.includes(activeTagFilter))) &&
+           (!q || (r.name||"").toLowerCase().includes(q) || (r.intro||"").toLowerCase().includes(q) || (r.tags&&r.tags.some(t=>t.includes(q))));
+  });
+  const fIdx = filtered.findIndex(r => r.id === id);
+  const targetFIdx = fIdx + dir;
+  if (fIdx < 0 || targetFIdx < 0 || targetFIdx >= filtered.length) return;
+
+  const targetId = filtered[targetFIdx].id;
+  const idxA = customRolesList.findIndex(r => r.id === id);
+  const idxB = customRolesList.findIndex(r => r.id === targetId);
+  if (idxA < 0 || idxB < 0) return;
+
+  const next = customRolesList.slice();
+  [next[idxA], next[idxB]] = [next[idxB], next[idxA]];
+  await saveRolesToServer(next);
 }
 
 async function saveRoleDirectlyByAdmin() {
@@ -1779,7 +1805,7 @@ function createTagBadges(tags) {
   });
 }
 
-/* 役職一覧描画 (隠し役職は一般には非表示) */
+/* 役職一覧描画 (隠し役職は一般には非表示、管理者ならカスタム順で▲▼入替可能) */
 let activeRoleFilter = "all", activeTagFilter = "all", activeModeFilter = "all", activeFromFilter = "all", currentRoleSort = "custom";
 
 function renderRolesDisplay() {
@@ -1797,7 +1823,15 @@ function renderRolesDisplay() {
   });
 
   if (currentRoleSort === "name-asc") filtered.sort((a,b)=>(a.name||"").localeCompare(b.name||"", 'ja'));
-  if (currentRoleSort === "name-desc") filtered.sort((a,b)=>(b.name||"").localeCompare(a.name||"", 'ja'));
+  else if (currentRoleSort === "name-desc") filtered.sort((a,b)=>(b.name||"").localeCompare(a.name||"", 'ja'));
+  else if (currentRoleSort === "camp") {
+    filtered.sort((a,b) => {
+      const ia = CAMP_ORDER.indexOf(a.camp); const ib = CAMP_ORDER.indexOf(b.camp);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+  } else if (currentRoleSort === "newest") {
+    filtered.reverse();
+  }
 
   $("roleSearchCount").textContent = `${filtered.length}件`;
   container.innerHTML = "";
@@ -1827,11 +1861,18 @@ function renderRolesDisplay() {
     if (r.intro) { const intro = document.createElement("div"); intro.className = "role-intro-text"; intro.textContent = r.intro; info.appendChild(intro); }
     left.append(dot, info);
 
-    const right = document.createElement("div"); right.style.display = "flex"; right.style.alignItems = "center"; right.style.gap = "6px";
+    const right = document.createElement("div"); right.style.display = "flex"; right.style.alignItems = "center"; right.style.gap = "5px";
     if (isAdmin) {
-      right.innerHTML = `<button class="bug-card-del-btn" style="color:#38bdf8;" onclick="event.stopPropagation(); editRoleByAdmin('${r.id}')">✏️</button><button class="bug-card-del-btn" onclick="event.stopPropagation(); deleteRoleDirectly('${r.id}')">×</button>`;
+      let adminBtns = "";
+      if (currentRoleSort === "custom") {
+        adminBtns += `<button class="role-order-btn" title="上へ" onclick="event.stopPropagation(); moveRoleOrder('${r.id}', -1)">▲</button>`;
+        adminBtns += `<button class="role-order-btn" title="下へ" onclick="event.stopPropagation(); moveRoleOrder('${r.id}', 1)">▼</button>`;
+      }
+      adminBtns += `<button class="bug-card-del-btn" style="color:#38bdf8;" title="編集" onclick="event.stopPropagation(); editRoleByAdmin('${r.id}')">✏️</button>`;
+      adminBtns += `<button class="bug-card-del-btn" title="削除" onclick="event.stopPropagation(); deleteRoleDirectly('${r.id}')">×</button>`;
+      right.innerHTML = adminBtns;
     }
-    right.innerHTML += '<span style="color:var(--sub); font-size:18px;">›</span>';
+    right.innerHTML += '<span style="color:var(--sub); font-size:18px; margin-left:4px;">›</span>';
     btn.append(left, right); container.appendChild(btn);
   });
 }
